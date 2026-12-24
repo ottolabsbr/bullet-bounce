@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX3386CB8CEEBC4F54AFD4A59C52E109C4">
+	<Item class="Workspace" referent="RBX99B58232A4914324B5FC1BE277FCF426">
 		<Properties>
 			<float name="AirDensity">0.00120000006</float>
 			<float name="AirTurbulenceIntensity">0</float>
@@ -9,7 +9,7 @@
 			<token name="AuthorityMode">1</token>
 			<token name="AvatarUnificationMode">0</token>
 			<token name="ClientAnimatorThrottling">0</token>
-			<Ref name="CurrentCamera">RBXBD276C547CC64FD68D78601F0D6B12DC</Ref>
+			<Ref name="CurrentCamera">RBX489715F44E1D46C395C195C7C101FE63</Ref>
 			<double name="DistributedGameTime">0</double>
 			<token name="EnableSLIMAvatars">0</token>
 			<token name="ExpandedTerrain">0</token>
@@ -127,9 +127,9 @@
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000878</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00005e1a</UniqueId>
 		</Properties>
-		<Item class="Camera" referent="RBXBD276C547CC64FD68D78601F0D6B12DC">
+		<Item class="Camera" referent="RBX489715F44E1D46C395C195C7C101FE63">
 			<Properties>
 				<CoordinateFrame name="CFrame">
 					<X>0</X>
@@ -178,10 +178,10 @@
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c2f</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061fd</UniqueId>
 			</Properties>
 		</Item>
-		<Item class="Terrain" referent="RBX8528C444A37348388D2BED91F470502F">
+		<Item class="Terrain" referent="RBX0C00DE53AD6B48329F6407310067D441">
 			<Properties>
 				<token name="AcquisitionMethod">0</token>
 				<bool name="Decoration">false</bool>
@@ -297,10 +297,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c72</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006223</UniqueId>
 			</Properties>
 		</Item>
-		<Item class="Model" referent="RBX156E4D3D052948B081CC8C15AFA988D2">
+		<Item class="Model" referent="RBX7C68263D679C49498506ADCACA223377">
 			<Properties>
 				<Content name="ExplorerIconContent">
 					<null></null>
@@ -341,9 +341,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000010e6</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000668a</UniqueId>
 			</Properties>
-			<Item class="Part" referent="RBXFEF66681359247B582D7475AA7569A57">
+			<Item class="Part" referent="RBX81BE9FEAB3244986992096CDB4A62531">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -442,10 +442,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000010e7</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000668b</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX6D0BC944ACE64B8085E12D69B1D06FA4">
+			<Item class="Part" referent="RBXEA08F2BBD380450B95A7051EDB49862C">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -544,10 +544,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000010e8</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000668c</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBXCD4D205FF58543949B077B12C66F64F4">
+			<Item class="Part" referent="RBX9A73376B066B4808B9B402EB096A68FC">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -646,10 +646,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000010e9</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000668d</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX312DA70CB09B4CC48FB4BE76E9862843">
+			<Item class="Part" referent="RBX828A9EA401EA4F51B72DCBF139B916EE">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -748,10 +748,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">QYdGj4qZHCbzT7aPjYINaA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000010ea</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000668e</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBXF00299F66D584A579EC4E246B1299AF6">
+			<Item class="Part" referent="RBX2ED9082E42F142EAB9A4C478E3F5A1E8">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -850,12 +850,12 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000010eb</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000668f</UniqueId>
 				</Properties>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="TimerService" referent="RBXC3A8649441544CADA9341FFE14AF754C">
+	<Item class="TimerService" referent="RBX199437C27F624D299AE3D874EA4457DF">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -865,10 +865,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000be2</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006184</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="CollectionService" referent="RBX042855C6468140888DAA053F62A985CC">
+	<Item class="CollectionService" referent="RBXE5384CBC06EE42D0836B75D882609DD6">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -878,10 +878,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000be3</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006185</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBX879A86DE884B460B8C6AC97E0A067B3A">
+	<Item class="SoundService" referent="RBX50EF3150718F4146A8E30C8AA5B62B8B">
 		<Properties>
 			<bool name="AcousticSimulationEnabled">false</bool>
 			<token name="AmbientReverb">0</token>
@@ -921,10 +921,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000be4</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006186</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="VideoCaptureService" referent="RBXEF37F62DA8CD4CB1A6C32651D7BA5B8A">
+	<Item class="VideoCaptureService" referent="RBX9E2934C5673C46C2896FAA41D8CE7612">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -934,10 +934,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000bf0</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006192</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="NonReplicatedCSGDictionaryService" referent="RBX26C6AEC84E1D4BE7BCDA82FF59C36B88">
+	<Item class="NonReplicatedCSGDictionaryService" referent="RBXF31C27ED91D8474A8AAC88B170A9DEA4">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -947,10 +947,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000bf1</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006193</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="CSGDictionaryService" referent="RBX917BA1D37E1942B0B6B6F63FFA0FB176">
+	<Item class="CSGDictionaryService" referent="RBX5FDF49FE5594458197AB9A0BC9DA67D2">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -960,10 +960,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000bf2</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006194</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Chat" referent="RBX15CBC0711D8441F6B674FD4B573E512A">
+	<Item class="Chat" referent="RBX208DACBA2B6347F295EB01F313EF9C2E">
 		<Properties>
 			<bool name="BubbleChatEnabled">false</bool>
 			<bool name="IsAutoMigrated">false</bool>
@@ -976,10 +976,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000bf8</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000619a</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Players" referent="RBXA00AA1A5B3054E8C813962F0D0434C5D">
+	<Item class="Players" referent="RBX9E46F58A68CB41A998EA449E0060865D">
 		<Properties>
 			<bool name="BanningEnabled">true</bool>
 			<bool name="CharacterAutoLoads">true</bool>
@@ -995,10 +995,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000bfa</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000619c</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="ReplicatedFirst" referent="RBXFF194E16855F447FA1122A457657DBC7">
+	<Item class="ReplicatedFirst" referent="RBXDC90B8B473894600A0C9423A4A93649E">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1008,10 +1008,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000bfd</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000619f</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="TweenService" referent="RBXAFCE88219D51498584952390BB9F9F42">
+	<Item class="TweenService" referent="RBX151A53D3795F460186A29C6C606BD261">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1021,10 +1021,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000bff</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061a1</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="MaterialService" referent="RBX627F820941F4434C80189404F79937A6">
+	<Item class="MaterialService" referent="RBX4417DFF17C6E45059D68CE58C1D0031C">
 		<Properties>
 			<string name="AsphaltName">Asphalt</string>
 			<string name="BasaltName">Basalt</string>
@@ -1075,12 +1075,12 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c00</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061a2</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="TextChatService" referent="RBXFF544E5663CB40F79F6955A44CDE01E9">
+	<Item class="TextChatService" referent="RBX7ABF967424AD45F18FAFDC939C2C44DD">
 		<Properties>
-			<bool name="ChatTranslationFTUXShown">false</bool>
+			<bool name="ChatTranslationFTUXShown">true</bool>
 			<bool name="ChatTranslationToggleEnabled">false</bool>
 			<token name="ChatVersion">0</token>
 			<bool name="CreateDefaultCommands">true</bool>
@@ -1096,9 +1096,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c01</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061a3</UniqueId>
 		</Properties>
-		<Item class="ChatWindowConfiguration" referent="RBX45391FEE6723419685262B8E653FC71B">
+		<Item class="ChatWindowConfiguration" referent="RBX163B8EA87ADE47458DD883D22B710E1B">
 			<Properties>
 				<Color3 name="BackgroundColor3">
 					<R>0.0980392173</R>
@@ -1138,10 +1138,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c74</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006225</UniqueId>
 			</Properties>
 		</Item>
-		<Item class="ChatInputBarConfiguration" referent="RBX77F7BB4196394B6CAF8AE2E1D2B7DF63">
+		<Item class="ChatInputBarConfiguration" referent="RBX9B95A4A1423047F29190309C634EB0C6">
 			<Properties>
 				<bool name="AutocompleteEnabled">true</bool>
 				<Color3 name="BackgroundColor3">
@@ -1184,10 +1184,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c75</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006226</UniqueId>
 			</Properties>
 		</Item>
-		<Item class="BubbleChatConfiguration" referent="RBX713D57ECECDB48D3847E47530CD956CD">
+		<Item class="BubbleChatConfiguration" referent="RBX3BE509E44B09456A84FA95E10DA44AB3">
 			<Properties>
 				<string name="AdorneeName">HumanoidRootPart</string>
 				<Color3 name="BackgroundColor3">
@@ -1230,10 +1230,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c76</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006227</UniqueId>
 			</Properties>
 		</Item>
-		<Item class="ChannelTabsConfiguration" referent="RBXB46FB98F179D445DBBFCE563EC535562">
+		<Item class="ChannelTabsConfiguration" referent="RBXA7F425F4C7084422982203D9AAEBB460">
 			<Properties>
 				<Color3 name="BackgroundColor3">
 					<R>0.0980392173</R>
@@ -1278,11 +1278,11 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c77</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006228</UniqueId>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="PermissionsService" referent="RBX3ACBD0FEB36946FB8ECF34A67E299D4F">
+	<Item class="PermissionsService" referent="RBXE80D395B3FB444A0855CF121FBA1817F">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1292,10 +1292,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c03</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061a5</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="PlayerEmulatorService" referent="RBX2DB95B140BA2432A87AE764A01B3FA6D">
+	<Item class="PlayerEmulatorService" referent="RBX523067BF8EB647C684BF2C3924BDCF90">
 		<Properties>
 			<bool name="CustomPoliciesEnabled">false</bool>
 			<string name="EmulatedCountryCode"></string>
@@ -1313,10 +1313,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c04</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061a6</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="StudioData" referent="RBX6BDE7FB2F6C1410EA44A4E37361FC924">
+	<Item class="StudioData" referent="RBX50BFF2D169404C2893244796F0B3A74E">
 		<Properties>
 			<bool name="EnableScriptCollabByDefaultOnLoad">false</bool>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -1327,7 +1327,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c07</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061a9</UniqueId>
 		</Properties>
 	</Item>
 	<Item class="StarterPlayer" referent="13">
@@ -1372,7 +1372,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c09</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061ab</UniqueId>
 		</Properties>
 		<Item class="StarterPlayerScripts" referent="14">
 			<Properties>
@@ -1384,7 +1384,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c6f</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006218</UniqueId>
 			</Properties>
 			<Item class="Folder" referent="15">
 				<Properties>
@@ -1404,47 +1404,658 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c70</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006219</UniqueId>
 				</Properties>
 				<Item class="LocalScript" referent="16">
 					<Properties>
 						<ProtectedString name="Source"><![CDATA[--!strict
--- BulletBounceClient — Sprint 1 test client.
+-- BulletBounceClient — Sprint 2 combat client.
 --
--- Scope of this sprint (from .docs roadmap): prove the ricochet loop in a
--- greybox. Left click fires the selected weapon; the server simulates the
--- trajectory and replicates it; this client renders tracers.
+-- Wiring:
+--   HudService      minimalist HUD (crosshair, hidden ammo, damage edges)
+--   InputService    Input Action System controls (fire/reload/weapons)
+--   TracerService   local prediction + server-confirmed tracers
+--   Remotes         RequestFire / ReloadRequest / FireEvent / AmmoSyncEvent / DamageEvent
 --
--- Sprint 2 will replace UserInputService with the Input Action System and
--- add client-side tracer prediction, HUD and magazine inspection.
+-- Sprint 2 scope: combat feel. Movement/lean stay on default Roblox controls.
 
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Users = game:GetService("UserInputService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
 local remotes = bulletBounce:WaitForChild("Remotes")
-local requestFire = remotes:WaitForChild("RequestFire")
-local fireEvent = remotes:WaitForChild("FireEvent")
-
-local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
 local Types = require(bulletBounce:WaitForChild("Shared"):WaitForChild("Types"))
+local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
+
+local TracerService = require(script.Parent:WaitForChild("Modules"):WaitForChild("TracerService"))
+local HudService = require(script.Parent:WaitForChild("Modules"):WaitForChild("HudService"))
+local InputService = require(script.Parent:WaitForChild("Modules"):WaitForChild("InputService"))
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
 
-local TRACER_LIFETIME = 1.5
+local requestFire = remotes:WaitForChild("RequestFire")
+local inspectRequest = remotes:WaitForChild("InspectRequest")
+local fireEvent = remotes:WaitForChild("FireEvent")
+local ammoSyncEvent = remotes:WaitForChild("AmmoSyncEvent")
+local damageEvent = remotes:WaitForChild("DamageEvent")
+
+-- Weapon order matches HUD 1-4 keys.
 local WEAPON_ORDER = { "Corner", "BankShot", "Skipper", "Mirror" }
-
 local currentWeaponIndex = 1
-
--- Tracer container, created once.
-local tracerFolder = Instance.new("Folder")
-tracerFolder.Name = "BulletBounceTracers"
-tracerFolder.Parent = workspace
 
 local function currentWeaponId(): string
 	return WEAPON_ORDER[currentWeaponIndex]
+end
+
+-- Helmet camera (TTK heritage): first person with mouse lock.
+player.CameraMode = Enum.CameraMode.LockFirstPerson
+
+-- HUD first: it creates the touch buttons the input bindings need.
+local touchButtons = HudService.init()
+HudService.setWeapon(currentWeaponId())
+
+-- Fire: predict locally (instant tracer), then ask the server to validate.
+local function fireCurrentWeapon(): ()
+	local character = player.Character
+	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+	if rootPart == nil or not rootPart:IsA("BasePart") then
+		return
+	end
+	if camera == nil then
+		return
+	end
+
+	local origin = camera.CFrame.Position
+	local direction = camera.CFrame.LookVector
+
+	TracerService.predict(currentWeaponId(), origin, direction)
+	requestFire:FireServer(currentWeaponId(), origin, direction)
+end
+
+-- R = magazine inspection (TTK heritage): ask the server for the true
+-- count and reveal it for 2s. Reloading is automatic when the magazine
+-- runs dry (server-side, with a delay — no spam).
+local function inspectCurrentWeapon(): ()
+	inspectRequest:FireServer(currentWeaponId())
+end
+
+local function selectWeapon(index: number): ()
+	if index < 1 or index > #WEAPON_ORDER then
+		return
+	end
+	currentWeaponIndex = index
+	HudService.setWeapon(currentWeaponId())
+end
+
+local function cycleWeapon(delta: number): ()
+	local count = #WEAPON_ORDER
+	selectWeapon((currentWeaponIndex - 1 + delta) % count + 1)
+end
+
+InputService.init({
+	onFire = fireCurrentWeapon,
+	onReload = inspectCurrentWeapon,
+	onWeaponSelected = selectWeapon,
+	onWeaponCycle = cycleWeapon,
+	touchButtons = touchButtons,
+})
+
+-- Server-confirmed trajectories: only for OTHER players (our own shots were
+-- already predicted locally; re-rendering would double the tracers).
+fireEvent.OnClientEvent:Connect(function(payload: any)
+	local shot = payload :: Types.ShotPayload
+	if shot.shooter == player then
+		return
+	end
+
+	local ok, err = pcall(TracerService.renderServerPayload, shot)
+	if not ok then
+		warn("[BulletBounce] tracer render failed:", err)
+	end
+end)
+
+-- Ammo sync from the server (authoritative magazine state).
+-- Silent by default: the HUD only reveals the magazine on inspection (R).
+local ammoCache: { [string]: number } = {}
+
+ammoSyncEvent.OnClientEvent:Connect(function(weaponId: string, ammo: number, isInspect: boolean)
+	if WeaponConfig[weaponId] == nil then
+		return
+	end
+
+	ammoCache[weaponId] = ammo
+
+	if isInspect then
+		HudService.showAmmo(ammo, weaponId, 2)
+	end
+end)
+
+-- Damage feedback: red edges flash when this player is hit.
+damageEvent.OnClientEvent:Connect(function(_damage: number, _attacker: string)
+	HudService.flashDamage()
+end)
+
+print("[BulletBounce] client ready — M1 fire, R magazine, 1-4 weapons")
+]]></ProtectedString>
+						<bool name="Disabled">false</bool>
+						<Content name="LinkedSource"><null></null></Content>
+						<token name="RunContext">0</token>
+						<string name="ScriptGuid">{824951FB-B69F-4EE6-8662-E7A9A5516187}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">BulletBounceClient</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000621a</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="Folder" referent="17">
+					<Properties>
+						<Content name="ExplorerIconContent">
+							<null></null>
+						</Content>
+						<Color3 name="IconTint">
+							<R>0</R>
+							<G>0</G>
+							<B>0</B>
+						</Color3>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">Modules</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000621b</UniqueId>
+					</Properties>
+					<Item class="ModuleScript" referent="18">
+						<Properties>
+							<Content name="LinkedSource"><null></null></Content>
+							<ProtectedString name="Source"><![CDATA[--!strict
+-- HudService — minimalist HUD (design doc section 5).
+--
+-- Elements:
+--   Crosshair      center; turns green when the aimed surface ricochets
+--   Ammo label     HIDDEN by default; magazine inspection (R) shows it 2s
+--   Ricochet hint  weapon name + max ricochets, bottom center
+--   Damage edges   red screen edges flash when the local player is hit
+--   Touch buttons  fire/reload on-screen buttons, only for Touch input
+--
+-- No minimap, no permanent ammo counter: scarcity is the point.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
+local SurfaceTags = require(bulletBounce:WaitForChild("Modules"):WaitForChild("SurfaceTags"))
+local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
+
+local HudService = {}
+
+local CROSSHAIR_COLOR_DEFAULT = Color3.fromRGB(235, 235, 235)
+local CROSSHAIR_COLOR_RICOCHET = Color3.fromRGB(90, 255, 140)
+local CROSSHAIR_UPDATE_INTERVAL = 0.12
+
+local player = Players.LocalPlayer
+local camera = workspace.CurrentCamera
+
+local ammoLabel: TextLabel? = nil
+local weaponLabel: TextLabel? = nil
+local crosshairParts: { Frame }? = nil
+local damageEdges: { Frame } = {}
+local touchFireButton: TextButton? = nil
+local touchReloadButton: TextButton? = nil
+
+local hideAmmoToken = 0
+
+local function makeFrame(name: string, parent: GuiObject, size: UDim2, position: UDim2, color: Color3): Frame
+	local frame = Instance.new("Frame")
+	frame.Name = name
+	frame.AnchorPoint = Vector2.new(0.5, 0.5)
+	frame.Size = size
+	frame.Position = position
+	frame.BackgroundColor3 = color
+	frame.BorderSizePixel = 0
+	frame.Parent = parent
+	return frame
+end
+
+local function makeLabel(name: string, parent: GuiObject, position: UDim2, size: UDim2): TextLabel
+	local label = Instance.new("TextLabel")
+	label.Name = name
+	label.AnchorPoint = Vector2.new(0.5, 0.5)
+	label.Size = size
+	label.Position = position
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.GothamMedium
+	label.TextSize = 18
+	label.TextColor3 = Color3.fromRGB(235, 235, 235)
+	label.TextStrokeTransparency = 0.6
+	label.Text = ""
+	label.Parent = parent
+	return label
+end
+
+local function buildCrosshair(root: ScreenGui): ()
+	local container = Instance.new("Frame")
+	container.Name = "Crosshair"
+	container.AnchorPoint = Vector2.new(0.5, 0.5)
+	container.Size = UDim2.fromOffset(40, 40)
+	container.Position = UDim2.fromScale(0.5, 0.5)
+	container.BackgroundTransparency = 1
+	container.Parent = root
+
+	local parts = {}
+	local thickness = 2
+	local gap = 5
+	local length = 9
+
+	-- horizontal left / right, vertical top / bottom (offsets in pixels)
+	local specs = {
+		{ size = UDim2.fromOffset(length, thickness), dx = -(gap + length / 2), dy = 0 },
+		{ size = UDim2.fromOffset(length, thickness), dx = gap + length / 2, dy = 0 },
+		{ size = UDim2.fromOffset(thickness, length), dx = 0, dy = -(gap + length / 2) },
+		{ size = UDim2.fromOffset(thickness, length), dx = 0, dy = gap + length / 2 },
+	}
+
+	for i, spec in specs do
+		local bar = Instance.new("Frame")
+		bar.Name = "Bar" .. i
+		bar.AnchorPoint = Vector2.new(0.5, 0.5)
+		bar.Size = spec.size
+		bar.Position = UDim2.fromOffset(20 + spec.dx, 20 + spec.dy)
+		bar.BackgroundColor3 = CROSSHAIR_COLOR_DEFAULT
+		bar.BorderSizePixel = 0
+		bar.Parent = container
+		table.insert(parts, bar)
+	end
+
+	crosshairParts = parts
+end
+
+local function buildDamageEdges(root: ScreenGui): ()
+	damageEdges = {}
+
+	local thickness = UDim2.fromScale(0.06, 1)
+	local thicknessH = UDim2.fromScale(1, 0.06)
+
+	local specs = {
+		{ size = thicknessH, position = UDim2.fromScale(0.5, 0.03) },
+		{ size = thicknessH, position = UDim2.fromScale(0.5, 0.97) },
+		{ size = thickness, position = UDim2.fromScale(0.03, 0.5) },
+		{ size = thickness, position = UDim2.fromScale(0.97, 0.5) },
+	}
+
+	for i, spec in specs do
+		local edge = makeFrame("DamageEdge" .. i, root, spec.size, spec.position, Color3.fromRGB(200, 20, 20))
+		edge.BackgroundTransparency = 1
+		local gradient = Instance.new("UIGradient")
+		gradient.Rotation = 90
+		gradient.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.2),
+			NumberSequenceKeypoint.new(0.5, 0.75),
+			NumberSequenceKeypoint.new(1, 0.2),
+		})
+		gradient.Parent = edge
+		table.insert(damageEdges, edge)
+	end
+end
+
+local function buildTouchButtons(root: ScreenGui): ()
+	local fire = Instance.new("TextButton")
+	fire.Name = "TouchFire"
+	fire.AnchorPoint = Vector2.new(0.5, 0.5)
+	fire.Size = UDim2.fromOffset(110, 110)
+	fire.Position = UDim2.new(1, -90, 1, -110)
+	fire.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	fire.BackgroundTransparency = 0.35
+	fire.Text = "FOGO"
+	fire.TextColor3 = Color3.fromRGB(255, 255, 255)
+	fire.Font = Enum.Font.GothamBold
+	fire.TextSize = 20
+	fire.Visible = false
+	fire.Parent = root
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0.5, 0)
+	corner.Parent = fire
+	touchFireButton = fire
+
+	local reload = Instance.new("TextButton")
+	reload.Name = "TouchReload"
+	reload.AnchorPoint = Vector2.new(0.5, 0.5)
+	reload.Size = UDim2.fromOffset(70, 70)
+	reload.Position = UDim2.new(1, -90, 1, -220)
+	reload.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	reload.BackgroundTransparency = 0.35
+	reload.Text = "PENTE"
+	reload.TextColor3 = Color3.fromRGB(255, 255, 255)
+	reload.Font = Enum.Font.GothamBold
+	reload.TextSize = 14
+	reload.Visible = false
+	reload.Parent = root
+	local reloadCorner = Instance.new("UICorner")
+	reloadCorner.CornerRadius = UDim.new(0.5, 0)
+	reloadCorner.Parent = reload
+	touchReloadButton = reload
+
+	local function updateVisibility(): ()
+		local isTouch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		fire.Visible = isTouch
+		reload.Visible = isTouch
+	end
+
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(updateVisibility)
+	updateVisibility()
+end
+
+local function startCrosshairTracker(): ()
+	task.spawn(function()
+		local rayParams = RaycastParams.new()
+		rayParams.FilterType = Enum.RaycastFilterType.Exclude
+
+		while camera ~= nil do
+			local parts = crosshairParts
+			if parts ~= nil then
+				local viewportSize = camera.ViewportSize
+				local ray = camera:ViewportPointToRay(viewportSize.X / 2, viewportSize.Y / 2)
+
+				rayParams.FilterDescendantsInstances = { player.Character }
+				local result = workspace:Raycast(ray.Origin, ray.Direction * 60, rayParams)
+
+				local color = CROSSHAIR_COLOR_DEFAULT
+				if result ~= nil and SurfaceTags.isRicochet(result.Instance) then
+					color = CROSSHAIR_COLOR_RICOCHET
+				end
+
+				for _, bar in parts do
+					if bar.BackgroundColor3 ~= color then
+						bar.BackgroundColor3 = color
+					end
+				end
+			end
+			task.wait(CROSSHAIR_UPDATE_INTERVAL)
+		end
+	end)
+end
+
+--[[
+	Creates the HUD. Must run before InputService.init so the touch buttons
+	exist for the UIButton bindings. Returns the buttons for input wiring.
+]]
+function HudService.init(): { fire: TextButton?, reload: TextButton? }
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "BulletBounceHud"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 10
+	gui.Parent = player:WaitForChild("PlayerGui")
+
+	buildCrosshair(gui)
+	buildDamageEdges(gui)
+	buildTouchButtons(gui)
+
+	ammoLabel = makeLabel("AmmoLabel", gui, UDim2.new(0.5, 0, 0.86, 0), UDim2.fromOffset(300, 30))
+	-- TTK heritage: the magazine is hidden until inspected (R).
+	ammoLabel.Visible = false
+	weaponLabel = makeLabel("WeaponLabel", gui, UDim2.new(0.5, 0, 0.92, 0), UDim2.fromOffset(500, 24))
+	weaponLabel.TextSize = 15
+
+	startCrosshairTracker()
+
+	return {
+		fire = touchFireButton,
+		reload = touchReloadButton,
+	}
+end
+
+--[[
+	Shows the magazine count for `seconds` (TTK-style manual inspection),
+	then hides it again.
+]]
+function HudService.showAmmo(ammo: number, weaponId: string, seconds: number?): ()
+	local label = ammoLabel
+	if label == nil then
+		return
+	end
+
+	hideAmmoToken += 1
+	local token = hideAmmoToken
+
+	local config = WeaponConfig[weaponId]
+	label.Text = string.format("PENTE  %d / %d", ammo, config.magazineSize)
+	label.Visible = true
+	label.TextTransparency = 0
+
+	task.delay(seconds or 2, function()
+		if hideAmmoToken == token then
+			label.Visible = false
+		end
+	end)
+end
+
+function HudService.setWeapon(weaponId: string): ()
+	local label = weaponLabel
+	if label == nil then
+		return
+	end
+
+	local config = WeaponConfig[weaponId]
+	label.Text = string.format("%s   ·   quiques máx: %d", config.name, config.maxRicochets)
+end
+
+function HudService.flashDamage(): ()
+	local tweenInfo = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+
+	for _, edge in damageEdges do
+		edge.BackgroundTransparency = 1
+		local tween = TweenService:Create(edge, tweenInfo, { BackgroundTransparency = 0.35 })
+		tween:Play()
+	end
+
+	task.delay(0.55, function()
+		for _, edge in damageEdges do
+			local tween = TweenService:Create(edge, tweenInfo, { BackgroundTransparency = 1 })
+			tween:Play()
+		end
+	end)
+end
+
+return HudService
+]]></ProtectedString>
+							<string name="ScriptGuid">{09AD1D99-E8FA-4F85-8D3A-6C993C275D8B}</string>
+							<BinaryString name="AttributesSerialize"></BinaryString>
+							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+							<bool name="DefinesCapabilities">false</bool>
+							<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+							<string name="Name">HudService</string>
+							<BinaryString name="SerializedOverrides"></BinaryString>
+							<int64 name="SourceAssetId">-1</int64>
+							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+							<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000621c</UniqueId>
+						</Properties>
+					</Item>
+					<Item class="ModuleScript" referent="19">
+						<Properties>
+							<Content name="LinkedSource"><null></null></Content>
+							<ProtectedString name="Source"><![CDATA[--!strict
+-- InputService — gameplay controls via the Input Action System
+-- (InputContext -> InputAction -> InputBinding), the recommended
+-- cross-device replacement for UserInputService.InputBegan.
+--
+-- One handler per action covers keyboard, gamepad and touch:
+--   Fire       MouseLeftButton | ButtonR2  | on-screen button (touch)
+--   Reload     R                  | DPadUp     | on-screen button (touch)
+--   Weapon1-4  One..Four          (keyboard direct select)
+--   PrevWeapon / NextWeapon       ButtonL1 / ButtonR1 (gamepad cycle)
+--
+-- Touch buttons are created by HudService and passed in via `touchButtons`
+-- so the InputBindings can drive them with UIButton.
+
+local Players = game:GetService("Players")
+
+local InputService = {}
+
+export type InputHandlers = {
+	onFire: () -> (),
+	onReload: (weaponIdHint: string?) -> (),
+	onWeaponSelected: (index: number) -> (),
+	onWeaponCycle: (delta: number) -> (),
+	touchButtons: { fire: TextButton?, reload: TextButton? }?,
+}
+
+local WEAPON_KEYS = {
+	{ key = Enum.KeyCode.One, index = 1 },
+	{ key = Enum.KeyCode.Two, index = 2 },
+	{ key = Enum.KeyCode.Three, index = 3 },
+	{ key = Enum.KeyCode.Four, index = 4 },
+}
+
+local function makeAction(context: Instance, name: string, actionType: Enum.InputActionType): InputAction
+	local action = Instance.new("InputAction")
+	action.Name = name
+	action.Type = actionType
+	action.Parent = context
+	return action
+end
+
+local function bindKeyCode(action: InputAction, keyCode: Enum.KeyCode): InputBinding
+	local binding = Instance.new("InputBinding")
+	binding.KeyCode = keyCode
+	binding.Parent = action
+	return binding
+end
+
+local function bindUIButton(action: InputAction, button: GuiObject?): InputBinding?
+	if button == nil then
+		return nil
+	end
+
+	local binding = Instance.new("InputBinding")
+	binding.UIButton = button
+	binding.Parent = action
+	return binding
+end
+
+--[[
+	Creates the PlayContext under the local player's PlayerScripts and wires
+	handlers. Returns the context so other systems can disable it (menus etc).
+]]
+function InputService.init(handlers: InputHandlers): InputContext
+	local player = Players.LocalPlayer
+
+	local context = Instance.new("InputContext")
+	context.Name = "PlayContext"
+	context.Priority = 1000
+
+	-- Fire ----------------------------------------------------------------
+	local fire = makeAction(context, "Fire", Enum.InputActionType.Bool)
+	bindKeyCode(fire, Enum.KeyCode.MouseLeftButton) -- keyboard + mouse
+	bindKeyCode(fire, Enum.KeyCode.ButtonR2) -- gamepad trigger
+	if handlers.touchButtons then
+		bindUIButton(fire, handlers.touchButtons.fire)
+	end
+	fire.Pressed:Connect(handlers.onFire)
+
+	-- Reload / magazine inspection ---------------------------------------
+	local reload = makeAction(context, "Reload", Enum.InputActionType.Bool)
+	bindKeyCode(reload, Enum.KeyCode.R)
+	bindKeyCode(reload, Enum.KeyCode.DPadUp)
+	if handlers.touchButtons then
+		bindUIButton(reload, handlers.touchButtons.reload)
+	end
+	reload.Pressed:Connect(function()
+		handlers.onReload(nil)
+	end)
+
+	-- Direct weapon select (keyboard) ------------------------------------
+	for _, entry in WEAPON_KEYS do
+		local action = makeAction(context, "Weapon" .. entry.index, Enum.InputActionType.Bool)
+		bindKeyCode(action, entry.key)
+		local index = entry.index
+		action.Pressed:Connect(function()
+			handlers.onWeaponSelected(index)
+		end)
+	end
+
+	-- Weapon cycle (gamepad) ---------------------------------------------
+	local prevWeapon = makeAction(context, "PrevWeapon", Enum.InputActionType.Bool)
+	bindKeyCode(prevWeapon, Enum.KeyCode.ButtonL1)
+	prevWeapon.Pressed:Connect(function()
+		handlers.onWeaponCycle(-1)
+	end)
+
+	local nextWeapon = makeAction(context, "NextWeapon", Enum.InputActionType.Bool)
+	bindKeyCode(nextWeapon, Enum.KeyCode.ButtonR1)
+	nextWeapon.Pressed:Connect(function()
+		handlers.onWeaponCycle(1)
+	end)
+
+	context.Parent = player:WaitForChild("PlayerScripts")
+
+	return context
+end
+
+return InputService
+]]></ProtectedString>
+							<string name="ScriptGuid">{17CB49A9-DD72-4D6F-8D0A-7C691C57688A}</string>
+							<BinaryString name="AttributesSerialize"></BinaryString>
+							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+							<bool name="DefinesCapabilities">false</bool>
+							<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+							<string name="Name">InputService</string>
+							<BinaryString name="SerializedOverrides"></BinaryString>
+							<int64 name="SourceAssetId">-1</int64>
+							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+							<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000621d</UniqueId>
+						</Properties>
+					</Item>
+					<Item class="ModuleScript" referent="20">
+						<Properties>
+							<Content name="LinkedSource"><null></null></Content>
+							<ProtectedString name="Source"><![CDATA[--!strict
+-- TracerService — renders bullet trajectories in the world.
+--
+-- Two sources of truth:
+--   1. Prediction (local, instant): the client raycasts the SAME shared
+--      RicochetCalculator the server uses, so the tracer appears the moment
+--      the trigger is pulled (< 1 frame of intent, no round trip).
+--   2. Server confirmation: trajectories replicated via FireEvent for OTHER
+--      players' shots. Our own shots are not re-rendered from the server to
+--      avoid double tracers (the prediction already showed them).
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+
+local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
+local Types = require(bulletBounce:WaitForChild("Shared"):WaitForChild("Types"))
+local RicochetCalculator = require(bulletBounce:WaitForChild("Modules"):WaitForChild("RicochetCalculator"))
+local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
+
+local TracerService = {}
+
+local TRACER_LIFETIME = 1.5
+
+local tracerFolder: Folder? = nil
+
+local function getFolder(): Folder
+	local existing = tracerFolder
+	if existing ~= nil and existing.Parent ~= nil then
+		return existing
+	end
+
+	local folder = Instance.new("Folder")
+	folder.Name = "BulletBounceTracers"
+	folder.Parent = workspace
+	tracerFolder = folder
+	return folder
 end
 
 local function makeAttachment(parent: BasePart, name: string): Attachment
@@ -1463,14 +2074,14 @@ local function makeAnchorPart(position: Vector3): BasePart
 	part.CanTouch = false
 	part.Anchored = true
 	part.CFrame = CFrame.lookAt(position, position + Vector3.yAxis)
-	part.Parent = tracerFolder
+	part.Parent = getFolder()
 	return part
 end
 
-local function renderTracer(payload: Types.ShotPayload): ()
-	local color = WeaponConfig[payload.weaponId].tracerColor
+local function renderSegments(segments: { Types.TrajectorySegment }, color: Color3): ()
+	local folder = getFolder()
 
-	for _, segment in payload.segments do
+	for _, segment in segments do
 		local startPart = makeAnchorPart(segment.start)
 		local endPart = makeAnchorPart(segment.finish)
 
@@ -1484,7 +2095,7 @@ local function renderTracer(payload: Types.ShotPayload): ()
 		beam.LightEmission = 1
 		beam.LightInfluence = 0
 		beam.Brightness = 2
-		beam.Parent = tracerFolder
+		beam.Parent = folder
 
 		task.delay(TRACER_LIFETIME, function()
 			startPart:Destroy()
@@ -1493,68 +2104,51 @@ local function renderTracer(payload: Types.ShotPayload): ()
 	end
 end
 
-fireEvent.OnClientEvent:Connect(function(payload: any)
-	local ok, err = pcall(renderTracer, payload :: Types.ShotPayload)
-	if not ok then
-		warn("[BulletBounce] tracer render failed:", err)
-	end
-end)
-
-local function fireCurrentWeapon(): ()
-	local character = player.Character
-	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
-	if rootPart == nil or not rootPart:IsA("BasePart") then
-		return
-	end
-
-	-- Fire from the camera: direction is what the player sees.
-	local origin = camera.CFrame.Position
-	local direction = camera.CFrame.LookVector
-
-	requestFire:FireServer(currentWeaponId(), origin, direction)
+--[[
+	Renders a trajectory replicated by the server (other players' shots).
+]]
+function TracerService.renderServerPayload(payload: Types.ShotPayload): ()
+	local color = WeaponConfig[payload.weaponId].tracerColor
+	renderSegments(payload.segments, color)
 end
 
-Users.InputBegan:Connect(function(input: InputObject, gameProcessed: boolean)
-	if gameProcessed then
-		return
-	end
+--[[
+	Local prediction for the local player's shot: runs the same simulation
+	the server runs and renders immediately. Returns the predicted bounce
+	count so the HUD can show it.
+]]
+function TracerService.predict(weaponId: string, origin: Vector3, direction: Vector3): number
+	local config = WeaponConfig[weaponId]
+	local localPlayer = Players.LocalPlayer
 
-	if input.UserInputType == Enum.UserInputType.MouseButton1 then
-		fireCurrentWeapon()
-	elseif input.UserInputType == Enum.UserInputType.Keyboard then
-		local key = input.KeyCode
-		if key == Enum.KeyCode.One then
-			currentWeaponIndex = 1
-		elseif key == Enum.KeyCode.Two then
-			currentWeaponIndex = 2
-		elseif key == Enum.KeyCode.Three then
-			currentWeaponIndex = 3
-		elseif key == Enum.KeyCode.Four then
-			currentWeaponIndex = 4
-		end
-	end
-end)
+	local trajectory = RicochetCalculator.computeBounce(origin, direction, config.maxRicochets, {
+		range = config.range,
+		ignoreDescendants = { localPlayer.Character },
+	})
 
-print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
+	renderSegments(trajectory.segments, config.tracerColor)
+
+	return trajectory.bounces
+end
+
+return TracerService
 ]]></ProtectedString>
-						<bool name="Disabled">false</bool>
-						<Content name="LinkedSource"><null></null></Content>
-						<token name="RunContext">0</token>
-						<string name="ScriptGuid">{79ECD00C-34E5-4B6C-92E1-652B9797B289}</string>
-						<BinaryString name="AttributesSerialize"></BinaryString>
-						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-						<bool name="DefinesCapabilities">false</bool>
-						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-						<string name="Name">BulletBounceClient</string>
-						<BinaryString name="SerializedOverrides"></BinaryString>
-						<int64 name="SourceAssetId">-1</int64>
-						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c71</UniqueId>
-					</Properties>
+							<string name="ScriptGuid">{8FA6150F-A04C-4369-BDD8-3F2B82AB6679}</string>
+							<BinaryString name="AttributesSerialize"></BinaryString>
+							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+							<bool name="DefinesCapabilities">false</bool>
+							<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+							<string name="Name">TracerService</string>
+							<BinaryString name="SerializedOverrides"></BinaryString>
+							<int64 name="SourceAssetId">-1</int64>
+							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+							<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000621e</UniqueId>
+						</Properties>
+					</Item>
 				</Item>
 			</Item>
 		</Item>
-		<Item class="StarterCharacterScripts" referent="RBX04485E4DB6044F3BA429028338908380">
+		<Item class="StarterCharacterScripts" referent="RBX6A05CAA4D133405AB7CF989853C73AF4">
 			<Properties>
 				<BinaryString name="AttributesSerialize"></BinaryString>
 				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1564,11 +2158,11 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c73</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006224</UniqueId>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="StarterPack" referent="RBX4E6FC91370F64D08AB556A29D2026F2A">
+	<Item class="StarterPack" referent="RBX79487DD4906E4A78A572AC7224442CD8">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1578,10 +2172,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c0a</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061ac</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="StarterGui" referent="RBXFC1DAFF0A923460D8F302F21096A49B9">
+	<Item class="StarterGui" referent="RBXACEA72F0698149D9A19B8C89DBDBDE45">
 		<Properties>
 			<token name="ClipsDescendantsSupportsRotation">0</token>
 			<token name="InteractionMode">0</token>
@@ -1600,10 +2194,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c0b</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061ad</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="LocalizationService" referent="RBX20B1BD7722A1407CA49CB33920BEE277">
+	<Item class="LocalizationService" referent="RBX17D29F586EF949B59755F277A12BB77B">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1613,10 +2207,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c0d</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061af</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="TeleportService" referent="RBX25F4E4517FCB443CBEF59AC13AD96D7B">
+	<Item class="TeleportService" referent="RBX15DE9429A9004F4C9A5CF320DB3A006A">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1626,10 +2220,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c11</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061b3</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="PhysicsService" referent="RBX5B6089E618D14DAF863216E5BD1D5374">
+	<Item class="PhysicsService" referent="RBXB41AE94C79674EDCAA716819643A451A">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1639,10 +2233,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c13</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061b5</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="InsertService" referent="RBX3D52F9094A264C769A0786491FFF1E6D">
+	<Item class="InsertService" referent="RBX8702A2FE0B214A1FBEC7FC2B56DB8700">
 		<Properties>
 			<bool name="AllowInsertFreeModels">false</bool>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -1653,11 +2247,11 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c16</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061b8</UniqueId>
 		</Properties>
-		<Item class="StringValue" referent="RBXE33C6D48A3E24A2C8B90663AE50459B1">
+		<Item class="StringValue" referent="RBXA3519996C7D04EC2ABD5C5DEFCAFDC03">
 			<Properties>
-				<string name="Value">{FF14C83D-942F-498F-9C46-D2DE904F0431}</string>
+				<string name="Value">{D7E5FAD0-3BBE-4058-889C-73C55BA85C86}</string>
 				<BinaryString name="AttributesSerialize"></BinaryString>
 				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 				<bool name="DefinesCapabilities">false</bool>
@@ -1666,11 +2260,11 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000010ec</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006690</UniqueId>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="GamePassService" referent="RBXA58A680CB18646ADBDE267C9BA6E9DF4">
+	<Item class="GamePassService" referent="RBXAD4A602389CE42F6BBF961A6DB03164C">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1680,10 +2274,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c17</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061b9</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Debris" referent="RBX75F5F59413F14B2CAF443B81FF0B7E78">
+	<Item class="Debris" referent="RBX11D2B86132354089830E47F51CB5DBA0">
 		<Properties>
 			<int name="MaxItems">1000</int>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -1694,10 +2288,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c18</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061ba</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="CookiesService" referent="RBXA5FE57D7A72A43399F27C09D1795850D">
+	<Item class="CookiesService" referent="RBXF64673D53985490DBDEA2CB9557F103A">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1707,10 +2301,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c19</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061bb</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Selection" referent="RBX307B6303D11941CD9F2B00D9D54347AB">
+	<Item class="Selection" referent="RBX875A74F9B57443EA92A5D626FAEEC34A">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1720,10 +2314,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c1a</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061bc</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="VRService" referent="RBXA2AAC884D9BB4AF990AAA73DDEBB804F">
+	<Item class="VRService" referent="RBX1483FB39610445D1B5E51227F26BD97F">
 		<Properties>
 			<token name="AutomaticScaling">0</token>
 			<bool name="AvatarGestures">false</bool>
@@ -1738,10 +2332,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c1e</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061c0</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="ContextActionService" referent="RBXB0AE88B97B294FABBBD4B6247DFB0711">
+	<Item class="ContextActionService" referent="RBX54F05B04B23F42D49BC46B8642CFC34D">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1751,10 +2345,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c1f</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061c1</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="ScriptService" referent="RBX5E952E187A404579A7F978195DC504B1">
+	<Item class="ScriptService" referent="RBXF8BE417E1A194FCDACA4F92A73938D41">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1764,10 +2358,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c20</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061c2</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="AssetService" referent="RBX3A60712915834A08A2DC17AE701A965D">
+	<Item class="AssetService" referent="RBX3D2E04111D76419D96F84573891A743E">
 		<Properties>
 			<bool name="AllowInsertFreeAssets">false</bool>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -1778,10 +2372,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c21</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061c3</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="TouchInputService" referent="RBXF5E665080BDB41AF92503C58133872C6">
+	<Item class="TouchInputService" referent="RBXA74E87E20365416D9F84AA3E835813BE">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1791,10 +2385,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c23</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061c5</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="AvatarSettings" referent="RBX40600D11668B41D18B09AEBFF24D7C6A">
+	<Item class="AvatarSettings" referent="RBXF034FCAA868642BBBDEC62504B4BA831">
 		<Properties>
 			<int name="RulesSchemaVersion">0</int>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -1805,10 +2399,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c29</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061cb</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Packages" referent="RBXAD42107CE95446B4BB7A8DDA7E06DF00">
+	<Item class="Packages" referent="RBX199EA4C96FAA41B1A982C1711EA13289">
 		<Properties>
 			<bool name="IsDehydrated">false</bool>
 			<bool name="OverridesRecalculated">false</bool>
@@ -1822,10 +2416,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c2d</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061cf</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="GuidRegistryService" referent="RBX0CB00534E3C94B6A85C15C4C4777F1E2">
+	<Item class="GuidRegistryService" referent="RBX75BF418C56EE48D4AD9BF22AA71E7626">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1835,10 +2429,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c2e</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061d0</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="LuaWebService" referent="RBX81B1B97338A243AFB6EAED8D4537676A">
+	<Item class="LuaWebService" referent="RBX71740A476AC74CF9A3B34ABD7BA7598F">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1848,10 +2442,10 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c39</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061d7</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="ProcessInstancePhysicsService" referent="RBX6E31B5A6461841049987C5EF56BA3122">
+	<Item class="ProcessInstancePhysicsService" referent="RBXE6645317D8704FE2888BDC4EC5E3FE87">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -1861,7 +2455,7 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c3a</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061d8</UniqueId>
 		</Properties>
 	</Item>
 	<Item class="ReplicatedStorage" referent="0">
@@ -1874,7 +2468,7 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c3b</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061d9</UniqueId>
 		</Properties>
 		<Item class="Folder" referent="1">
 			<Properties>
@@ -1894,7 +2488,7 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c61</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006203</UniqueId>
 			</Properties>
 			<Item class="Folder" referent="2">
 				<Properties>
@@ -1914,7 +2508,7 @@ print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c62</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006204</UniqueId>
 				</Properties>
 				<Item class="ModuleScript" referent="3">
 					<Properties>
@@ -2134,7 +2728,7 @@ end
 
 return RicochetCalculator
 ]]></ProtectedString>
-						<string name="ScriptGuid">{0310A763-3AB0-4CDB-9963-7D39ABBA3183}</string>
+						<string name="ScriptGuid">{8F3F8280-0E72-4AD5-B7ED-73AA3BCDE0FE}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -2143,7 +2737,7 @@ return RicochetCalculator
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c63</UniqueId>
+						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006205</UniqueId>
 					</Properties>
 				</Item>
 				<Item class="ModuleScript" referent="4">
@@ -2196,7 +2790,7 @@ end
 
 return SurfaceTags
 ]]></ProtectedString>
-						<string name="ScriptGuid">{F5897C06-284E-480B-B668-67192E003501}</string>
+						<string name="ScriptGuid">{D1C74A85-2DDB-4BAD-8792-0567C004F837}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -2205,7 +2799,7 @@ return SurfaceTags
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c64</UniqueId>
+						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006206</UniqueId>
 					</Properties>
 				</Item>
 				<Item class="ModuleScript" referent="5">
@@ -2277,7 +2871,7 @@ local WeaponConfig: { [string]: ConfigTable } = {
 
 return WeaponConfig
 ]]></ProtectedString>
-						<string name="ScriptGuid">{919A8DEF-E681-4B5A-82E2-550D482D1A68}</string>
+						<string name="ScriptGuid">{BAFB456C-7EFC-4FDA-BDC8-5D6B372D9311}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -2286,7 +2880,7 @@ return WeaponConfig
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c65</UniqueId>
+						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006207</UniqueId>
 					</Properties>
 				</Item>
 			</Item>
@@ -2308,7 +2902,7 @@ return WeaponConfig
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c66</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006208</UniqueId>
 				</Properties>
 				<Item class="ModuleScript" referent="7">
 					<Properties>
@@ -2375,7 +2969,7 @@ export type ShotPayload = {
 
 return {}
 ]]></ProtectedString>
-						<string name="ScriptGuid">{9EAF6DA7-F604-4FD4-932E-DF110E443A7A}</string>
+						<string name="ScriptGuid">{9AA7670D-58E3-4BB2-89A3-5FD0EBBF864B}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -2384,7 +2978,7 @@ return {}
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c67</UniqueId>
+						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006209</UniqueId>
 					</Properties>
 				</Item>
 			</Item>
@@ -2401,7 +2995,7 @@ return {}
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c3c</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061da</UniqueId>
 		</Properties>
 		<Item class="Folder" referent="9">
 			<Properties>
@@ -2421,7 +3015,7 @@ return {}
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c6a</UniqueId>
+				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006210</UniqueId>
 			</Properties>
 			<Item class="ModuleScript" referent="10">
 				<Properties>
@@ -2566,7 +3160,7 @@ end
 
 return AntiCheat
 ]]></ProtectedString>
-					<string name="ScriptGuid">{7AF6E06C-717E-4706-AFC7-2036496F55ED}</string>
+					<string name="ScriptGuid">{D4EE2C77-AD38-476E-9C44-172C8194EA69}</string>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
@@ -2575,7 +3169,7 @@ return AntiCheat
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c6b</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006211</UniqueId>
 				</Properties>
 			</Item>
 			<Item class="ModuleScript" referent="11">
@@ -2605,6 +3199,12 @@ local ProjectileService = {}
 
 local remotes = bulletBounce:WaitForChild("Remotes")
 local fireEvent = remotes:WaitForChild("FireEvent")
+local damageEvent = remotes:WaitForChild("DamageEvent")
+local ammoSyncEvent = remotes:WaitForChild("AmmoSyncEvent")
+
+-- Automatic reload when the magazine runs dry: slow enough to keep the
+-- TTK tension (docs: scarce ammo), no manual reload spam.
+local AUTO_RELOAD_TIME = 1.5
 
 --[[
 	Returns the bounce count that applied to the segment where a hit happened
@@ -2684,8 +3284,8 @@ function ProjectileService.processShot(
 			finalBounces = trajectory.bounces
 		end
 
-		-- First pellet that hits a living target lands damage; further
-		-- pellets can still hit other targets.
+		-- Every pellet that hits a living target lands damage (reduced by
+		-- the bounces it already took); further pellets can hit others.
 		local hit = trajectory.hit
 		if hit ~= nil and hit.humanoid.Health > 0 and hit.character ~= player.Character then
 			local damage = RicochetCalculator.applyBouncePenalties(
@@ -2700,10 +3300,41 @@ function ProjectileService.processShot(
 			if finalHit == nil then
 				finalHit = hit
 			end
+
+			-- Damage feedback to the victim's client (red edges + sound hook).
+			local victim = Players:GetPlayerFromCharacter(hit.character)
+			if victim ~= nil then
+				damageEvent:FireClient(victim, damage, player.Name)
+			end
 		end
 	end
 
 	AntiCheat.consumeShot(player, id)
+
+	-- Authoritative ammo sync to the shooter + automatic reload when dry.
+	local ammoNow = AntiCheat.getAmmo(player, id)
+	if ammoNow ~= nil then
+		ammoSyncEvent:FireClient(player, id, ammoNow, false)
+
+		if ammoNow == 0 then
+			task.delay(AUTO_RELOAD_TIME, function()
+				if player.Parent == nil then
+					return
+				end
+
+				-- Only refill if still empty (player may have rejoined/reset
+				-- state; avoids overwriting a fresh magazine).
+				local current = AntiCheat.getAmmo(player, id)
+				if current == 0 then
+					AntiCheat.reload(player, id)
+					local refilled = AntiCheat.getAmmo(player, id)
+					if refilled ~= nil then
+						ammoSyncEvent:FireClient(player, id, refilled, false)
+					end
+				end
+			end)
+		end
+	end
 
 	local payload: Types.ShotPayload = {
 		shooter = player,
@@ -2720,7 +3351,7 @@ end
 
 return ProjectileService
 ]]></ProtectedString>
-					<string name="ScriptGuid">{F91DF917-DBBB-491E-A751-9A7AFF172E28}</string>
+					<string name="ScriptGuid">{6F7FDF10-EAAF-4AF4-BCB4-7E8E5078414B}</string>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
@@ -2729,7 +3360,7 @@ return ProjectileService
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c6c</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006212</UniqueId>
 				</Properties>
 			</Item>
 			<Item class="Script" referent="12">
@@ -2738,13 +3369,21 @@ return ProjectileService
 -- ServerMain — bootstrap for the Bullet Bounce server side.
 --
 -- Creates the remote contract, wires player lifecycle to AntiCheat and
--- exposes the single trusted entry point for shooting: RequestFire.
+-- exposes the trusted entry points: RequestFire, InspectRequest.
+--
+-- Remote contract:
+--   RequestFire     client -> server   shot request (weaponId, origin, direction)
+--   InspectRequest  client -> server   magazine inspection (weaponId)
+--   FireEvent       server -> clients  replicated trajectory (tracers)
+--   AmmoSyncEvent   server -> shooter  authoritative ammo (weaponId, ammo, isInspect)
+--   DamageEvent     server -> victim   damage feedback (damage, attackerName)
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 local Players = game:GetService("Players")
 
 local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
+local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
 
 -- 1) Remote contract (created before anything else requires it).
 local remotes = bulletBounce:FindFirstChild("Remotes")
@@ -2769,31 +3408,51 @@ local function ensureRemote(name: string, className: string): RemoteEvent
 	return remote :: RemoteEvent
 end
 
-local fireEvent = ensureRemote("FireEvent", "RemoteEvent") -- server -> clients: trajectory
-local requestFire = ensureRemote("RequestFire", "RemoteEvent") -- client -> server: shot request
+local fireEvent = ensureRemote("FireEvent", "RemoteEvent")
+local requestFire = ensureRemote("RequestFire", "RemoteEvent")
+local inspectRequest = ensureRemote("InspectRequest", "RemoteEvent")
+local ammoSyncEvent = ensureRemote("AmmoSyncEvent", "RemoteEvent")
+local damageEvent = ensureRemote("DamageEvent", "RemoteEvent")
 
 -- 2) Services.
 local ProjectileService = require(ServerScriptService.BulletBounce:WaitForChild("ProjectileService"))
 local AntiCheat = require(ServerScriptService.BulletBounce:WaitForChild("AntiCheat"))
 
--- 3) Player lifecycle.
-Players.PlayerAdded:Connect(function(player: Player)
+-- 3) Player lifecycle: full magazines on join, cleanup on leave.
+local function onPlayerJoined(player: Player): ()
 	AntiCheat.onPlayerAdded(player)
-end)
 
+	for weaponId, config in WeaponConfig do
+		ammoSyncEvent:FireClient(player, weaponId, config.magazineSize, false)
+	end
+end
+
+Players.PlayerAdded:Connect(onPlayerJoined)
 Players.PlayerRemoving:Connect(function(player: Player)
 	AntiCheat.onPlayerRemoving(player)
 end)
 
 -- Handle players that joined before this script ran.
 for _, player in Players:GetPlayers() do
-	AntiCheat.onPlayerAdded(player)
+	onPlayerJoined(player)
 end
 
 -- 4) The only shooting entry point. Everything is validated server-side;
 --    the client merely asks.
 requestFire.OnServerEvent:Connect(function(player: Player, weaponId: any, origin: any, direction: any)
 	ProjectileService.processShot(player, weaponId, origin, direction)
+end)
+
+-- 5) Magazine inspection (R): the server is the source of truth for ammo.
+inspectRequest.OnServerEvent:Connect(function(player: Player, weaponId: any)
+	if typeof(weaponId) ~= "string" or WeaponConfig[weaponId :: string] == nil then
+		return
+	end
+
+	local ammo = AntiCheat.getAmmo(player, weaponId :: string)
+	if ammo ~= nil then
+		ammoSyncEvent:FireClient(player, weaponId :: string, ammo, true)
+	end
 end)
 
 print("[BulletBounce] server ready")
@@ -2803,6 +3462,9 @@ _G.BulletBounce = {
 	remotes = remotes,
 	fireEvent = fireEvent,
 	requestFire = requestFire,
+	inspectRequest = inspectRequest,
+	ammoSyncEvent = ammoSyncEvent,
+	damageEvent = damageEvent,
 	ProjectileService = ProjectileService,
 	AntiCheat = AntiCheat,
 }
@@ -2810,7 +3472,7 @@ _G.BulletBounce = {
 					<bool name="Disabled">false</bool>
 					<Content name="LinkedSource"><null></null></Content>
 					<token name="RunContext">0</token>
-					<string name="ScriptGuid">{77078DDB-DE51-4C45-87B7-7F226F9AF84E}</string>
+					<string name="ScriptGuid">{E1510049-4D0A-4FDE-9838-FE06D4D2AD5D}</string>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
@@ -2819,12 +3481,12 @@ _G.BulletBounce = {
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c6d</UniqueId>
+					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006213</UniqueId>
 				</Properties>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBX98E1418A2C9642DEA43B7466F3EA324D">
+	<Item class="ServerStorage" referent="RBXF59F77DFB4BE417DB3308825B2007256">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -2834,10 +3496,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c3d</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061db</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="ServiceVisibilityService" referent="RBXE4EF1036739148EB8498BCAF3EEF5EC9">
+	<Item class="ServiceVisibilityService" referent="RBX453D6DE89FAB449AA4817D52B7F269E5">
 		<Properties>
 			<BinaryString name="HiddenServices">AAAAAA==</BinaryString>
 			<BinaryString name="VisibleServices">AAAAAA==</BinaryString>
@@ -2849,10 +3511,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c43</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061e3</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="VideoService" referent="RBX698E1A01018946398DC2114AB3EE7BB9">
+	<Item class="VideoService" referent="RBX0CFDC90ABB9044A1AAF4B0D0ED80D072">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -2862,10 +3524,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c5c</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061fe</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBXA9A68308680C49F59346BD5E8A6695F6">
+	<Item class="HttpService" referent="RBX3D682EBF790F418CAFB4C58C9508BF04">
 		<Properties>
 			<bool name="HttpEnabled">false</bool>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -2876,10 +3538,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c5d</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000061ff</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Lighting" referent="RBX7C5FF005F9324182BD8E69181E4E0AB0">
+	<Item class="Lighting" referent="RBX639F4B914AEF451A88C15817B3999095">
 		<Properties>
 			<Color3 name="Ambient">
 				<R>0.5</R>
@@ -2931,10 +3593,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c81</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000622a</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="LodDataService" referent="RBX446DB1DF3FCC466E9B3281216A1F6E14">
+	<Item class="LodDataService" referent="RBXB0AEC05A7DB946679C5761AE94AD57E5">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -2944,10 +3606,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c84</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000622d</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="VideoScreenCaptureService" referent="RBX83DB6158D62748B2B006E9C037AF1553">
+	<Item class="VideoScreenCaptureService" referent="RBXDAE23B3596EB486A90202A1BE0D81CA2">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -2957,49 +3619,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000c86</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000622f</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="SerializationService" referent="RBX24AB95776E32487EBEE7B353AAA26517">
-		<Properties>
-			<BinaryString name="AttributesSerialize"></BinaryString>
-			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-			<bool name="DefinesCapabilities">false</bool>
-			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-			<string name="Name">SerializationService</string>
-			<BinaryString name="SerializedOverrides"></BinaryString>
-			<int64 name="SourceAssetId">-1</int64>
-			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000cd9</UniqueId>
-		</Properties>
-	</Item>
-	<Item class="VirtualInputManager" referent="RBX55218CCB3FB04B9B8E548BCBBE17A793">
-		<Properties>
-			<BinaryString name="AttributesSerialize"></BinaryString>
-			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-			<bool name="DefinesCapabilities">false</bool>
-			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-			<string name="Name">VirtualInputManager</string>
-			<BinaryString name="SerializedOverrides"></BinaryString>
-			<int64 name="SourceAssetId">-1</int64>
-			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000d31</UniqueId>
-		</Properties>
-	</Item>
-	<Item class="AnimationFromVideoCreatorService" referent="RBX6E46F8C90A174E129C8C12DBD2B5FCFA">
-		<Properties>
-			<BinaryString name="AttributesSerialize"></BinaryString>
-			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-			<bool name="DefinesCapabilities">false</bool>
-			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-			<string name="Name">Instance</string>
-			<BinaryString name="SerializedOverrides"></BinaryString>
-			<int64 name="SourceAssetId">-1</int64>
-			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000d33</UniqueId>
-		</Properties>
-	</Item>
-	<Item class="TestService" referent="RBXC4DA269502DA475197FF31387B05FF19">
+	<Item class="TestService" referent="RBX0C3D5793496742059C130D5055381C9A">
 		<Properties>
 			<bool name="AutoRuns">true</bool>
 			<string name="Description"></string>
@@ -3018,7 +3641,46 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00000f15</UniqueId>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00006282</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="VirtualInputManager" referent="RBX02790C32773A4000B92C033DAC4E806F">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">VirtualInputManager</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000062fc</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="AnimationFromVideoCreatorService" referent="RBX7A94D42A83AA4466BEED96768621589B">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">Instance</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000062fe</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="SerializationService" referent="RBX113394DCC7274118AF93AD06DB6AD7A8">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">SerializationService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000630f</UniqueId>
 		</Properties>
 	</Item>
 	<SharedStrings>
