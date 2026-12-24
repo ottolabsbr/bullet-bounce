@@ -10,34 +10,34 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 
 ## Status
 
-**Sprint 1 — Fundação (em andamento)**
+**Sprint 3 — Mapa e Polimento (concluído)**
 
-- [x] Estrutura Rojo + módulos compartilhados
-- [x] `RicochetCalculator` — reflexão vetorial + raycast iterativo (testado no Studio)
-- [x] `WeaponConfig` — 4 armas (Corner, BankShot, Skipper, Mirror)
-- [x] `ProjectileService` + `AntiCheat` — servidor autoritativo
-- [x] Traçantes visíveis no cliente (disparo de teste com M1)
-- [x] Greybox de teste com superfícies taggeadas
-- [ ] Plugin Rojo no Studio para sync ao vivo
-- [ ] Playtest completo
+- [x] Sprint 1 — Fundação: Rojo, `RicochetCalculator`, `WeaponConfig`, `ProjectileService` + `AntiCheat`, traçantes
+- [x] Sprint 2 — Combate: HUD dinâmico, munição autoritativa, recarga automática, feedback de dano, controles teclado/mouse/touch/gamepad
+- [x] Sprint 3 — Mapa e Polimento: arena "The Three Lanes" com superfícies taggeadas, sons distintos por material e validação de balanceamento (1–2 tiros por kill)
+- [ ] Playtest multiplayer completo e polimento visual final
 
 ## Estrutura
 
 ```text
 src/
 ├── shared/   → ReplicatedStorage/BulletBounce
-│   ├── Modules/   RicochetCalculator, WeaponConfig, SurfaceTags
+│   ├── Modules/   RicochetCalculator, WeaponConfig, SurfaceTags,
+│   │              SurfaceAudioConfig, ArenaLayout
 │   └── Shared/    Types
 ├── server/   → ServerScriptService/BulletBounce
-│   ├── ServerMain.server.luau   bootstrap + remotes
-│   ├── ProjectileService.luau   simulação autoritativa de tiros
-│   └── AntiCheat.luau           validação server-side
+│   ├── ServerMain.server.luau    bootstrap + remotes
+│   ├── ArenaBuilder.server.luau  garante a arena no runtime
+│   ├── ProjectileService.luau    simulação autoritativa de tiros
+│   └── AntiCheat.luau            validação server-side
 └── client/   → StarterPlayer/StarterPlayerScripts
-    └── BulletBounceClient.client.luau   teste: M1 atira, traçantes
+    ├── BulletBounceClient.client.luau   orquestração do combate
+    └── Modules/   HudService, InputService, TracerService, SurfaceAudioService
 
-place.rbxlx           place canônico (código + greybox)
+place.rbxlx           place canônico (código + arena dos três corredores)
 default.project.json  mapeamento Rojo
 build/                saída do rojo build (ignorado no git)
+dev/                  scripts de teste (greybox, balance-test)
 .skills/              skills do projeto (descobertas e fluxos)
 .docs/                documentação de design
 ```
@@ -47,22 +47,22 @@ build/                saída do rojo build (ignorado no git)
 Pré-requisitos: [Rojo](https://rojo.space) 7.x, Roblox Studio.
 
 ```powershell
-# validar sintaxe e buildar o place de teste
-rojo build --output build\sprint1.rbxlx
-
-# abrir no Studio (ou File > Open no Studio)
-# place.rbxlx é o place canônico com a greybox de teste
+# validar sintaxe e buildar o place canônico
+rojo build --output place.rbxlx
 ```
 
-Testes de física rodam via Studio MCP (`execute_luau` em contexto `Edit`) —
-veja `.skills/studio-mcp-workflow/SKILL.md` para o fluxo validado.
+O mapa é assado no `place.rbxlx` via Studio MCP (`Edit`) chamando
+`ArenaLayout.build(workspace)`; em runtime `ArenaBuilder` só reconstrói se a
+arena não existir. Veja `.skills/studio-mcp-workflow/SKILL.md` e
+`.skills/sprint3-map-audio/SKILL.md` para o fluxo validado.
 
 ## Convenções
 
 - Commits: [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`...).
   Push em todo commit. A história do git documenta a evolução do jogo.
 - Código Luau com `--!strict`.
-- Superfícies: tags CollectionService `RicochetSurface` / `AbsorbSurface`.
+- Superfícies: tags CollectionService `RicochetSurface` / `AbsorbSurface` /
+  `MirrorSurface` (visual, não balístico).
 
 ## Licença
 

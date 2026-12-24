@@ -76,6 +76,17 @@ no `InputBinding`).
 `UDim2`, `spec.position.X` é `UDim` e estoura `invalid argument #1 (UDim
 expected, got number)`. Guarde `dx`/`dy` numéricos nas specs de UI.
 
+## 10. `task.delay(t, obj:Destroy)` não parseia (Sprint 3)
+
+Referência de método solta é erro de parse no `execute_luau`: envolva sempre
+em função: `task.delay(0.5, function() obj:Destroy() end)`.
+
+## 11. `SoundService.DefaultListenerLocation` em runtime (Sprint 3)
+
+Escrever esta propriedade de um LocalScript lança
+`The current thread cannot write 'DefaultListenerLocation' (lacking capability PluginOrOpenCloud)`.
+Configure no Studio (`Edit`, via MCP) ou use `pcall` e o listener padrão.
+
 ## Verificação rápida antes de commitar
 
 ```
