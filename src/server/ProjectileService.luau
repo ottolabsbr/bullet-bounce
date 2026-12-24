@@ -22,6 +22,12 @@ local ProjectileService = {}
 
 local remotes = bulletBounce:WaitForChild("Remotes")
 local fireEvent = remotes:WaitForChild("FireEvent")
+local damageEvent = remotes:WaitForChild("DamageEvent")
+local ammoSyncEvent = remotes:WaitForChild("AmmoSyncEvent")
+
+-- Automatic reload when the magazine runs dry: slow enough to keep the
+-- TTK tension (docs: scarce ammo), no manual reload spam.
+local AUTO_RELOAD_TIME = 1.5
 
 --[[
 	Returns the bounce count that applied to the segment where a hit happened
@@ -101,8 +107,8 @@ function ProjectileService.processShot(
 			finalBounces = trajectory.bounces
 		end
 
-		-- First pellet that hits a living target lands damage; further
-		-- pellets can still hit other targets.
+		-- Every pellet that hits a living target lands damage (reduced by
+		-- the bounces it already took); further pellets can hit others.
 		local hit = trajectory.hit
 		if hit ~= nil and hit.humanoid.Health > 0 and hit.character ~= player.Character then
 			local damage = RicochetCalculator.applyBouncePenalties(
@@ -117,10 +123,41 @@ function ProjectileService.processShot(
 			if finalHit == nil then
 				finalHit = hit
 			end
+
+			-- Damage feedback to the victim's client (red edges + sound hook).
+			local victim = Players:GetPlayerFromCharacter(hit.character)
+			if victim ~= nil then
+				damageEvent:FireClient(victim, damage, player.Name)
+			end
 		end
 	end
 
 	AntiCheat.consumeShot(player, id)
+
+	-- Authoritative ammo sync to the shooter + automatic reload when dry.
+	local ammoNow = AntiCheat.getAmmo(player, id)
+	if ammoNow ~= nil then
+		ammoSyncEvent:FireClient(player, id, ammoNow, false)
+
+		if ammoNow == 0 then
+			task.delay(AUTO_RELOAD_TIME, function()
+				if player.Parent == nil then
+					return
+				end
+
+				-- Only refill if still empty (player may have rejoined/reset
+				-- state; avoids overwriting a fresh magazine).
+				local current = AntiCheat.getAmmo(player, id)
+				if current == 0 then
+					AntiCheat.reload(player, id)
+					local refilled = AntiCheat.getAmmo(player, id)
+					if refilled ~= nil then
+						ammoSyncEvent:FireClient(player, id, refilled, false)
+					end
+				end
+			end)
+		end
+	end
 
 	local payload: Types.ShotPayload = {
 		shooter = player,
