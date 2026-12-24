@@ -58,6 +58,24 @@ Funciona, mas só em type annotations — confunda com tabela vazia `{}`.
 Estratégia de debug: `pcall(require, ...)` módulo por módulo para isolar
 qual falha, depois `script_read` no source sincronizado no Studio.
 
+## 7. `script` vs irmãos no Rojo (Sprint 2)
+
+Em `src/client/BulletBounceClient.client.luau`, `Modules/` é **irmão** do
+LocalScript depois do build Rojo. `script:WaitForChild("Modules")` dá
+`Infinite yield`; o correto é `script.Parent:WaitForChild("Modules")`.
+
+## 8. KeyCodes de gamepad (Sprint 2)
+
+Nomes válidos em `Enum.KeyCode`: `ButtonR2`, `DPadUp`, `ButtonL1`,
+`ButtonR1`. **Não** existem `ButtonRt2` nem `ButtonDpadUp` (erro em runtime
+no `InputBinding`).
+
+## 9. `UDim2.X` é `UDim`, não número (Sprint 2)
+
+`UDim2.fromOffset(x, y)` exige `number`. Se uma spec guarda `position` como
+`UDim2`, `spec.position.X` é `UDim` e estoura `invalid argument #1 (UDim
+expected, got number)`. Guarde `dx`/`dy` numéricos nas specs de UI.
+
 ## Verificação rápida antes de commitar
 
 ```

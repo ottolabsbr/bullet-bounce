@@ -56,3 +56,17 @@ Fluxo validado ponta a ponta neste repo em 23/12/2026.
   segmentos consecutivos conectados (gap < 0.2 studs); máximos respeitados.
 - `applyBouncePenalties`: 2 quiques em 100 dmg → 64; Mirror mantém speed
   no primeiro quique.
+
+## Playtest de combate (Sprint 2, 24/12/2026)
+
+- Sempre `get_console_output` após `start_stop_play(true)`: os bugs de
+  `WaitForChild`, `UDim2` e `Enum.KeyCode` aparecem só em runtime do cliente.
+- `execute_luau` roda em VM separada por `datamodel_type` (`Server`/`Client`):
+  estado de módulos (ex.: `AntiCheat`) não é compartilhado entre contextos
+  nem com `_G` do Edit. Teste fluxoreal disparando `RequestFire` no **Client**.
+- Cadência é `fireRate * 0.9`; em testes de dreno de pente espere `> fireRate`
+  entre tiros ou o servidor rejeita com `cadence` e a conta não fecha.
+- Ao fechar place após playtest, `close_place` pode travar no prompt de save:
+  chame `save_place` antes de tentar de novo.
+- No Code Mode (`execute`), `setTimeout` não existe: use `shell` com
+  `Start-Sleep` para aguardar entre chamadas do MCP.
