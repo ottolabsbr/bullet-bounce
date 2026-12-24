@@ -4,8 +4,9 @@
 -- Wiring:
 --   HudService      minimalist HUD (crosshair, hidden ammo, damage edges)
 --   InputService    Input Action System controls (fire/reload/weapons)
---   TracerService   local prediction + server-confirmed tracers
---   Remotes         RequestFire / ReloadRequest / FireEvent / AmmoSyncEvent / DamageEvent
+--   TracerService       local prediction + server-confirmed tracers
+--   SurfaceAudioService distinct surface timbres + gunshot feedback
+--   Remotes             RequestFire / InspectRequest / FireEvent / AmmoSyncEvent / DamageEvent
 --
 -- Sprint 2 scope: combat feel. Movement/lean stay on default Roblox controls.
 
@@ -20,6 +21,7 @@ local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("
 local TracerService = require(script.Parent:WaitForChild("Modules"):WaitForChild("TracerService"))
 local HudService = require(script.Parent:WaitForChild("Modules"):WaitForChild("HudService"))
 local InputService = require(script.Parent:WaitForChild("Modules"):WaitForChild("InputService"))
+local SurfaceAudioService = require(script.Parent:WaitForChild("Modules"):WaitForChild("SurfaceAudioService"))
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
@@ -42,6 +44,7 @@ end
 player.CameraMode = Enum.CameraMode.LockFirstPerson
 
 -- HUD first: it creates the touch buttons the input bindings need.
+SurfaceAudioService.init()
 local touchButtons = HudService.init()
 HudService.setWeapon(currentWeaponId())
 
@@ -60,6 +63,7 @@ local function fireCurrentWeapon(): ()
 	local direction = camera.CFrame.LookVector
 
 	TracerService.predict(currentWeaponId(), origin, direction)
+	SurfaceAudioService.playGunshot(origin, true)
 	requestFire:FireServer(currentWeaponId(), origin, direction)
 end
 
@@ -91,17 +95,50 @@ InputService.init({
 	touchButtons = touchButtons,
 })
 
--- Server-confirmed trajectories: only for OTHER players (our own shots were
--- already predicted locally; re-rendering would double the tracers).
+--[[
+	Server-confirmed trajectories:
+	  - Tracers and gunshot only for OTHER players (our own were predicted).
+	  - Surface impact sounds for EVERY shot, including our own: the timbre
+	    tells the shooter which surface their ricochet hit.
+]]
+local MAX_IMPACT_SOUNDS = 4
+
 fireEvent.OnClientEvent:Connect(function(payload: any)
 	local shot = payload :: Types.ShotPayload
-	if shot.shooter == player then
-		return
+	local isLocal = shot.shooter == player
+
+	if not isLocal then
+		local first = shot.segments[1]
+		if first ~= nil then
+			SurfaceAudioService.playGunshot(first.start, false)
+		end
+
+		local ok, err = pcall(TracerService.renderServerPayload, shot)
+		if not ok then
+			warn("[BulletBounce] tracer render failed:", err)
+		end
 	end
 
-	local ok, err = pcall(TracerService.renderServerPayload, shot)
-	if not ok then
-		warn("[BulletBounce] tracer render failed:", err)
+	local playedPositions: { Vector3 } = {}
+	for _, segment in shot.segments do
+		if segment.instance == nil or #playedPositions >= MAX_IMPACT_SOUNDS then
+			continue
+		end
+
+		-- Multi-pellet weapons can land several segments on the same spot.
+		local duplicate = false
+		for _, previous in playedPositions do
+			if (previous - segment.finish).Magnitude < 1 then
+				duplicate = true
+				break
+			end
+		end
+		if duplicate then
+			continue
+		end
+
+		playedPositions[#playedPositions + 1] = segment.finish
+		SurfaceAudioService.playImpact(segment.finish, segment.instance)
 	end
 end)
 
