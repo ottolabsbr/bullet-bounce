@@ -1,128 +1,129 @@
 --!strict
--- BulletBounceClient — Sprint 1 test client.
+-- BulletBounceClient — Sprint 2 combat client.
 --
--- Scope of this sprint (from .docs roadmap): prove the ricochet loop in a
--- greybox. Left click fires the selected weapon; the server simulates the
--- trajectory and replicates it; this client renders tracers.
+-- Wiring:
+--   HudService      minimalist HUD (crosshair, hidden ammo, damage edges)
+--   InputService    Input Action System controls (fire/reload/weapons)
+--   TracerService   local prediction + server-confirmed tracers
+--   Remotes         RequestFire / ReloadRequest / FireEvent / AmmoSyncEvent / DamageEvent
 --
--- Sprint 2 will replace UserInputService with the Input Action System and
--- add client-side tracer prediction, HUD and magazine inspection.
+-- Sprint 2 scope: combat feel. Movement/lean stay on default Roblox controls.
 
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Users = game:GetService("UserInputService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
 local remotes = bulletBounce:WaitForChild("Remotes")
-local requestFire = remotes:WaitForChild("RequestFire")
-local fireEvent = remotes:WaitForChild("FireEvent")
-
-local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
 local Types = require(bulletBounce:WaitForChild("Shared"):WaitForChild("Types"))
+local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
+
+local TracerService = require(script.Parent:WaitForChild("Modules"):WaitForChild("TracerService"))
+local HudService = require(script.Parent:WaitForChild("Modules"):WaitForChild("HudService"))
+local InputService = require(script.Parent:WaitForChild("Modules"):WaitForChild("InputService"))
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
 
-local TRACER_LIFETIME = 1.5
+local requestFire = remotes:WaitForChild("RequestFire")
+local inspectRequest = remotes:WaitForChild("InspectRequest")
+local fireEvent = remotes:WaitForChild("FireEvent")
+local ammoSyncEvent = remotes:WaitForChild("AmmoSyncEvent")
+local damageEvent = remotes:WaitForChild("DamageEvent")
+
+-- Weapon order matches HUD 1-4 keys.
 local WEAPON_ORDER = { "Corner", "BankShot", "Skipper", "Mirror" }
-
 local currentWeaponIndex = 1
-
--- Tracer container, created once.
-local tracerFolder = Instance.new("Folder")
-tracerFolder.Name = "BulletBounceTracers"
-tracerFolder.Parent = workspace
 
 local function currentWeaponId(): string
 	return WEAPON_ORDER[currentWeaponIndex]
 end
 
-local function makeAttachment(parent: BasePart, name: string): Attachment
-	local attachment = Instance.new("Attachment")
-	attachment.Name = name
-	attachment.Parent = parent
-	return attachment
-end
+-- Helmet camera (TTK heritage): first person with mouse lock.
+player.CameraMode = Enum.CameraMode.LockFirstPerson
 
-local function makeAnchorPart(position: Vector3): BasePart
-	local part = Instance.new("Part")
-	part.Size = Vector3.one * 0.1
-	part.Transparency = 1
-	part.CanCollide = false
-	part.CanQuery = false
-	part.CanTouch = false
-	part.Anchored = true
-	part.CFrame = CFrame.lookAt(position, position + Vector3.yAxis)
-	part.Parent = tracerFolder
-	return part
-end
+-- HUD first: it creates the touch buttons the input bindings need.
+local touchButtons = HudService.init()
+HudService.setWeapon(currentWeaponId())
 
-local function renderTracer(payload: Types.ShotPayload): ()
-	local color = WeaponConfig[payload.weaponId].tracerColor
-
-	for _, segment in payload.segments do
-		local startPart = makeAnchorPart(segment.start)
-		local endPart = makeAnchorPart(segment.finish)
-
-		local beam = Instance.new("Beam")
-		beam.Attachment0 = makeAttachment(startPart, "Start")
-		beam.Attachment1 = makeAttachment(endPart, "End")
-		beam.Color = ColorSequence.new(color)
-		beam.Width0 = 0.15
-		beam.Width1 = 0.15
-		beam.FaceCamera = true
-		beam.LightEmission = 1
-		beam.LightInfluence = 0
-		beam.Brightness = 2
-		beam.Parent = tracerFolder
-
-		task.delay(TRACER_LIFETIME, function()
-			startPart:Destroy()
-			endPart:Destroy()
-		end)
-	end
-end
-
-fireEvent.OnClientEvent:Connect(function(payload: any)
-	local ok, err = pcall(renderTracer, payload :: Types.ShotPayload)
-	if not ok then
-		warn("[BulletBounce] tracer render failed:", err)
-	end
-end)
-
+-- Fire: predict locally (instant tracer), then ask the server to validate.
 local function fireCurrentWeapon(): ()
 	local character = player.Character
 	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
 	if rootPart == nil or not rootPart:IsA("BasePart") then
 		return
 	end
-
-	-- Fire from the camera: direction is what the player sees.
-	local origin = camera.CFrame.Position
-	local direction = camera.CFrame.LookVector
-
-	requestFire:FireServer(currentWeaponId(), origin, direction)
-end
-
-Users.InputBegan:Connect(function(input: InputObject, gameProcessed: boolean)
-	if gameProcessed then
+	if camera == nil then
 		return
 	end
 
-	if input.UserInputType == Enum.UserInputType.MouseButton1 then
-		fireCurrentWeapon()
-	elseif input.UserInputType == Enum.UserInputType.Keyboard then
-		local key = input.KeyCode
-		if key == Enum.KeyCode.One then
-			currentWeaponIndex = 1
-		elseif key == Enum.KeyCode.Two then
-			currentWeaponIndex = 2
-		elseif key == Enum.KeyCode.Three then
-			currentWeaponIndex = 3
-		elseif key == Enum.KeyCode.Four then
-			currentWeaponIndex = 4
-		end
+	local origin = camera.CFrame.Position
+	local direction = camera.CFrame.LookVector
+
+	TracerService.predict(currentWeaponId(), origin, direction)
+	requestFire:FireServer(currentWeaponId(), origin, direction)
+end
+
+-- R = magazine inspection (TTK heritage): ask the server for the true
+-- count and reveal it for 2s. Reloading is automatic when the magazine
+-- runs dry (server-side, with a delay — no spam).
+local function inspectCurrentWeapon(): ()
+	inspectRequest:FireServer(currentWeaponId())
+end
+
+local function selectWeapon(index: number): ()
+	if index < 1 or index > #WEAPON_ORDER then
+		return
+	end
+	currentWeaponIndex = index
+	HudService.setWeapon(currentWeaponId())
+end
+
+local function cycleWeapon(delta: number): ()
+	local count = #WEAPON_ORDER
+	selectWeapon((currentWeaponIndex - 1 + delta) % count + 1)
+end
+
+InputService.init({
+	onFire = fireCurrentWeapon,
+	onReload = inspectCurrentWeapon,
+	onWeaponSelected = selectWeapon,
+	onWeaponCycle = cycleWeapon,
+	touchButtons = touchButtons,
+})
+
+-- Server-confirmed trajectories: only for OTHER players (our own shots were
+-- already predicted locally; re-rendering would double the tracers).
+fireEvent.OnClientEvent:Connect(function(payload: any)
+	local shot = payload :: Types.ShotPayload
+	if shot.shooter == player then
+		return
+	end
+
+	local ok, err = pcall(TracerService.renderServerPayload, shot)
+	if not ok then
+		warn("[BulletBounce] tracer render failed:", err)
 	end
 end)
 
-print("[BulletBounce] client ready — LMB fire, 1-4 weapons")
+-- Ammo sync from the server (authoritative magazine state).
+-- Silent by default: the HUD only reveals the magazine on inspection (R).
+local ammoCache: { [string]: number } = {}
+
+ammoSyncEvent.OnClientEvent:Connect(function(weaponId: string, ammo: number, isInspect: boolean)
+	if WeaponConfig[weaponId] == nil then
+		return
+	end
+
+	ammoCache[weaponId] = ammo
+
+	if isInspect then
+		HudService.showAmmo(ammo, weaponId, 2)
+	end
+end)
+
+-- Damage feedback: red edges flash when this player is hit.
+damageEvent.OnClientEvent:Connect(function(_damage: number, _attacker: string)
+	HudService.flashDamage()
+end)
+
+print("[BulletBounce] client ready — M1 fire, R magazine, 1-4 weapons")
