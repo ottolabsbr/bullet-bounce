@@ -18,3 +18,9 @@ build/
 
 # Roblox Studio lock file
 *.rbxlx.lock
+
+# Graphify knowledge graph output (generated)
+graphify-out/
+
+# Third-party agent skills installed per machine (reproducible, not vendored)
+.opencode/skills/
