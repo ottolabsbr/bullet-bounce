@@ -58,4 +58,15 @@ export type ShotPayload = {
 	hitCharacter: Model?,
 }
 
+export type EliminationPayload = {
+	victimUserId: number,
+	victimName: string,
+	killerUserId: number, -- 0 when suicide / environment
+	killerName: string,
+	weaponId: string, -- "" when unknown / suicide
+	bounces: number,
+	isSuicide: boolean,
+	counted: boolean, -- counted toward round K/D (false during warmup/results)
+}
+
 return {}

@@ -1,30 +1,57 @@
 --!strict
--- HudService — minimalist HUD (design doc section 5).
+-- HudService — minimalist combat HUD + Sprint 4 FFA scoreboard/round UI.
 --
 -- Elements:
 --   Crosshair      center; turns green when the aimed surface ricochets
 --   Ammo label     HIDDEN by default; magazine inspection (R) shows it 2s
---   Ricochet hint  weapon name + max ricochets, bottom center
+--   Weapon label   weapon name + max ricochets, bottom center
 --   Damage edges   red screen edges flash when the local player is hit
---   Touch buttons  fire/reload on-screen buttons, only for Touch input
---
--- No minimap, no permanent ammo counter: scarcity is the point.
+--   Touch buttons  FOGO / PENTE / PLACAR on-screen buttons (touch only)
+--   Match bar      phase + round timer (top center), winner in Results
+--   Kill feed      last 5 eliminations (top right), bounce tags included
+--   Kill confirm   local feedback on kill / death (below crosshair)
+--   Scoreboard     hold Tab (or ButtonSelect), or toggle PLACAR on touch:
+--                  Kills / Deaths / K-D for up to 12 players
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
+local Types = require(bulletBounce:WaitForChild("Shared"):WaitForChild("Types"))
 local SurfaceTags = require(bulletBounce:WaitForChild("Modules"):WaitForChild("SurfaceTags"))
 local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
+local MatchConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("MatchConfig"))
 
 local HudService = {}
+
+export type MatchState = {
+	phase: string,
+	roundNumber: number,
+	phaseEndsAt: number,
+	scoreLimit: number,
+	winnerUserId: number,
+	winnerName: string,
+}
 
 local CROSSHAIR_COLOR_DEFAULT = Color3.fromRGB(235, 235, 235)
 local CROSSHAIR_COLOR_RICOCHET = Color3.fromRGB(90, 255, 140)
 local CROSSHAIR_UPDATE_INTERVAL = 0.12
+
+local COLOR_PANEL = Color3.fromRGB(16, 17, 22)
+local COLOR_TEXT = Color3.fromRGB(235, 235, 235)
+local COLOR_MUTED = Color3.fromRGB(175, 180, 190)
+local COLOR_ACCENT = Color3.fromRGB(255, 200, 100)
+local COLOR_KILL = Color3.fromRGB(110, 255, 150)
+local COLOR_DEATH = Color3.fromRGB(255, 95, 95)
+
+local WEAPON_SHORT_NAMES: { [string]: string } = {
+	Corner = "Corner",
+	BankShot = "Bank Shot",
+	Skipper = "Skipper",
+	Mirror = "Mirror",
+}
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
@@ -36,7 +63,45 @@ local damageEdges: { Frame } = {}
 local touchFireButton: TextButton? = nil
 local touchReloadButton: TextButton? = nil
 
+local matchState: MatchState = {
+	phase = "Intermission",
+	roundNumber = 1,
+	phaseEndsAt = 0,
+	scoreLimit = MatchConfig.SCORE_LIMIT,
+	winnerUserId = 0,
+	winnerName = "",
+}
+
+local phaseLabel: TextLabel? = nil
+local phaseSubLabel: TextLabel? = nil
+local respawnLabel: TextLabel? = nil
+local killConfirmLabel: TextLabel? = nil
+local hitmarkerLabel: TextLabel? = nil
+local killFeedContainer: Frame? = nil
+local resultsPanel: Frame? = nil
+local resultsWinnerLabel: TextLabel? = nil
+local resultsTopLabel: TextLabel? = nil
+local scoreboardPanel: Frame? = nil
+local scoreboardMetaLabel: TextLabel? = nil
+local scoreboardScale: UIScale? = nil
+
+type ScoreboardRowWidgets = {
+	root: Frame,
+	name: TextLabel,
+	kills: TextLabel,
+	deaths: TextLabel,
+	kd: TextLabel,
+}
+local scoreboardRows: { ScoreboardRowWidgets } = {}
+
+local feedItems: { TextLabel } = {}
+local scoreboardHeld = false
+local scoreboardToggled = false
 local hideAmmoToken = 0
+local killConfirmToken = 0
+local hitmarkerToken = 0
+
+local refreshScoreboard: () -> ()
 
 local function makeFrame(name: string, parent: GuiObject, size: UDim2, position: UDim2, color: Color3): Frame
 	local frame = Instance.new("Frame")
@@ -59,11 +124,60 @@ local function makeLabel(name: string, parent: GuiObject, position: UDim2, size:
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.GothamMedium
 	label.TextSize = 18
-	label.TextColor3 = Color3.fromRGB(235, 235, 235)
+	label.TextColor3 = COLOR_TEXT
 	label.TextStrokeTransparency = 0.6
 	label.Text = ""
 	label.Parent = parent
 	return label
+end
+
+local function addCorner(parent: GuiObject, radius: number): ()
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, radius)
+	corner.Parent = parent
+end
+
+local function escapeRich(text: string): string
+	return (text:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
+end
+
+local function formatClock(seconds: number): string
+	local s = math.max(0, math.ceil(seconds))
+	return string.format("%02d:%02d", math.floor(s / 60), s % 60)
+end
+
+local function getKills(target: Player): number
+	local folder = target:FindFirstChild("leaderstats")
+	local stat = folder and folder:FindFirstChild("Kills")
+	if stat ~= nil and stat:IsA("IntValue") then
+		return stat.Value
+	end
+	return 0
+end
+
+local function getDeaths(target: Player): number
+	local folder = target:FindFirstChild("leaderstats")
+	local stat = folder and folder:FindFirstChild("Deaths")
+	if stat ~= nil and stat:IsA("IntValue") then
+		return stat.Value
+	end
+	return 0
+end
+
+local function getSortedPlayers(): { Player }
+	local list = Players:GetPlayers()
+	table.sort(list, function(a: Player, b: Player): boolean
+		local ka, kb = getKills(a), getKills(b)
+		if ka ~= kb then
+			return ka > kb
+		end
+		local da, db = getDeaths(a), getDeaths(b)
+		if da ~= db then
+			return da < db
+		end
+		return a.Name < b.Name
+	end)
+	return list
 end
 
 local function buildCrosshair(root: ScreenGui): ()
@@ -101,6 +215,19 @@ local function buildCrosshair(root: ScreenGui): ()
 	end
 
 	crosshairParts = parts
+
+	local hitmarker = makeLabel(
+		"Hitmarker",
+		root,
+		UDim2.new(0.5, 0, 0.5, 26),
+		UDim2.fromOffset(40, 24)
+	)
+	hitmarker.Text = "✕"
+	hitmarker.TextSize = 20
+	hitmarker.Font = Enum.Font.GothamBold
+	hitmarker.TextColor3 = COLOR_ACCENT
+	hitmarker.TextTransparency = 1
+	hitmarkerLabel = hitmarker
 end
 
 local function buildDamageEdges(root: ScreenGui): ()
@@ -145,9 +272,7 @@ local function buildTouchButtons(root: ScreenGui): ()
 	fire.TextSize = 20
 	fire.Visible = false
 	fire.Parent = root
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0.5, 0)
-	corner.Parent = fire
+	addCorner(fire, 55)
 	touchFireButton = fire
 
 	local reload = Instance.new("TextButton")
@@ -163,19 +288,365 @@ local function buildTouchButtons(root: ScreenGui): ()
 	reload.TextSize = 14
 	reload.Visible = false
 	reload.Parent = root
-	local reloadCorner = Instance.new("UICorner")
-	reloadCorner.CornerRadius = UDim.new(0.5, 0)
-	reloadCorner.Parent = reload
+	addCorner(reload, 35)
 	touchReloadButton = reload
+
+	local scoreboard = Instance.new("TextButton")
+	scoreboard.Name = "TouchScoreboard"
+	scoreboard.AnchorPoint = Vector2.new(0.5, 0.5)
+	scoreboard.Size = UDim2.fromOffset(70, 56)
+	scoreboard.Position = UDim2.new(1, -90, 1, -305)
+	scoreboard.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	scoreboard.BackgroundTransparency = 0.35
+	scoreboard.Text = "PLACAR"
+	scoreboard.TextColor3 = Color3.fromRGB(255, 255, 255)
+	scoreboard.Font = Enum.Font.GothamBold
+	scoreboard.TextSize = 13
+	scoreboard.Visible = false
+	scoreboard.Parent = root
+	addCorner(scoreboard, 12)
+	scoreboard.Activated:Connect(function()
+		scoreboardToggled = not scoreboardToggled
+		if scoreboardPanel ~= nil then
+			scoreboardPanel.Visible = scoreboardHeld or scoreboardToggled
+		end
+		refreshScoreboard()
+	end)
 
 	local function updateVisibility(): ()
 		local isTouch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		fire.Visible = isTouch
 		reload.Visible = isTouch
+		scoreboard.Visible = isTouch
 	end
 
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(updateVisibility)
 	updateVisibility()
+end
+
+local function buildMatchWidgets(root: ScreenGui): ()
+	local bar = makeFrame("MatchBar", root, UDim2.fromOffset(350, 56), UDim2.new(0.5, 0, 0, 42), COLOR_PANEL)
+	bar.AnchorPoint = Vector2.new(0.5, 0)
+	bar.BackgroundTransparency = 0.3
+	addCorner(bar, 8)
+
+	local pLabel = makeLabel("PhaseLabel", bar, UDim2.new(0.5, 0, 0, 18), UDim2.new(1, -16, 0, 24))
+	pLabel.Font = Enum.Font.GothamBold
+	pLabel.TextSize = 16
+	phaseLabel = pLabel
+
+	local subLabel = makeLabel("PhaseSubLabel", bar, UDim2.new(0.5, 0, 0, 39), UDim2.new(1, -16, 0, 20))
+	subLabel.TextSize = 12
+	subLabel.TextColor3 = COLOR_MUTED
+	phaseSubLabel = subLabel
+
+	local feed = Instance.new("Frame")
+	feed.Name = "KillFeed"
+	feed.AnchorPoint = Vector2.new(1, 0)
+	feed.Position = UDim2.new(1, -16, 0, 16)
+	feed.Size = UDim2.fromOffset(480, 160)
+	feed.BackgroundTransparency = 1
+	feed.Parent = root
+	killFeedContainer = feed
+
+	local layout = Instance.new("UIListLayout")
+	layout.FillDirection = Enum.FillDirection.Vertical
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+	layout.VerticalAlignment = Enum.VerticalAlignment.Top
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Padding = UDim.new(0, 4)
+	layout.Parent = feed
+
+	local confirm = makeLabel("KillConfirm", root, UDim2.new(0.5, 0, 0.5, 64), UDim2.fromOffset(560, 34))
+	confirm.Font = Enum.Font.GothamBold
+	confirm.TextSize = 22
+	confirm.TextTransparency = 1
+	killConfirmLabel = confirm
+
+	local respawn = makeLabel("RespawnLabel", root, UDim2.new(0.5, 0, 0.5, 98), UDim2.fromOffset(520, 26))
+	respawn.Font = Enum.Font.GothamMedium
+	respawn.TextSize = 15
+	respawn.TextColor3 = COLOR_DEATH
+	respawn.Visible = false
+	respawnLabel = respawn
+end
+
+local function buildResultsPanel(root: ScreenGui): ()
+	local panel = makeFrame("ResultsPanel", root, UDim2.fromOffset(460, 216), UDim2.new(0.5, 0, 0.28, 0), COLOR_PANEL)
+	panel.BackgroundTransparency = 0.18
+	panel.Visible = false
+	addCorner(panel, 10)
+	resultsPanel = panel
+
+	local title = makeLabel("Title", panel, UDim2.new(0.5, 0, 0, 24), UDim2.new(1, -24, 0, 22))
+	title.Text = "FIM DE RODADA"
+	title.Font = Enum.Font.GothamBold
+	title.TextSize = 14
+	title.TextColor3 = COLOR_MUTED
+
+	local winner = makeLabel("Winner", panel, UDim2.new(0.5, 0, 0, 62), UDim2.new(1, -24, 0, 38))
+	winner.Font = Enum.Font.GothamBold
+	winner.TextSize = 28
+	winner.TextColor3 = COLOR_ACCENT
+	winner.TextTruncate = Enum.TextTruncate.AtEnd
+	resultsWinnerLabel = winner
+
+	local top = makeLabel("TopThree", panel, UDim2.new(0.5, 0, 0, 140), UDim2.new(1, -32, 0, 110))
+	top.Font = Enum.Font.GothamMedium
+	top.TextSize = 15
+	top.TextYAlignment = Enum.TextYAlignment.Top
+	top.RichText = true
+	top.Text = ""
+	resultsTopLabel = top
+end
+
+local function makeScoreboardRow(parent: Frame, index: number): ScoreboardRowWidgets
+	local row = Instance.new("Frame")
+	row.Name = "Row" .. index
+	row.Position = UDim2.fromOffset(12, 98 + (index - 1) * 27)
+	row.Size = UDim2.new(1, -24, 0, 25)
+	row.BackgroundColor3 = Color3.fromRGB(40, 44, 54)
+	row.BackgroundTransparency = 1
+	row.BorderSizePixel = 0
+	row.Visible = false
+	row.Parent = parent
+	addCorner(row, 5)
+
+	local name = makeLabel("Name", row, UDim2.fromOffset(168, 12.5), UDim2.fromOffset(320, 24))
+	name.AnchorPoint = Vector2.new(0.5, 0.5)
+	name.Position = UDim2.fromOffset(12 + 160, 12.5)
+	name.TextXAlignment = Enum.TextXAlignment.Left
+	name.TextSize = 14
+	name.TextTruncate = Enum.TextTruncate.AtEnd
+
+	local kills = makeLabel("Kills", row, UDim2.new(0, 368, 0.5, 0), UDim2.fromOffset(52, 24))
+	kills.TextSize = 14
+	kills.Font = Enum.Font.GothamBold
+
+	local deaths = makeLabel("Deaths", row, UDim2.new(0, 452, 0.5, 0), UDim2.fromOffset(52, 24))
+	deaths.TextSize = 14
+	deaths.TextColor3 = COLOR_MUTED
+
+	local kd = makeLabel("KD", row, UDim2.new(0, 536, 0.5, 0), UDim2.fromOffset(52, 24))
+	kd.TextSize = 13
+	kd.TextColor3 = COLOR_MUTED
+
+	return { root = row, name = name, kills = kills, deaths = deaths, kd = kd }
+end
+
+local function buildScoreboard(root: ScreenGui): ()
+	local panel = makeFrame("ScoreboardPanel", root, UDim2.fromOffset(600, 464), UDim2.fromScale(0.5, 0.5), COLOR_PANEL)
+	panel.BackgroundTransparency = 0.1
+	panel.Visible = false
+	addCorner(panel, 10)
+	scoreboardPanel = panel
+
+	local scale = Instance.new("UIScale")
+	scale.Parent = panel
+	scoreboardScale = scale
+
+	local function updateScale(): ()
+		local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
+		scale.Scale = math.clamp(math.min(viewport.X / 660, viewport.Y / 520), 0.5, 1)
+	end
+	updateScale()
+	if camera ~= nil then
+		camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateScale)
+	end
+
+	local title = makeLabel("Title", panel, UDim2.fromOffset(300, 26), UDim2.fromOffset(560, 28))
+	title.Text = "PLACAR  —  FFA"
+	title.Font = Enum.Font.GothamBold
+	title.TextSize = 20
+	title.TextColor3 = COLOR_ACCENT
+
+	local meta = makeLabel("Meta", panel, UDim2.fromOffset(300, 52), UDim2.fromOffset(560, 20))
+	meta.Font = Enum.Font.GothamMedium
+	meta.TextSize = 13
+	meta.TextColor3 = COLOR_MUTED
+	scoreboardMetaLabel = meta
+
+	local colSpecs = {
+		{ text = "JOGADOR", x = 28, align = Enum.TextXAlignment.Left, w = 320 },
+		{ text = "ABATES", x = 342, align = Enum.TextXAlignment.Center, w = 52 },
+		{ text = "MORTES", x = 426, align = Enum.TextXAlignment.Center, w = 52 },
+		{ text = "K/D", x = 510, align = Enum.TextXAlignment.Center, w = 52 },
+	}
+	for i, spec in colSpecs do
+		local col = makeLabel("Col" .. i, panel, UDim2.fromOffset(spec.x + spec.w / 2, 82), UDim2.fromOffset(spec.w, 20))
+		col.Text = spec.text
+		col.TextXAlignment = spec.align
+		col.TextSize = 12
+		col.Font = Enum.Font.GothamBold
+		col.TextColor3 = COLOR_MUTED
+	end
+
+	local footer = makeLabel("Footer", panel, UDim2.new(0.5, 0, 1, -22), UDim2.fromOffset(560, 20))
+	footer.Text = "Segure Tab para ver   ·   Armas liberadas   ·   Sem regeneração de vida"
+	footer.TextSize = 12
+	footer.TextColor3 = COLOR_MUTED
+
+	for i = 1, MatchConfig.MAX_PLAYERS do
+		scoreboardRows[i] = makeScoreboardRow(panel, i)
+	end
+end
+
+refreshScoreboard = function(): ()
+	local panel = scoreboardPanel
+	if panel == nil or not panel.Visible then
+		return
+	end
+
+	local sorted = getSortedPlayers()
+	local remaining = math.max(0, matchState.phaseEndsAt - workspace:GetServerTimeNow())
+
+	if scoreboardMetaLabel ~= nil then
+		local phaseText = if matchState.phase == "Playing"
+			then "Em andamento  ·  " .. formatClock(remaining)
+			elseif matchState.phase == "Intermission" then "Aquecimento  ·  " .. formatClock(remaining)
+			else "Resultado"
+		scoreboardMetaLabel.Text = string.format(
+			"Rodada %d  ·  %s  ·  Meta: %d abates  ·  %d/%d jogadores",
+			matchState.roundNumber,
+			phaseText,
+			matchState.scoreLimit,
+			#sorted,
+			MatchConfig.MAX_PLAYERS
+		)
+	end
+
+	local topKills = if #sorted > 0 then getKills(sorted[1]) else 0
+
+	for i, widgets in scoreboardRows do
+		local target = sorted[i]
+		if target == nil then
+			widgets.root.Visible = false
+			continue
+		end
+
+		local kills = getKills(target)
+		local deaths = getDeaths(target)
+		local ratio = kills / math.max(deaths, 1)
+
+		widgets.name.Text = target.DisplayName
+		widgets.kills.Text = tostring(kills)
+		widgets.deaths.Text = tostring(deaths)
+		widgets.kd.Text = string.format("%.1f", ratio)
+
+		local isLocal = target == player
+		widgets.name.TextColor3 = if isLocal then COLOR_ACCENT else COLOR_TEXT
+		widgets.name.Font = if isLocal then Enum.Font.GothamBold else Enum.Font.GothamMedium
+
+		if kills > 0 and kills == topKills then
+			widgets.root.BackgroundColor3 = Color3.fromRGB(70, 58, 28)
+			widgets.root.BackgroundTransparency = 0.35
+		elseif isLocal then
+			widgets.root.BackgroundColor3 = Color3.fromRGB(36, 58, 86)
+			widgets.root.BackgroundTransparency = 0.35
+		else
+			widgets.root.BackgroundTransparency = 1
+		end
+		widgets.root.Visible = true
+	end
+end
+
+local function refreshResultsPanel(): ()
+	local panel = resultsPanel
+	if panel == nil then
+		return
+	end
+
+	local isResults = matchState.phase == "Results"
+	panel.Visible = isResults
+	if not isResults then
+		return
+	end
+
+	if resultsWinnerLabel ~= nil then
+		if matchState.winnerUserId ~= 0 then
+			resultsWinnerLabel.Text = matchState.winnerName
+			resultsWinnerLabel.TextColor3 = COLOR_ACCENT
+		elseif matchState.winnerName == "Empate" then
+			resultsWinnerLabel.Text = "EMPATE"
+			resultsWinnerLabel.TextColor3 = COLOR_TEXT
+		else
+			resultsWinnerLabel.Text = "SEM VENCEDOR"
+			resultsWinnerLabel.TextColor3 = COLOR_MUTED
+		end
+	end
+
+	if resultsTopLabel ~= nil then
+		local sorted = getSortedPlayers()
+		local lines: { string } = {}
+		local medals = { "1º", "2º", "3º" }
+		for i = 1, math.min(3, #sorted) do
+			local target = sorted[i]
+			lines[#lines + 1] = string.format(
+				"%s  %s   —   %d abates / %d mortes",
+				medals[i],
+				escapeRich(target.DisplayName),
+				getKills(target),
+				getDeaths(target)
+			)
+		end
+		resultsTopLabel.RichText = true
+		resultsTopLabel.Text = if #lines > 0 then table.concat(lines, "\n") else "Sem jogadores"
+	end
+end
+
+local function refreshMatchLoop(): ()
+	task.spawn(function()
+		local lastScoreboardRefresh = 0
+		while true do
+			local remaining = math.max(0, matchState.phaseEndsAt - workspace:GetServerTimeNow())
+
+			if phaseLabel ~= nil then
+				if matchState.phase == "Playing" then
+					phaseLabel.Text = string.format("RODADA %d  ·  %s", matchState.roundNumber, formatClock(remaining))
+					phaseLabel.TextColor3 = COLOR_TEXT
+				elseif matchState.phase == "Intermission" then
+					phaseLabel.Text = "AQUECIMENTO  ·  " .. formatClock(remaining)
+					phaseLabel.TextColor3 = COLOR_ACCENT
+				else
+					phaseLabel.Text = "FIM DE RODADA  ·  " .. formatClock(remaining)
+					phaseLabel.TextColor3 = COLOR_ACCENT
+				end
+			end
+
+			if phaseSubLabel ~= nil then
+				if matchState.phase == "Playing" then
+					phaseSubLabel.Text = string.format("Meta: %d abates   ·   Segure Tab: placar", matchState.scoreLimit)
+				elseif matchState.phase == "Intermission" then
+					phaseSubLabel.Text = "Tiros livres de aquecimento (não contam no placar)"
+				else
+					phaseSubLabel.Text = "Próxima rodada em " .. math.ceil(remaining) .. "s"
+				end
+			end
+
+			if respawnLabel ~= nil then
+				local character = player.Character
+				local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+				local isDead = humanoid == nil or humanoid.Health <= 0
+				respawnLabel.Visible = isDead
+				if isDead then
+					respawnLabel.Text = "ELIMINADO — renascendo em instantes..."
+				end
+			end
+
+			if scoreboardPanel ~= nil then
+				scoreboardPanel.Visible = scoreboardHeld or scoreboardToggled
+			end
+
+			local now = os.clock()
+			if now - lastScoreboardRefresh >= 0.3 then
+				lastScoreboardRefresh = now
+				refreshScoreboard()
+				refreshResultsPanel()
+			end
+
+			task.wait(0.2)
+		end
+	end)
 end
 
 local function startCrosshairTracker(): ()
@@ -223,6 +694,9 @@ function HudService.init(): { fire: TextButton?, reload: TextButton? }
 	buildCrosshair(gui)
 	buildDamageEdges(gui)
 	buildTouchButtons(gui)
+	buildMatchWidgets(gui)
+	buildResultsPanel(gui)
+	buildScoreboard(gui)
 
 	ammoLabel = makeLabel("AmmoLabel", gui, UDim2.new(0.5, 0, 0.86, 0), UDim2.fromOffset(300, 30))
 	-- TTK heritage: the magazine is hidden until inspected (R).
@@ -231,11 +705,154 @@ function HudService.init(): { fire: TextButton?, reload: TextButton? }
 	weaponLabel.TextSize = 15
 
 	startCrosshairTracker()
+	refreshMatchLoop()
 
 	return {
 		fire = touchFireButton,
 		reload = touchReloadButton,
 	}
+end
+
+function HudService.setScoreboardHeld(pressed: boolean): ()
+	scoreboardHeld = pressed
+	if scoreboardPanel ~= nil then
+		scoreboardPanel.Visible = scoreboardHeld or scoreboardToggled
+	end
+	if scoreboardHeld then
+		refreshScoreboard()
+	end
+end
+
+function HudService.setMatchState(state: MatchState): ()
+	matchState = state
+	refreshScoreboard()
+	refreshResultsPanel()
+end
+
+function HudService.getMatchState(): MatchState
+	return matchState
+end
+
+local function flashKillConfirm(text: string, color: Color3): ()
+	local label = killConfirmLabel
+	if label == nil then
+		return
+	end
+
+	killConfirmToken += 1
+	local token = killConfirmToken
+	label.Text = text
+	label.TextColor3 = color
+	label.TextTransparency = 0
+
+	task.delay(2.4, function()
+		if killConfirmToken ~= token or killConfirmLabel == nil then
+			return
+		end
+		local tween = TweenService:Create(label, TweenInfo.new(0.4), { TextTransparency = 1 })
+		tween:Play()
+	end)
+end
+
+local function flashHitmarker(): ()
+	local label = hitmarkerLabel
+	if label == nil then
+		return
+	end
+
+	hitmarkerToken += 1
+	local token = hitmarkerToken
+	label.TextTransparency = 0
+
+	task.delay(0.35, function()
+		if hitmarkerToken == token and hitmarkerLabel ~= nil then
+			hitmarkerLabel.TextTransparency = 1
+		end
+	end)
+end
+
+function HudService.pushElimination(payload: Types.EliminationPayload): ()
+	local feed = killFeedContainer
+	if feed ~= nil and typeof(payload) == "table" then
+		local label = Instance.new("TextLabel")
+		label.Name = "Elimination"
+		label.AnchorPoint = Vector2.new(1, 0)
+		label.AutomaticSize = Enum.AutomaticSize.X
+		label.Size = UDim2.fromOffset(0, 24)
+		label.BackgroundColor3 = COLOR_PANEL
+		label.BackgroundTransparency = 0.3
+		label.BorderSizePixel = 0
+		label.Font = Enum.Font.GothamMedium
+		label.TextSize = 13
+		label.TextColor3 = COLOR_TEXT
+		label.RichText = true
+		label.LayoutOrder = 1
+		label.Parent = feed
+		addCorner(label, 6)
+
+		local pad = Instance.new("UIPadding")
+		pad.PaddingLeft = UDim.new(0, 10)
+		pad.PaddingRight = UDim.new(0, 10)
+		pad.Parent = label
+
+		local text: string
+		if payload.isSuicide or payload.killerUserId == 0 then
+			text = string.format('<font color="#FF7777">%s</font> se eliminou', escapeRich(tostring(payload.victimName)))
+		else
+			local weaponName = WEAPON_SHORT_NAMES[tostring(payload.weaponId)] or tostring(payload.weaponId)
+			local bounceTag = ""
+			local bounces = tonumber(payload.bounces) or 0
+			if bounces == 1 then
+				bounceTag = " (1 quique)"
+			elseif bounces > 1 then
+				bounceTag = string.format(" (%d quiques)", bounces)
+			end
+			local warmupTag = if payload.counted == false then " [treino]" else ""
+			text = string.format(
+				'<font color="#FFFFFF">%s</font>  ·  <font color="#FFD27A">%s%s</font>  ·  <font color="#FF8888">%s</font>%s',
+				escapeRich(tostring(payload.killerName)),
+				escapeRich(weaponName),
+				bounceTag,
+				escapeRich(tostring(payload.victimName)),
+				warmupTag
+			)
+		end
+		label.Text = text
+
+		table.insert(feedItems, 1, label)
+		for i, item in feedItems do
+			item.LayoutOrder = i
+		end
+		while #feedItems > 5 do
+			local oldest = table.remove(feedItems)
+			if oldest ~= nil then
+				oldest:Destroy()
+			end
+		end
+
+		task.delay(6.5, function()
+			local index = table.find(feedItems, label)
+			if index ~= nil then
+				table.remove(feedItems, index)
+				for i, item in feedItems do
+					item.LayoutOrder = i
+				end
+			end
+			label:Destroy()
+		end)
+	end
+
+	if typeof(payload) ~= "table" then
+		return
+	end
+
+	if payload.killerUserId == player.UserId and not payload.isSuicide then
+		flashKillConfirm("ELIMINOU " .. tostring(payload.victimName), COLOR_KILL)
+		flashHitmarker()
+	elseif payload.victimUserId == player.UserId then
+		local who = if payload.isSuicide or payload.killerUserId == 0 then "queda" else tostring(payload.killerName)
+		flashKillConfirm("ELIMINADO por " .. who, COLOR_DEATH)
+	end
 end
 
 --[[

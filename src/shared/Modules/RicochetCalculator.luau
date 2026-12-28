@@ -29,28 +29,50 @@ export type Trajectory = Types.Trajectory
 export type TrajectorySegment = Types.TrajectorySegment
 export type ComputeBounceOptions = Types.ComputeBounceOptions
 
+-- Never trust Vector3.Unit or Vector3.Magnitude on hostile input: in Luau
+-- Vector3.zero.Unit is (NaN, NaN, NaN) and tiny components underflow float32
+-- ((inf, nan, inf)), and NaN comparisons (< 1e-6) are always false.
+local function isFiniteVector(v: any): boolean
+	if typeof(v) ~= "Vector3" then
+		return false
+	end
+	local x, y, z = v.X, v.Y, v.Z
+	return x == x and y == y and z == z
+		and x ~= math.huge and x ~= -math.huge
+		and y ~= math.huge and y ~= -math.huge
+		and z ~= math.huge and z ~= -math.huge
+end
+
+local function safeUnitWithMinLen(v: any, minLen: number): Vector3?
+	if not isFiniteVector(v) then
+		return nil
+	end
+	-- Compute length in float64 via math.sqrt so float32 subnormal squares do
+	-- not underflow to zero.
+	local len = math.sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z)
+	if len ~= len or len == math.huge or len < minLen then
+		return nil
+	end
+	local inv = 1 / len
+	return Vector3.new(v.X * inv, v.Y * inv, v.Z * inv)
+end
+
 --[[
 	Reflects `direction` off a surface with normal `normal`.
 	R = D - 2 * (D · N) * N
 
-	Returns nil for degenerate inputs (zero vectors, grazing angles that
-	produce a near-zero reflection).
+	Returns nil for non-finite/degenerate inputs (zero vectors, NaN/Inf, or
+	grazing angles that produce a near-zero reflection).
 ]]
 function RicochetCalculator.reflect(direction: Vector3, normal: Vector3): Vector3?
-	if direction.Magnitude < 1e-6 or normal.Magnitude < 1e-6 then
+	local unitDirection = safeUnitWithMinLen(direction, 1e-6)
+	local unitNormal = safeUnitWithMinLen(normal, 1e-6)
+	if unitDirection == nil or unitNormal == nil then
 		return nil
 	end
 
-	local unitDirection = direction.Unit
-	local unitNormal = normal.Unit
 	local reflected = unitDirection - 2 * unitDirection:Dot(unitNormal) * unitNormal
-
-	if reflected.Magnitude < 1e-4 then
-		-- Bullet is traveling (almost) parallel to the surface: no usable bounce.
-		return nil
-	end
-
-	return reflected.Unit
+	return safeUnitWithMinLen(reflected, 1e-4)
 end
 
 local function findCharacterFromInstance(instance: Instance): Model?
@@ -85,17 +107,30 @@ function RicochetCalculator.computeBounce(
 	options = options or {}
 
 	local range = options.range or RicochetCalculator.DEFAULT_RANGE
+	if typeof(range) ~= "number" or range ~= range or range == math.huge or range == -math.huge then
+		range = RicochetCalculator.DEFAULT_RANGE
+	elseif range < 0 then
+		range = 0
+	end
+
+	local safeMaxBounces = maxBounces
+	if typeof(safeMaxBounces) ~= "number" or safeMaxBounces ~= safeMaxBounces or safeMaxBounces < 0 then
+		safeMaxBounces = 0
+	elseif safeMaxBounces ~= math.huge then
+		safeMaxBounces = math.floor(safeMaxBounces)
+	end
+
 	local ignoreDescendants = options.ignoreDescendants or {}
 
 	local segments: { TrajectorySegment } = {}
 	local cursor = origin
-	local travelDirection = direction.Unit
+	local unitDirection = safeUnitWithMinLen(direction, 1e-6)
 	local remainingRange = range
 	local bounces = 0
 	local hit: Types.TargetHit? = nil
 	local terminatedBy: Types.TrajectoryTermination = "range"
 
-	if travelDirection.Magnitude < 1e-6 then
+	if unitDirection == nil or not isFiniteVector(origin) then
 		return {
 			segments = segments,
 			bounces = 0,
@@ -103,6 +138,7 @@ function RicochetCalculator.computeBounce(
 			terminatedBy = "degenerate",
 		}
 	end
+	local travelDirection = unitDirection
 
 	while remainingRange > 0 do
 		local params = RaycastParams.new()
@@ -158,7 +194,7 @@ function RicochetCalculator.computeBounce(
 		end
 
 		-- 3) No bounces left: the bullet dies on this hard surface.
-		if bounces >= maxBounces then
+		if bounces >= safeMaxBounces then
 			terminatedBy = "max-bounces"
 			break
 		end

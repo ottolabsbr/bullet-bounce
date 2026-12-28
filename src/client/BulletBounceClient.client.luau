@@ -1,22 +1,25 @@
 --!strict
--- BulletBounceClient — Sprint 2 combat client.
+-- BulletBounceClient — combat + FFA client (Sprint 4).
 --
 -- Wiring:
---   HudService      minimalist HUD (crosshair, hidden ammo, damage edges)
---   InputService    Input Action System controls (fire/reload/weapons)
---   TracerService       local prediction + server-confirmed tracers
+--   HudService      combat HUD + round timer, kill feed, scoreboard, results
+--   InputService    Input Action System controls (fire/reload/weapons/Tab)
+--   TracerService   local prediction + server-confirmed tracers
 --   SurfaceAudioService distinct surface timbres + gunshot feedback
---   Remotes             RequestFire / InspectRequest / FireEvent / AmmoSyncEvent / DamageEvent
+--   Remotes         RequestFire / InspectRequest / FireEvent / AmmoSyncEvent /
+--                   DamageEvent / EliminationEvent
 --
--- Sprint 2 scope: combat feel. Movement/lean stay on default Roblox controls.
+-- Default Roblox PlayerList is replaced by our FFA K/D scoreboard (Tab).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterGui = game:GetService("StarterGui")
 
 local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
 local remotes = bulletBounce:WaitForChild("Remotes")
 local Types = require(bulletBounce:WaitForChild("Shared"):WaitForChild("Types"))
 local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
+local MatchConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("MatchConfig"))
 
 local TracerService = require(script.Parent:WaitForChild("Modules"):WaitForChild("TracerService"))
 local HudService = require(script.Parent:WaitForChild("Modules"):WaitForChild("HudService"))
@@ -31,6 +34,7 @@ local inspectRequest = remotes:WaitForChild("InspectRequest")
 local fireEvent = remotes:WaitForChild("FireEvent")
 local ammoSyncEvent = remotes:WaitForChild("AmmoSyncEvent")
 local damageEvent = remotes:WaitForChild("DamageEvent")
+local eliminationEvent = remotes:WaitForChild("EliminationEvent")
 
 -- Weapon order matches HUD 1-4 keys.
 local WEAPON_ORDER = { "Corner", "BankShot", "Skipper", "Mirror" }
@@ -43,13 +47,36 @@ end
 -- Helmet camera (TTK heritage): first person with mouse lock.
 player.CameraMode = Enum.CameraMode.LockFirstPerson
 
+-- Custom FFA scoreboard replaces Roblox's default leaderboard on Tab.
+pcall(function()
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+end)
+
 -- HUD first: it creates the touch buttons the input bindings need.
 SurfaceAudioService.init()
 local touchButtons = HudService.init()
 HudService.setWeapon(currentWeaponId())
 
+-- Is the local player currently alive and able to shoot?
+local function isLocalAlive(): boolean
+	local character = player.Character
+	if character == nil or character.Parent == nil then
+		return false
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid == nil or humanoid.Health <= 0 then
+		return false
+	end
+	local rootPart = character:FindFirstChild("HumanoidRootPart")
+	return rootPart ~= nil and rootPart:IsA("BasePart")
+end
+
 -- Fire: predict locally (instant tracer), then ask the server to validate.
 local function fireCurrentWeapon(): ()
+	if not isLocalAlive() then
+		return
+	end
+
 	local character = player.Character
 	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
 	if rootPart == nil or not rootPart:IsA("BasePart") then
@@ -92,8 +119,48 @@ InputService.init({
 	onReload = inspectCurrentWeapon,
 	onWeaponSelected = selectWeapon,
 	onWeaponCycle = cycleWeapon,
+	onScoreboard = function(pressed: boolean)
+		HudService.setScoreboardHeld(pressed)
+	end,
 	touchButtons = touchButtons,
 })
+
+-- Match state replication via attributes on ReplicatedStorage.BulletBounce.
+local attrNames = MatchConfig.Attributes
+
+local function syncMatchAttributes(): ()
+	local phase = bulletBounce:GetAttribute(attrNames.Phase)
+	local roundNumber = bulletBounce:GetAttribute(attrNames.RoundNumber)
+	local phaseEndsAt = bulletBounce:GetAttribute(attrNames.PhaseEndsAt)
+	local scoreLimit = bulletBounce:GetAttribute(attrNames.ScoreLimit)
+	local winnerUserId = bulletBounce:GetAttribute(attrNames.WinnerUserId)
+	local winnerName = bulletBounce:GetAttribute(attrNames.WinnerName)
+
+	HudService.setMatchState({
+		phase = if type(phase) == "string" then phase else "Intermission",
+		roundNumber = if type(roundNumber) == "number" then roundNumber else 1,
+		phaseEndsAt = if type(phaseEndsAt) == "number" then phaseEndsAt else 0,
+		scoreLimit = if type(scoreLimit) == "number" then scoreLimit else MatchConfig.SCORE_LIMIT,
+		winnerUserId = if type(winnerUserId) == "number" then winnerUserId else 0,
+		winnerName = if type(winnerName) == "string" then winnerName else "",
+	})
+end
+
+for _, name in attrNames do
+	bulletBounce:GetAttributeChangedSignal(name):Connect(syncMatchAttributes)
+end
+syncMatchAttributes()
+
+eliminationEvent.OnClientEvent:Connect(function(payload: any)
+	if typeof(payload) ~= "table" then
+		return
+	end
+	local p = payload :: Types.EliminationPayload
+	if type(p.victimUserId) ~= "number" or type(p.killerUserId) ~= "number" then
+		return
+	end
+	HudService.pushElimination(p)
+end)
 
 --[[
 	Server-confirmed trajectories:
@@ -104,7 +171,13 @@ InputService.init({
 local MAX_IMPACT_SOUNDS = 4
 
 fireEvent.OnClientEvent:Connect(function(payload: any)
+	if typeof(payload) ~= "table" then
+		return
+	end
 	local shot = payload :: Types.ShotPayload
+	if typeof(shot.segments) ~= "table" then
+		return
+	end
 	local isLocal = shot.shooter == player
 
 	if not isLocal then
@@ -144,17 +217,13 @@ end)
 
 -- Ammo sync from the server (authoritative magazine state).
 -- Silent by default: the HUD only reveals the magazine on inspection (R).
-local ammoCache: { [string]: number } = {}
-
-ammoSyncEvent.OnClientEvent:Connect(function(weaponId: string, ammo: number, isInspect: boolean)
+ammoSyncEvent.OnClientEvent:Connect(function(weaponId: string, _ammo: number, isInspect: boolean)
 	if WeaponConfig[weaponId] == nil then
 		return
 	end
 
-	ammoCache[weaponId] = ammo
-
-	if isInspect then
-		HudService.showAmmo(ammo, weaponId, 2)
+	if isInspect and type(_ammo) == "number" then
+		HudService.showAmmo(_ammo, weaponId, 2)
 	end
 end)
 
@@ -163,4 +232,4 @@ damageEvent.OnClientEvent:Connect(function(_damage: number, _attacker: string)
 	HudService.flashDamage()
 end)
 
-print("[BulletBounce] client ready — M1 fire, R magazine, 1-4 weapons")
+print("[BulletBounce] client ready — M1 fire, R magazine, 1-4 weapons, Tab placar")

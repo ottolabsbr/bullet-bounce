@@ -3,7 +3,7 @@
 --
 -- Flow per shot:
 --   validate (AntiCheat) -> simulate trajectory (RicochetCalculator) ->
---   apply damage to first living target -> consume ammo ->
+--   damageHook (kill attribution) -> apply damage -> consume ammo ->
 --   replicate trajectory to all clients for tracer rendering.
 --
 -- All raycasts happen on the server: clients never decide hits.
@@ -19,6 +19,35 @@ local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("
 local AntiCheat = require(script.Parent:WaitForChild("AntiCheat"))
 
 local ProjectileService = {}
+
+export type DamageHook = (attacker: Player, hit: Types.TargetHit, damage: number, weaponId: string, bounces: number) -> ()
+
+-- Wired by ServerMain to MatchService.recordDamage. Invoked BEFORE TakeDamage
+-- with the segment's bounce count so kills can be attributed to the last hit.
+ProjectileService.damageHook = nil :: DamageHook?
+
+-- Throttle rejection warnings per player so exploit spam cannot flood output.
+local WARN_THROTTLE_INTERVAL = 3
+local lastRejectionWarn: { [Player]: number } = {}
+
+Players.PlayerRemoving:Connect(function(player: Player)
+	lastRejectionWarn[player] = nil
+end)
+
+local function warnRejectionThrottled(player: Player, failure: string?)
+	-- Cadence/no-ammo/dead happen in normal play (spam click, dead player);
+	-- never log them to console, and throttle geometry/weapon rejections.
+	if failure == "cadence" or failure == "no-ammo" or failure == "dead" then
+		return
+	end
+
+	local now = os.clock()
+	local last = lastRejectionWarn[player] or -math.huge
+	if now - last >= WARN_THROTTLE_INTERVAL then
+		lastRejectionWarn[player] = now
+		warn(`[BulletBounce] shot rejected from {player.Name}: {failure}`)
+	end
+end
 
 local remotes = bulletBounce:WaitForChild("Remotes")
 local fireEvent = remotes:WaitForChild("FireEvent")
@@ -72,7 +101,7 @@ function ProjectileService.processShot(
 ): (boolean, any)
 	local ok, failure = AntiCheat.validateShot(player, weaponId, origin, direction)
 	if not ok then
-		warn(`[BulletBounce] shot rejected from {player.Name}: {failure}`)
+		warnRejectionThrottled(player, failure)
 		return false, failure
 	end
 
@@ -111,12 +140,21 @@ function ProjectileService.processShot(
 		-- the bounces it already took); further pellets can hit others.
 		local hit = trajectory.hit
 		if hit ~= nil and hit.humanoid.Health > 0 and hit.character ~= player.Character then
+			local bounces = segmentBounceCount(hit, trajectory)
 			local damage = RicochetCalculator.applyBouncePenalties(
 				config.baseDamage,
 				config.projectileSpeed,
-				segmentBounceCount(hit, trajectory),
+				bounces,
 				config.noSpeedLossOnFirstBounce
 			)
+
+			local hook = ProjectileService.damageHook
+			if hook ~= nil then
+				local hookOk, hookErr = pcall(hook, player, hit, damage, id, bounces)
+				if not hookOk then
+					warn("[BulletBounce] damageHook failed:", hookErr)
+				end
+			end
 
 			hit.humanoid:TakeDamage(damage)
 
@@ -145,8 +183,8 @@ function ProjectileService.processShot(
 					return
 				end
 
-				-- Only refill if still empty (player may have rejoined/reset
-				-- state; avoids overwriting a fresh magazine).
+				-- Only refill if still empty: avoids overwriting a fresh
+				-- magazine granted by respawn/round reset.
 				local current = AntiCheat.getAmmo(player, id)
 				if current == 0 then
 					AntiCheat.reload(player, id)

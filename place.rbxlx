@@ -1,7 +1,7 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
 	<External>null</External>
 	<External>nil</External>
-	<Item class="Workspace" referent="RBX2416DACAE3744849A83DE9534A3A4BF2">
+	<Item class="Workspace" referent="RBX877784A06AC2450E8D16E541EDB1C715">
 		<Properties>
 			<float name="AirDensity">0.00120000006</float>
 			<float name="AirTurbulenceIntensity">0</float>
@@ -9,7 +9,7 @@
 			<token name="AuthorityMode">1</token>
 			<token name="AvatarUnificationMode">0</token>
 			<token name="ClientAnimatorThrottling">0</token>
-			<Ref name="CurrentCamera">RBX07B1342741794ECB83F463823111E425</Ref>
+			<Ref name="CurrentCamera">RBX12984B9DECD04E8387B5F4CDBBA5AADD</Ref>
 			<double name="DistributedGameTime">0</double>
 			<token name="EnableSLIMAvatars">0</token>
 			<token name="ExpandedTerrain">0</token>
@@ -127,9 +127,9 @@
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00007edf</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000858</UniqueId>
 		</Properties>
-		<Item class="Camera" referent="RBX07B1342741794ECB83F463823111E425">
+		<Item class="Camera" referent="RBX12984B9DECD04E8387B5F4CDBBA5AADD">
 			<Properties>
 				<CoordinateFrame name="CFrame">
 					<X>0</X>
@@ -178,10 +178,10 @@
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008296</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900000c0f</UniqueId>
 			</Properties>
 		</Item>
-		<Item class="Terrain" referent="RBX2B5D27DED3C540269BF3D187A7409E9A">
+		<Item class="Terrain" referent="RBX0A9A66D2C70B412BB1A60ED341D3CDD7">
 			<Properties>
 				<token name="AcquisitionMethod">0</token>
 				<bool name="Decoration">false</bool>
@@ -297,10 +297,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082e1</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900000c72</UniqueId>
 			</Properties>
 		</Item>
-		<Item class="Model" referent="RBX628C41D7DFD1447CA081CB6BE8FB4E8F">
+		<Item class="Model" referent="RBXEE3D9D58B286410681BCAE22768BCC19">
 			<Properties>
 				<Content name="ExplorerIconContent">
 					<null></null>
@@ -341,9 +341,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008756</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b444769000010d8</UniqueId>
 			</Properties>
-			<Item class="Part" referent="RBXABA4E6FD22D946299A5057BDE4C5C1CF">
+			<Item class="Part" referent="RBX11BE5261B33D469D8BC7472F8E0CEA1D">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -442,10 +442,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008757</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010d9</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX14DA44A34EE8459E8CC3ACFFEA443549">
+			<Item class="Part" referent="RBX06462EC2FCF241F4A23A0F1955F2997B">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -544,10 +544,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008758</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010da</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX261401EBB39044439728E23B9D7E71D0">
+			<Item class="Part" referent="RBX4987DC20AC2347749852C71BC86C7E08">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -646,10 +646,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008759</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010db</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX1E57079573A2422BB978F2EB02356731">
+			<Item class="Part" referent="RBX0CAA5F332883485BA97CE376C81CF3B5">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -748,10 +748,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000875a</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010dc</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBXE774AA1D57FC4EC0AFDBCD4A02BBFC3B">
+			<Item class="Part" referent="RBXBCF33DBF958C4F0AA6A73C8EFAC13639">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -850,10 +850,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000875b</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010dd</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBXB5A31E88B7504D51B8AA6EEC3399404F">
+			<Item class="Part" referent="RBX3F25164FFECD4A55A6A434C8BB11E54D">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -952,10 +952,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000875c</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010de</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX4A11E97B9A884D4CAFD33AF3B733463D">
+			<Item class="Part" referent="RBX4599576878AE425BAAFCAD8E1EA57612">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -1054,10 +1054,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000875d</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010df</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBXCBF6DF401A7D441782802CAB0E9BBF86">
+			<Item class="Part" referent="RBXF0E379994DCB4883842BD44D80CE5080">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -1156,10 +1156,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000875e</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010e0</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX2EED55180DA34BC3AA4C38C4A43FE4D3">
+			<Item class="Part" referent="RBX337CE7C35893410F8AE4F0C7221B6FAB">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -1258,10 +1258,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000875f</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010e1</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX19ED3BB4C9F84E669FC8ED5D001A5232">
+			<Item class="Part" referent="RBXD453DD32C1C04386B422B56C89E0595E">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -1360,10 +1360,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008760</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010e2</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBXAC9F84E830EE4DFCAADAF26BDCD9E711">
+			<Item class="Part" referent="RBXF9CF0ECFB8364D6585E3D4129E63CB78">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -1462,10 +1462,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008761</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010e3</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX5343F8713CAB4DF4A1ABB7DC1DA284F3">
+			<Item class="Part" referent="RBXD18A03C33ECE47689DA7A5602A23EDF0">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -1564,10 +1564,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008762</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010e4</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX9539E9FBC313401496D99EE9931C87B3">
+			<Item class="Part" referent="RBXA217BFFE19154806B5F4F3070B63839C">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -1666,10 +1666,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008763</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010e5</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBXEF030435FDDC45A0A7DFD657A76CE28D">
+			<Item class="Part" referent="RBX849B9616DE294E88906C10018DB6EB5B">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -1768,10 +1768,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008764</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010e6</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX28554EEDD0FC404F945C749A1CD7EE81">
+			<Item class="Part" referent="RBX19095237324F4E6F98C2721A6DDA2459">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -1870,10 +1870,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008765</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010e7</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX1AF19F3C5B4C4397831B742E3422DD44">
+			<Item class="Part" referent="RBX8A7EA170A96E42D58302F940BC378B95">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -1972,10 +1972,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008766</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010e8</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX5CB3EFB18A8C42C895C46DDE374775DE">
+			<Item class="Part" referent="RBX105A13403C0D4993A00EAA33AC85AF36">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -2074,9 +2074,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008767</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010e9</UniqueId>
 				</Properties>
-				<Item class="PointLight" referent="RBX16A9F47ED0914F98A6A813EB84B63374">
+				<Item class="PointLight" referent="RBX85D7DB1CA9B64FE1845F8184F9C2E2ED">
 					<Properties>
 						<float name="Range">14</float>
 						<float name="Brightness">0.600000024</float>
@@ -2095,11 +2095,11 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008768</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b444769000010ea</UniqueId>
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Part" referent="RBXC70965CC21774B8DA794C1912E483FAC">
+			<Item class="Part" referent="RBX8BAA50C835484BFC960BF86F9E84F039">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -2198,9 +2198,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008769</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010eb</UniqueId>
 				</Properties>
-				<Item class="PointLight" referent="RBXB4126F0C3FDA4340B012BA25B711D093">
+				<Item class="PointLight" referent="RBXEA30E72406A84425BC0D052733CF9DDC">
 					<Properties>
 						<float name="Range">14</float>
 						<float name="Brightness">0.600000024</float>
@@ -2219,11 +2219,11 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000876a</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b444769000010ec</UniqueId>
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Part" referent="RBXB7D7B5F23458479390CB33438550A9B4">
+			<Item class="Part" referent="RBX1F2A8948C6B94E16BD17C720CC5A03C8">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -2322,9 +2322,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000876b</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010ed</UniqueId>
 				</Properties>
-				<Item class="PointLight" referent="RBXB548495AA84949B59D0680F441B990BE">
+				<Item class="PointLight" referent="RBX93A2AE2ADC80402EB61AD690869DB3D2">
 					<Properties>
 						<float name="Range">14</float>
 						<float name="Brightness">0.600000024</float>
@@ -2343,11 +2343,11 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000876c</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b444769000010ee</UniqueId>
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Part" referent="RBX7319D43461354514B34ADA09A7F942DD">
+			<Item class="Part" referent="RBX06737D5BB8E540649EB253EC983277A1">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -2446,9 +2446,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">RbyKThpVdU/f2GawVOLDJA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000876d</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010ef</UniqueId>
 				</Properties>
-				<Item class="PointLight" referent="RBXF080E9FC285340C580514240D8F8B207">
+				<Item class="PointLight" referent="RBX5FCD6A60CF4A4D4BAED00333E63BF291">
 					<Properties>
 						<float name="Range">14</float>
 						<float name="Brightness">0.600000024</float>
@@ -2467,11 +2467,11 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000876e</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b444769000010f0</UniqueId>
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Part" referent="RBX2C348DCD83F6423DA893C2810E516281">
+			<Item class="Part" referent="RBX0D2C8D59340B488BB5D2EF9EC461EFFE">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -2570,10 +2570,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">QYdGj4qZHCbzT7aPjYINaA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000876f</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010f1</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBXE1547ECCA9C0414EADBDEDD77A309FC1">
+			<Item class="Part" referent="RBXEBB93A28EA704AA88E688F985ABFE5DD">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -2672,10 +2672,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">QYdGj4qZHCbzT7aPjYINaA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008770</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010f2</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBXC9547CB37C8E4C5DADF84ADB4BF0C5C7">
+			<Item class="Part" referent="RBX0B058288CCA84C46A106E9D522FBC85D">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -2774,10 +2774,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">QYdGj4qZHCbzT7aPjYINaA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008771</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010f3</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX3258F789D7674717ACFC21EAE522C151">
+			<Item class="Part" referent="RBXF59AC721DD834C9CB26EC936118A3DD6">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -2876,10 +2876,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">QYdGj4qZHCbzT7aPjYINaA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008772</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010f4</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Part" referent="RBX8A643EF0759B4096B27036ACAA110775">
+			<Item class="Part" referent="RBXE924BF4AD1F244249BDA837B39F87B36">
 				<Properties>
 					<token name="shape">1</token>
 					<token name="formFactorRaw">1</token>
@@ -2978,10 +2978,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">Z72FyXDZ4C/sn4H4LiEWKQ==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008773</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010f5</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBXAD76D1B402724DA58D6C8FC8F143BAF5">
+			<Item class="SpawnLocation" referent="RBX91488C02FC6A4C3E8087FF97F0CA8234">
 				<Properties>
 					<bool name="AllowTeamChangeOnTouch">false</bool>
 					<int name="Duration">0</int>
@@ -3085,10 +3085,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008774</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010f6</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBXAD0E9589D0FD4BF88CDCA701AA449523">
+			<Item class="SpawnLocation" referent="RBX29F754F427604A028E1A67BE6E3808F3">
 				<Properties>
 					<bool name="AllowTeamChangeOnTouch">false</bool>
 					<int name="Duration">0</int>
@@ -3192,10 +3192,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008776</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010f8</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBXABD64FFF14EC46A386C4DE5D8D4263D5">
+			<Item class="SpawnLocation" referent="RBX81AC9BA5008944E9AE38BFA8CA66EC1F">
 				<Properties>
 					<bool name="AllowTeamChangeOnTouch">false</bool>
 					<int name="Duration">0</int>
@@ -3299,10 +3299,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008777</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010f9</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBX8CE2737461EB47BAAC74C7ED026F6351">
+			<Item class="SpawnLocation" referent="RBXB5633DAA1701493CBF203CA703529019">
 				<Properties>
 					<bool name="AllowTeamChangeOnTouch">false</bool>
 					<int name="Duration">0</int>
@@ -3406,10 +3406,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008778</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010fa</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBXC19A14BB0661442BA0B6220DAE9CDD62">
+			<Item class="SpawnLocation" referent="RBX9E8B2DBD0F9F41C8B42DF74EAF0303D0">
 				<Properties>
 					<bool name="AllowTeamChangeOnTouch">false</bool>
 					<int name="Duration">0</int>
@@ -3513,10 +3513,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008779</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010fb</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="SpawnLocation" referent="RBX683208E427564A568CB56CA0BBAB8CEB">
+			<Item class="SpawnLocation" referent="RBX7B6DF56C30244E729545778D4CC2DCC5">
 				<Properties>
 					<bool name="AllowTeamChangeOnTouch">false</bool>
 					<int name="Duration">0</int>
@@ -3620,12 +3620,12 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000877a</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010fc</UniqueId>
 				</Properties>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="TimerService" referent="RBXE50EAE0211414A3D8570405A09EFC9DC">
+	<Item class="TimerService" referent="RBXC2DF6AA5EE7D4A2FBE0EE38DD6B23568">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -3635,10 +3635,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008249</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bc2</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="CollectionService" referent="RBX189FC051BA754473800EAA0D3F56CF79">
+	<Item class="CollectionService" referent="RBX5A89AEE9956D40A4B963DCC3D1659CEA">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -3648,10 +3648,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000824a</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bc3</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="SoundService" referent="RBXAB321EA56CC64898A0F4F87F85325BEC">
+	<Item class="SoundService" referent="RBXE0BB720DA4194AE4968D4810A7A7844A">
 		<Properties>
 			<bool name="AcousticSimulationEnabled">false</bool>
 			<token name="AmbientReverb">0</token>
@@ -3691,10 +3691,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000824b</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bc4</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="VideoCaptureService" referent="RBX24FD8AA15EA64297BC68598A161F3D42">
+	<Item class="VideoCaptureService" referent="RBX94A3C96C96FA4322BB97168CE026BD9D">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -3704,10 +3704,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008257</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bd0</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="NonReplicatedCSGDictionaryService" referent="RBXE8D8D0B2F5B24DE98A3DFAF6BD97FDB7">
+	<Item class="NonReplicatedCSGDictionaryService" referent="RBX944CF572FFAA4DD1993B15EA8CDDD9E7">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -3717,10 +3717,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008258</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bd1</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="CSGDictionaryService" referent="RBX30301D3515294F0AA27927041FC86D42">
+	<Item class="CSGDictionaryService" referent="RBX57CEF47C29394F7195FE57551A9B8203">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -3730,10 +3730,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008259</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bd2</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Chat" referent="RBX5FF1898DC304409199D09B85F031554D">
+	<Item class="Chat" referent="RBX603D46CD0B444774BA63796185A4BA33">
 		<Properties>
 			<bool name="BubbleChatEnabled">false</bool>
 			<bool name="IsAutoMigrated">false</bool>
@@ -3746,13 +3746,13 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000825f</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bd8</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Players" referent="RBX81CE3638508B4838A9A7945951A40AC0">
+	<Item class="Players" referent="RBX833C0CD816CC4C7B955435DC092CD4D5">
 		<Properties>
 			<bool name="BanningEnabled">true</bool>
-			<bool name="CharacterAutoLoads">true</bool>
+			<bool name="CharacterAutoLoads">false</bool>
 			<int name="MaxPlayersInternal">12</int>
 			<int name="PreferredPlayersInternal">0</int>
 			<float name="RespawnTime">5</float>
@@ -3765,10 +3765,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008261</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bda</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="ReplicatedFirst" referent="RBX1F96D046232F4DFC8F7471D2D97FD4BA">
+	<Item class="ReplicatedFirst" referent="RBX5203799D35694E2887A8BAC99C5B5DE9">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -3778,10 +3778,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008264</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bdd</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="TweenService" referent="RBXDF0A99954BAB4205BF260000C17054CC">
+	<Item class="TweenService" referent="RBX5633E43DEDE74FA49B16DFDCA120DF4B">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -3791,10 +3791,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008266</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bdf</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="MaterialService" referent="RBXD750F364D78C49ECAC24BF0633CF270A">
+	<Item class="MaterialService" referent="RBX22E92233A65D432BA6A2A26F5FE48691">
 		<Properties>
 			<string name="AsphaltName">Asphalt</string>
 			<string name="BasaltName">Basalt</string>
@@ -3845,10 +3845,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008267</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000be0</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="TextChatService" referent="RBX0AE6E8003A8B49AB92B5ED3F55CAF9D3">
+	<Item class="TextChatService" referent="RBX09A7E028AC2242F283C1DED5814F6B9B">
 		<Properties>
 			<bool name="ChatTranslationFTUXShown">true</bool>
 			<bool name="ChatTranslationToggleEnabled">false</bool>
@@ -3866,9 +3866,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008268</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000be1</UniqueId>
 		</Properties>
-		<Item class="ChatWindowConfiguration" referent="RBXD93E9E7FC71143EB93D703F962D2B138">
+		<Item class="ChatWindowConfiguration" referent="RBX2353A7C27D744F8284471EB862E32D14">
 			<Properties>
 				<Color3 name="BackgroundColor3">
 					<R>0.0980392173</R>
@@ -3908,10 +3908,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082e3</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900000c73</UniqueId>
 			</Properties>
 		</Item>
-		<Item class="ChatInputBarConfiguration" referent="RBX0F9BA807AD4145C1BE1F83DD6CC5BC09">
+		<Item class="ChatInputBarConfiguration" referent="RBXC6F4C61CEEB34B12B8DD16C2CFE4B323">
 			<Properties>
 				<bool name="AutocompleteEnabled">true</bool>
 				<Color3 name="BackgroundColor3">
@@ -3954,10 +3954,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082e4</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900000c74</UniqueId>
 			</Properties>
 		</Item>
-		<Item class="BubbleChatConfiguration" referent="RBX80CCB71BF34C4D80AD347576E20042E6">
+		<Item class="BubbleChatConfiguration" referent="RBX1FEBF814C2F64BC0BF022001AA71449A">
 			<Properties>
 				<string name="AdorneeName">HumanoidRootPart</string>
 				<Color3 name="BackgroundColor3">
@@ -4000,10 +4000,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082e5</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900000c75</UniqueId>
 			</Properties>
 		</Item>
-		<Item class="ChannelTabsConfiguration" referent="RBXA203C2482140442EABB4BC67F3287CD9">
+		<Item class="ChannelTabsConfiguration" referent="RBX6649DAFFC969402F8E88FFC6568144A9">
 			<Properties>
 				<Color3 name="BackgroundColor3">
 					<R>0.0980392173</R>
@@ -4048,11 +4048,11 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082e6</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900000c76</UniqueId>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="PermissionsService" referent="RBX4C93637D9B654D27BAB4FED7879E33E0">
+	<Item class="PermissionsService" referent="RBXAFD7956617EC4961A13A823D1FE4779C">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -4062,10 +4062,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000826a</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000be3</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="PlayerEmulatorService" referent="RBX2129D4B487714BC693C0BE3CB0D7BC31">
+	<Item class="PlayerEmulatorService" referent="RBX235479B2B65A4313AB26F7DD35805FC8">
 		<Properties>
 			<bool name="CustomPoliciesEnabled">false</bool>
 			<string name="EmulatedCountryCode"></string>
@@ -4083,10 +4083,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000826b</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000be4</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="StudioData" referent="RBXFBE59CE573984BB494FFE7CCD3F2CCE9">
+	<Item class="StudioData" referent="RBXAA39AD76572E46199027D00061BD46E7">
 		<Properties>
 			<bool name="EnableScriptCollabByDefaultOnLoad">false</bool>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -4097,10 +4097,10 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000826e</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000be7</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="StarterPlayer" referent="16">
+	<Item class="StarterPlayer" referent="19">
 		<Properties>
 			<bool name="AllowCustomAnimations">true</bool>
 			<bool name="AutoJumpEnabled">true</bool>
@@ -4142,9 +4142,50 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008270</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000be9</UniqueId>
 		</Properties>
-		<Item class="StarterPlayerScripts" referent="17">
+		<Item class="StarterCharacterScripts" referent="20">
+			<Properties>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">StarterCharacterScripts</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900000c62</UniqueId>
+			</Properties>
+			<Item class="Script" referent="21">
+				<Properties>
+					<ProtectedString name="Source"><![CDATA[--!strict
+-- Health — replaces Roblox's default character health regeneration script.
+--
+-- Roblox injects a server Script named "Health" into every character that
+-- regenerates 1% of MaxHealth per second. Defining our own server Script
+-- named "Health" in StarterCharacterScripts overrides that default script.
+--
+-- Design rule (.docs/documentacao-inicial.md): TTK puro — sem regeneração de
+-- vida, sem escudo, sem segunda chance. LifecycleService also clamps upward
+-- HealthChanged changes on the server as defense in depth.
+]]></ProtectedString>
+					<bool name="Disabled">false</bool>
+					<Content name="LinkedSource"><null></null></Content>
+					<token name="RunContext">0</token>
+					<string name="ScriptGuid">{77006E07-ED0D-4D93-A0F9-0FAC5A380257}</string>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">Health</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">38c41043866d19a50b44476900000c63</UniqueId>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="StarterPlayerScripts" referent="22">
 			<Properties>
 				<BinaryString name="AttributesSerialize"></BinaryString>
 				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -4154,9 +4195,9 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082d9</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900000c65</UniqueId>
 			</Properties>
-			<Item class="Folder" referent="18">
+			<Item class="Folder" referent="23">
 				<Properties>
 					<Content name="ExplorerIconContent">
 						<null></null>
@@ -4174,29 +4215,32 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082da</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b44476900000c66</UniqueId>
 				</Properties>
-				<Item class="LocalScript" referent="19">
+				<Item class="LocalScript" referent="24">
 					<Properties>
 						<ProtectedString name="Source"><![CDATA[--!strict
--- BulletBounceClient — Sprint 2 combat client.
+-- BulletBounceClient — combat + FFA client (Sprint 4).
 --
 -- Wiring:
---   HudService      minimalist HUD (crosshair, hidden ammo, damage edges)
---   InputService    Input Action System controls (fire/reload/weapons)
---   TracerService       local prediction + server-confirmed tracers
+--   HudService      combat HUD + round timer, kill feed, scoreboard, results
+--   InputService    Input Action System controls (fire/reload/weapons/Tab)
+--   TracerService   local prediction + server-confirmed tracers
 --   SurfaceAudioService distinct surface timbres + gunshot feedback
---   Remotes             RequestFire / InspectRequest / FireEvent / AmmoSyncEvent / DamageEvent
+--   Remotes         RequestFire / InspectRequest / FireEvent / AmmoSyncEvent /
+--                   DamageEvent / EliminationEvent
 --
--- Sprint 2 scope: combat feel. Movement/lean stay on default Roblox controls.
+-- Default Roblox PlayerList is replaced by our FFA K/D scoreboard (Tab).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterGui = game:GetService("StarterGui")
 
 local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
 local remotes = bulletBounce:WaitForChild("Remotes")
 local Types = require(bulletBounce:WaitForChild("Shared"):WaitForChild("Types"))
 local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
+local MatchConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("MatchConfig"))
 
 local TracerService = require(script.Parent:WaitForChild("Modules"):WaitForChild("TracerService"))
 local HudService = require(script.Parent:WaitForChild("Modules"):WaitForChild("HudService"))
@@ -4211,6 +4255,7 @@ local inspectRequest = remotes:WaitForChild("InspectRequest")
 local fireEvent = remotes:WaitForChild("FireEvent")
 local ammoSyncEvent = remotes:WaitForChild("AmmoSyncEvent")
 local damageEvent = remotes:WaitForChild("DamageEvent")
+local eliminationEvent = remotes:WaitForChild("EliminationEvent")
 
 -- Weapon order matches HUD 1-4 keys.
 local WEAPON_ORDER = { "Corner", "BankShot", "Skipper", "Mirror" }
@@ -4223,13 +4268,36 @@ end
 -- Helmet camera (TTK heritage): first person with mouse lock.
 player.CameraMode = Enum.CameraMode.LockFirstPerson
 
+-- Custom FFA scoreboard replaces Roblox's default leaderboard on Tab.
+pcall(function()
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+end)
+
 -- HUD first: it creates the touch buttons the input bindings need.
 SurfaceAudioService.init()
 local touchButtons = HudService.init()
 HudService.setWeapon(currentWeaponId())
 
+-- Is the local player currently alive and able to shoot?
+local function isLocalAlive(): boolean
+	local character = player.Character
+	if character == nil or character.Parent == nil then
+		return false
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid == nil or humanoid.Health <= 0 then
+		return false
+	end
+	local rootPart = character:FindFirstChild("HumanoidRootPart")
+	return rootPart ~= nil and rootPart:IsA("BasePart")
+end
+
 -- Fire: predict locally (instant tracer), then ask the server to validate.
 local function fireCurrentWeapon(): ()
+	if not isLocalAlive() then
+		return
+	end
+
 	local character = player.Character
 	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
 	if rootPart == nil or not rootPart:IsA("BasePart") then
@@ -4272,8 +4340,48 @@ InputService.init({
 	onReload = inspectCurrentWeapon,
 	onWeaponSelected = selectWeapon,
 	onWeaponCycle = cycleWeapon,
+	onScoreboard = function(pressed: boolean)
+		HudService.setScoreboardHeld(pressed)
+	end,
 	touchButtons = touchButtons,
 })
+
+-- Match state replication via attributes on ReplicatedStorage.BulletBounce.
+local attrNames = MatchConfig.Attributes
+
+local function syncMatchAttributes(): ()
+	local phase = bulletBounce:GetAttribute(attrNames.Phase)
+	local roundNumber = bulletBounce:GetAttribute(attrNames.RoundNumber)
+	local phaseEndsAt = bulletBounce:GetAttribute(attrNames.PhaseEndsAt)
+	local scoreLimit = bulletBounce:GetAttribute(attrNames.ScoreLimit)
+	local winnerUserId = bulletBounce:GetAttribute(attrNames.WinnerUserId)
+	local winnerName = bulletBounce:GetAttribute(attrNames.WinnerName)
+
+	HudService.setMatchState({
+		phase = if type(phase) == "string" then phase else "Intermission",
+		roundNumber = if type(roundNumber) == "number" then roundNumber else 1,
+		phaseEndsAt = if type(phaseEndsAt) == "number" then phaseEndsAt else 0,
+		scoreLimit = if type(scoreLimit) == "number" then scoreLimit else MatchConfig.SCORE_LIMIT,
+		winnerUserId = if type(winnerUserId) == "number" then winnerUserId else 0,
+		winnerName = if type(winnerName) == "string" then winnerName else "",
+	})
+end
+
+for _, name in attrNames do
+	bulletBounce:GetAttributeChangedSignal(name):Connect(syncMatchAttributes)
+end
+syncMatchAttributes()
+
+eliminationEvent.OnClientEvent:Connect(function(payload: any)
+	if typeof(payload) ~= "table" then
+		return
+	end
+	local p = payload :: Types.EliminationPayload
+	if type(p.victimUserId) ~= "number" or type(p.killerUserId) ~= "number" then
+		return
+	end
+	HudService.pushElimination(p)
+end)
 
 --[[
 	Server-confirmed trajectories:
@@ -4284,7 +4392,13 @@ InputService.init({
 local MAX_IMPACT_SOUNDS = 4
 
 fireEvent.OnClientEvent:Connect(function(payload: any)
+	if typeof(payload) ~= "table" then
+		return
+	end
 	local shot = payload :: Types.ShotPayload
+	if typeof(shot.segments) ~= "table" then
+		return
+	end
 	local isLocal = shot.shooter == player
 
 	if not isLocal then
@@ -4324,17 +4438,13 @@ end)
 
 -- Ammo sync from the server (authoritative magazine state).
 -- Silent by default: the HUD only reveals the magazine on inspection (R).
-local ammoCache: { [string]: number } = {}
-
-ammoSyncEvent.OnClientEvent:Connect(function(weaponId: string, ammo: number, isInspect: boolean)
+ammoSyncEvent.OnClientEvent:Connect(function(weaponId: string, _ammo: number, isInspect: boolean)
 	if WeaponConfig[weaponId] == nil then
 		return
 	end
 
-	ammoCache[weaponId] = ammo
-
-	if isInspect then
-		HudService.showAmmo(ammo, weaponId, 2)
+	if isInspect and type(_ammo) == "number" then
+		HudService.showAmmo(_ammo, weaponId, 2)
 	end
 end)
 
@@ -4343,12 +4453,12 @@ damageEvent.OnClientEvent:Connect(function(_damage: number, _attacker: string)
 	HudService.flashDamage()
 end)
 
-print("[BulletBounce] client ready — M1 fire, R magazine, 1-4 weapons")
+print("[BulletBounce] client ready — M1 fire, R magazine, 1-4 weapons, Tab placar")
 ]]></ProtectedString>
 						<bool name="Disabled">false</bool>
 						<Content name="LinkedSource"><null></null></Content>
 						<token name="RunContext">0</token>
-						<string name="ScriptGuid">{CFF634F5-1DC7-4C24-8B5F-C801B0F1034A}</string>
+						<string name="ScriptGuid">{910E4C78-4307-492C-B486-ABDD0F0DF2E8}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -4357,10 +4467,10 @@ print("[BulletBounce] client ready — M1 fire, R magazine, 1-4 weapons")
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082db</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900000c67</UniqueId>
 					</Properties>
 				</Item>
-				<Item class="Folder" referent="20">
+				<Item class="Folder" referent="25">
 					<Properties>
 						<Content name="ExplorerIconContent">
 							<null></null>
@@ -4378,38 +4488,65 @@ print("[BulletBounce] client ready — M1 fire, R magazine, 1-4 weapons")
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082dc</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900000c68</UniqueId>
 					</Properties>
-					<Item class="ModuleScript" referent="21">
+					<Item class="ModuleScript" referent="26">
 						<Properties>
 							<Content name="LinkedSource"><null></null></Content>
 							<ProtectedString name="Source"><![CDATA[--!strict
--- HudService — minimalist HUD (design doc section 5).
+-- HudService — minimalist combat HUD + Sprint 4 FFA scoreboard/round UI.
 --
 -- Elements:
 --   Crosshair      center; turns green when the aimed surface ricochets
 --   Ammo label     HIDDEN by default; magazine inspection (R) shows it 2s
---   Ricochet hint  weapon name + max ricochets, bottom center
+--   Weapon label   weapon name + max ricochets, bottom center
 --   Damage edges   red screen edges flash when the local player is hit
---   Touch buttons  fire/reload on-screen buttons, only for Touch input
---
--- No minimap, no permanent ammo counter: scarcity is the point.
+--   Touch buttons  FOGO / PENTE / PLACAR on-screen buttons (touch only)
+--   Match bar      phase + round timer (top center), winner in Results
+--   Kill feed      last 5 eliminations (top right), bounce tags included
+--   Kill confirm   local feedback on kill / death (below crosshair)
+--   Scoreboard     hold Tab (or ButtonSelect), or toggle PLACAR on touch:
+--                  Kills / Deaths / K-D for up to 12 players
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
+local Types = require(bulletBounce:WaitForChild("Shared"):WaitForChild("Types"))
 local SurfaceTags = require(bulletBounce:WaitForChild("Modules"):WaitForChild("SurfaceTags"))
 local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
+local MatchConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("MatchConfig"))
 
 local HudService = {}
+
+export type MatchState = {
+	phase: string,
+	roundNumber: number,
+	phaseEndsAt: number,
+	scoreLimit: number,
+	winnerUserId: number,
+	winnerName: string,
+}
 
 local CROSSHAIR_COLOR_DEFAULT = Color3.fromRGB(235, 235, 235)
 local CROSSHAIR_COLOR_RICOCHET = Color3.fromRGB(90, 255, 140)
 local CROSSHAIR_UPDATE_INTERVAL = 0.12
+
+local COLOR_PANEL = Color3.fromRGB(16, 17, 22)
+local COLOR_TEXT = Color3.fromRGB(235, 235, 235)
+local COLOR_MUTED = Color3.fromRGB(175, 180, 190)
+local COLOR_ACCENT = Color3.fromRGB(255, 200, 100)
+local COLOR_KILL = Color3.fromRGB(110, 255, 150)
+local COLOR_DEATH = Color3.fromRGB(255, 95, 95)
+
+local WEAPON_SHORT_NAMES: { [string]: string } = {
+	Corner = "Corner",
+	BankShot = "Bank Shot",
+	Skipper = "Skipper",
+	Mirror = "Mirror",
+}
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
@@ -4421,7 +4558,45 @@ local damageEdges: { Frame } = {}
 local touchFireButton: TextButton? = nil
 local touchReloadButton: TextButton? = nil
 
+local matchState: MatchState = {
+	phase = "Intermission",
+	roundNumber = 1,
+	phaseEndsAt = 0,
+	scoreLimit = MatchConfig.SCORE_LIMIT,
+	winnerUserId = 0,
+	winnerName = "",
+}
+
+local phaseLabel: TextLabel? = nil
+local phaseSubLabel: TextLabel? = nil
+local respawnLabel: TextLabel? = nil
+local killConfirmLabel: TextLabel? = nil
+local hitmarkerLabel: TextLabel? = nil
+local killFeedContainer: Frame? = nil
+local resultsPanel: Frame? = nil
+local resultsWinnerLabel: TextLabel? = nil
+local resultsTopLabel: TextLabel? = nil
+local scoreboardPanel: Frame? = nil
+local scoreboardMetaLabel: TextLabel? = nil
+local scoreboardScale: UIScale? = nil
+
+type ScoreboardRowWidgets = {
+	root: Frame,
+	name: TextLabel,
+	kills: TextLabel,
+	deaths: TextLabel,
+	kd: TextLabel,
+}
+local scoreboardRows: { ScoreboardRowWidgets } = {}
+
+local feedItems: { TextLabel } = {}
+local scoreboardHeld = false
+local scoreboardToggled = false
 local hideAmmoToken = 0
+local killConfirmToken = 0
+local hitmarkerToken = 0
+
+local refreshScoreboard: () -> ()
 
 local function makeFrame(name: string, parent: GuiObject, size: UDim2, position: UDim2, color: Color3): Frame
 	local frame = Instance.new("Frame")
@@ -4444,11 +4619,60 @@ local function makeLabel(name: string, parent: GuiObject, position: UDim2, size:
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.GothamMedium
 	label.TextSize = 18
-	label.TextColor3 = Color3.fromRGB(235, 235, 235)
+	label.TextColor3 = COLOR_TEXT
 	label.TextStrokeTransparency = 0.6
 	label.Text = ""
 	label.Parent = parent
 	return label
+end
+
+local function addCorner(parent: GuiObject, radius: number): ()
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, radius)
+	corner.Parent = parent
+end
+
+local function escapeRich(text: string): string
+	return (text:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
+end
+
+local function formatClock(seconds: number): string
+	local s = math.max(0, math.ceil(seconds))
+	return string.format("%02d:%02d", math.floor(s / 60), s % 60)
+end
+
+local function getKills(target: Player): number
+	local folder = target:FindFirstChild("leaderstats")
+	local stat = folder and folder:FindFirstChild("Kills")
+	if stat ~= nil and stat:IsA("IntValue") then
+		return stat.Value
+	end
+	return 0
+end
+
+local function getDeaths(target: Player): number
+	local folder = target:FindFirstChild("leaderstats")
+	local stat = folder and folder:FindFirstChild("Deaths")
+	if stat ~= nil and stat:IsA("IntValue") then
+		return stat.Value
+	end
+	return 0
+end
+
+local function getSortedPlayers(): { Player }
+	local list = Players:GetPlayers()
+	table.sort(list, function(a: Player, b: Player): boolean
+		local ka, kb = getKills(a), getKills(b)
+		if ka ~= kb then
+			return ka > kb
+		end
+		local da, db = getDeaths(a), getDeaths(b)
+		if da ~= db then
+			return da < db
+		end
+		return a.Name < b.Name
+	end)
+	return list
 end
 
 local function buildCrosshair(root: ScreenGui): ()
@@ -4486,6 +4710,19 @@ local function buildCrosshair(root: ScreenGui): ()
 	end
 
 	crosshairParts = parts
+
+	local hitmarker = makeLabel(
+		"Hitmarker",
+		root,
+		UDim2.new(0.5, 0, 0.5, 26),
+		UDim2.fromOffset(40, 24)
+	)
+	hitmarker.Text = "✕"
+	hitmarker.TextSize = 20
+	hitmarker.Font = Enum.Font.GothamBold
+	hitmarker.TextColor3 = COLOR_ACCENT
+	hitmarker.TextTransparency = 1
+	hitmarkerLabel = hitmarker
 end
 
 local function buildDamageEdges(root: ScreenGui): ()
@@ -4530,9 +4767,7 @@ local function buildTouchButtons(root: ScreenGui): ()
 	fire.TextSize = 20
 	fire.Visible = false
 	fire.Parent = root
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0.5, 0)
-	corner.Parent = fire
+	addCorner(fire, 55)
 	touchFireButton = fire
 
 	local reload = Instance.new("TextButton")
@@ -4548,19 +4783,365 @@ local function buildTouchButtons(root: ScreenGui): ()
 	reload.TextSize = 14
 	reload.Visible = false
 	reload.Parent = root
-	local reloadCorner = Instance.new("UICorner")
-	reloadCorner.CornerRadius = UDim.new(0.5, 0)
-	reloadCorner.Parent = reload
+	addCorner(reload, 35)
 	touchReloadButton = reload
+
+	local scoreboard = Instance.new("TextButton")
+	scoreboard.Name = "TouchScoreboard"
+	scoreboard.AnchorPoint = Vector2.new(0.5, 0.5)
+	scoreboard.Size = UDim2.fromOffset(70, 56)
+	scoreboard.Position = UDim2.new(1, -90, 1, -305)
+	scoreboard.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	scoreboard.BackgroundTransparency = 0.35
+	scoreboard.Text = "PLACAR"
+	scoreboard.TextColor3 = Color3.fromRGB(255, 255, 255)
+	scoreboard.Font = Enum.Font.GothamBold
+	scoreboard.TextSize = 13
+	scoreboard.Visible = false
+	scoreboard.Parent = root
+	addCorner(scoreboard, 12)
+	scoreboard.Activated:Connect(function()
+		scoreboardToggled = not scoreboardToggled
+		if scoreboardPanel ~= nil then
+			scoreboardPanel.Visible = scoreboardHeld or scoreboardToggled
+		end
+		refreshScoreboard()
+	end)
 
 	local function updateVisibility(): ()
 		local isTouch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		fire.Visible = isTouch
 		reload.Visible = isTouch
+		scoreboard.Visible = isTouch
 	end
 
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(updateVisibility)
 	updateVisibility()
+end
+
+local function buildMatchWidgets(root: ScreenGui): ()
+	local bar = makeFrame("MatchBar", root, UDim2.fromOffset(350, 56), UDim2.new(0.5, 0, 0, 42), COLOR_PANEL)
+	bar.AnchorPoint = Vector2.new(0.5, 0)
+	bar.BackgroundTransparency = 0.3
+	addCorner(bar, 8)
+
+	local pLabel = makeLabel("PhaseLabel", bar, UDim2.new(0.5, 0, 0, 18), UDim2.new(1, -16, 0, 24))
+	pLabel.Font = Enum.Font.GothamBold
+	pLabel.TextSize = 16
+	phaseLabel = pLabel
+
+	local subLabel = makeLabel("PhaseSubLabel", bar, UDim2.new(0.5, 0, 0, 39), UDim2.new(1, -16, 0, 20))
+	subLabel.TextSize = 12
+	subLabel.TextColor3 = COLOR_MUTED
+	phaseSubLabel = subLabel
+
+	local feed = Instance.new("Frame")
+	feed.Name = "KillFeed"
+	feed.AnchorPoint = Vector2.new(1, 0)
+	feed.Position = UDim2.new(1, -16, 0, 16)
+	feed.Size = UDim2.fromOffset(480, 160)
+	feed.BackgroundTransparency = 1
+	feed.Parent = root
+	killFeedContainer = feed
+
+	local layout = Instance.new("UIListLayout")
+	layout.FillDirection = Enum.FillDirection.Vertical
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+	layout.VerticalAlignment = Enum.VerticalAlignment.Top
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Padding = UDim.new(0, 4)
+	layout.Parent = feed
+
+	local confirm = makeLabel("KillConfirm", root, UDim2.new(0.5, 0, 0.5, 64), UDim2.fromOffset(560, 34))
+	confirm.Font = Enum.Font.GothamBold
+	confirm.TextSize = 22
+	confirm.TextTransparency = 1
+	killConfirmLabel = confirm
+
+	local respawn = makeLabel("RespawnLabel", root, UDim2.new(0.5, 0, 0.5, 98), UDim2.fromOffset(520, 26))
+	respawn.Font = Enum.Font.GothamMedium
+	respawn.TextSize = 15
+	respawn.TextColor3 = COLOR_DEATH
+	respawn.Visible = false
+	respawnLabel = respawn
+end
+
+local function buildResultsPanel(root: ScreenGui): ()
+	local panel = makeFrame("ResultsPanel", root, UDim2.fromOffset(460, 216), UDim2.new(0.5, 0, 0.28, 0), COLOR_PANEL)
+	panel.BackgroundTransparency = 0.18
+	panel.Visible = false
+	addCorner(panel, 10)
+	resultsPanel = panel
+
+	local title = makeLabel("Title", panel, UDim2.new(0.5, 0, 0, 24), UDim2.new(1, -24, 0, 22))
+	title.Text = "FIM DE RODADA"
+	title.Font = Enum.Font.GothamBold
+	title.TextSize = 14
+	title.TextColor3 = COLOR_MUTED
+
+	local winner = makeLabel("Winner", panel, UDim2.new(0.5, 0, 0, 62), UDim2.new(1, -24, 0, 38))
+	winner.Font = Enum.Font.GothamBold
+	winner.TextSize = 28
+	winner.TextColor3 = COLOR_ACCENT
+	winner.TextTruncate = Enum.TextTruncate.AtEnd
+	resultsWinnerLabel = winner
+
+	local top = makeLabel("TopThree", panel, UDim2.new(0.5, 0, 0, 140), UDim2.new(1, -32, 0, 110))
+	top.Font = Enum.Font.GothamMedium
+	top.TextSize = 15
+	top.TextYAlignment = Enum.TextYAlignment.Top
+	top.RichText = true
+	top.Text = ""
+	resultsTopLabel = top
+end
+
+local function makeScoreboardRow(parent: Frame, index: number): ScoreboardRowWidgets
+	local row = Instance.new("Frame")
+	row.Name = "Row" .. index
+	row.Position = UDim2.fromOffset(12, 98 + (index - 1) * 27)
+	row.Size = UDim2.new(1, -24, 0, 25)
+	row.BackgroundColor3 = Color3.fromRGB(40, 44, 54)
+	row.BackgroundTransparency = 1
+	row.BorderSizePixel = 0
+	row.Visible = false
+	row.Parent = parent
+	addCorner(row, 5)
+
+	local name = makeLabel("Name", row, UDim2.fromOffset(168, 12.5), UDim2.fromOffset(320, 24))
+	name.AnchorPoint = Vector2.new(0.5, 0.5)
+	name.Position = UDim2.fromOffset(12 + 160, 12.5)
+	name.TextXAlignment = Enum.TextXAlignment.Left
+	name.TextSize = 14
+	name.TextTruncate = Enum.TextTruncate.AtEnd
+
+	local kills = makeLabel("Kills", row, UDim2.new(0, 368, 0.5, 0), UDim2.fromOffset(52, 24))
+	kills.TextSize = 14
+	kills.Font = Enum.Font.GothamBold
+
+	local deaths = makeLabel("Deaths", row, UDim2.new(0, 452, 0.5, 0), UDim2.fromOffset(52, 24))
+	deaths.TextSize = 14
+	deaths.TextColor3 = COLOR_MUTED
+
+	local kd = makeLabel("KD", row, UDim2.new(0, 536, 0.5, 0), UDim2.fromOffset(52, 24))
+	kd.TextSize = 13
+	kd.TextColor3 = COLOR_MUTED
+
+	return { root = row, name = name, kills = kills, deaths = deaths, kd = kd }
+end
+
+local function buildScoreboard(root: ScreenGui): ()
+	local panel = makeFrame("ScoreboardPanel", root, UDim2.fromOffset(600, 464), UDim2.fromScale(0.5, 0.5), COLOR_PANEL)
+	panel.BackgroundTransparency = 0.1
+	panel.Visible = false
+	addCorner(panel, 10)
+	scoreboardPanel = panel
+
+	local scale = Instance.new("UIScale")
+	scale.Parent = panel
+	scoreboardScale = scale
+
+	local function updateScale(): ()
+		local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
+		scale.Scale = math.clamp(math.min(viewport.X / 660, viewport.Y / 520), 0.5, 1)
+	end
+	updateScale()
+	if camera ~= nil then
+		camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateScale)
+	end
+
+	local title = makeLabel("Title", panel, UDim2.fromOffset(300, 26), UDim2.fromOffset(560, 28))
+	title.Text = "PLACAR  —  FFA"
+	title.Font = Enum.Font.GothamBold
+	title.TextSize = 20
+	title.TextColor3 = COLOR_ACCENT
+
+	local meta = makeLabel("Meta", panel, UDim2.fromOffset(300, 52), UDim2.fromOffset(560, 20))
+	meta.Font = Enum.Font.GothamMedium
+	meta.TextSize = 13
+	meta.TextColor3 = COLOR_MUTED
+	scoreboardMetaLabel = meta
+
+	local colSpecs = {
+		{ text = "JOGADOR", x = 28, align = Enum.TextXAlignment.Left, w = 320 },
+		{ text = "ABATES", x = 342, align = Enum.TextXAlignment.Center, w = 52 },
+		{ text = "MORTES", x = 426, align = Enum.TextXAlignment.Center, w = 52 },
+		{ text = "K/D", x = 510, align = Enum.TextXAlignment.Center, w = 52 },
+	}
+	for i, spec in colSpecs do
+		local col = makeLabel("Col" .. i, panel, UDim2.fromOffset(spec.x + spec.w / 2, 82), UDim2.fromOffset(spec.w, 20))
+		col.Text = spec.text
+		col.TextXAlignment = spec.align
+		col.TextSize = 12
+		col.Font = Enum.Font.GothamBold
+		col.TextColor3 = COLOR_MUTED
+	end
+
+	local footer = makeLabel("Footer", panel, UDim2.new(0.5, 0, 1, -22), UDim2.fromOffset(560, 20))
+	footer.Text = "Segure Tab para ver   ·   Armas liberadas   ·   Sem regeneração de vida"
+	footer.TextSize = 12
+	footer.TextColor3 = COLOR_MUTED
+
+	for i = 1, MatchConfig.MAX_PLAYERS do
+		scoreboardRows[i] = makeScoreboardRow(panel, i)
+	end
+end
+
+refreshScoreboard = function(): ()
+	local panel = scoreboardPanel
+	if panel == nil or not panel.Visible then
+		return
+	end
+
+	local sorted = getSortedPlayers()
+	local remaining = math.max(0, matchState.phaseEndsAt - workspace:GetServerTimeNow())
+
+	if scoreboardMetaLabel ~= nil then
+		local phaseText = if matchState.phase == "Playing"
+			then "Em andamento  ·  " .. formatClock(remaining)
+			elseif matchState.phase == "Intermission" then "Aquecimento  ·  " .. formatClock(remaining)
+			else "Resultado"
+		scoreboardMetaLabel.Text = string.format(
+			"Rodada %d  ·  %s  ·  Meta: %d abates  ·  %d/%d jogadores",
+			matchState.roundNumber,
+			phaseText,
+			matchState.scoreLimit,
+			#sorted,
+			MatchConfig.MAX_PLAYERS
+		)
+	end
+
+	local topKills = if #sorted > 0 then getKills(sorted[1]) else 0
+
+	for i, widgets in scoreboardRows do
+		local target = sorted[i]
+		if target == nil then
+			widgets.root.Visible = false
+			continue
+		end
+
+		local kills = getKills(target)
+		local deaths = getDeaths(target)
+		local ratio = kills / math.max(deaths, 1)
+
+		widgets.name.Text = target.DisplayName
+		widgets.kills.Text = tostring(kills)
+		widgets.deaths.Text = tostring(deaths)
+		widgets.kd.Text = string.format("%.1f", ratio)
+
+		local isLocal = target == player
+		widgets.name.TextColor3 = if isLocal then COLOR_ACCENT else COLOR_TEXT
+		widgets.name.Font = if isLocal then Enum.Font.GothamBold else Enum.Font.GothamMedium
+
+		if kills > 0 and kills == topKills then
+			widgets.root.BackgroundColor3 = Color3.fromRGB(70, 58, 28)
+			widgets.root.BackgroundTransparency = 0.35
+		elseif isLocal then
+			widgets.root.BackgroundColor3 = Color3.fromRGB(36, 58, 86)
+			widgets.root.BackgroundTransparency = 0.35
+		else
+			widgets.root.BackgroundTransparency = 1
+		end
+		widgets.root.Visible = true
+	end
+end
+
+local function refreshResultsPanel(): ()
+	local panel = resultsPanel
+	if panel == nil then
+		return
+	end
+
+	local isResults = matchState.phase == "Results"
+	panel.Visible = isResults
+	if not isResults then
+		return
+	end
+
+	if resultsWinnerLabel ~= nil then
+		if matchState.winnerUserId ~= 0 then
+			resultsWinnerLabel.Text = matchState.winnerName
+			resultsWinnerLabel.TextColor3 = COLOR_ACCENT
+		elseif matchState.winnerName == "Empate" then
+			resultsWinnerLabel.Text = "EMPATE"
+			resultsWinnerLabel.TextColor3 = COLOR_TEXT
+		else
+			resultsWinnerLabel.Text = "SEM VENCEDOR"
+			resultsWinnerLabel.TextColor3 = COLOR_MUTED
+		end
+	end
+
+	if resultsTopLabel ~= nil then
+		local sorted = getSortedPlayers()
+		local lines: { string } = {}
+		local medals = { "1º", "2º", "3º" }
+		for i = 1, math.min(3, #sorted) do
+			local target = sorted[i]
+			lines[#lines + 1] = string.format(
+				"%s  %s   —   %d abates / %d mortes",
+				medals[i],
+				escapeRich(target.DisplayName),
+				getKills(target),
+				getDeaths(target)
+			)
+		end
+		resultsTopLabel.RichText = true
+		resultsTopLabel.Text = if #lines > 0 then table.concat(lines, "\n") else "Sem jogadores"
+	end
+end
+
+local function refreshMatchLoop(): ()
+	task.spawn(function()
+		local lastScoreboardRefresh = 0
+		while true do
+			local remaining = math.max(0, matchState.phaseEndsAt - workspace:GetServerTimeNow())
+
+			if phaseLabel ~= nil then
+				if matchState.phase == "Playing" then
+					phaseLabel.Text = string.format("RODADA %d  ·  %s", matchState.roundNumber, formatClock(remaining))
+					phaseLabel.TextColor3 = COLOR_TEXT
+				elseif matchState.phase == "Intermission" then
+					phaseLabel.Text = "AQUECIMENTO  ·  " .. formatClock(remaining)
+					phaseLabel.TextColor3 = COLOR_ACCENT
+				else
+					phaseLabel.Text = "FIM DE RODADA  ·  " .. formatClock(remaining)
+					phaseLabel.TextColor3 = COLOR_ACCENT
+				end
+			end
+
+			if phaseSubLabel ~= nil then
+				if matchState.phase == "Playing" then
+					phaseSubLabel.Text = string.format("Meta: %d abates   ·   Segure Tab: placar", matchState.scoreLimit)
+				elseif matchState.phase == "Intermission" then
+					phaseSubLabel.Text = "Tiros livres de aquecimento (não contam no placar)"
+				else
+					phaseSubLabel.Text = "Próxima rodada em " .. math.ceil(remaining) .. "s"
+				end
+			end
+
+			if respawnLabel ~= nil then
+				local character = player.Character
+				local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+				local isDead = humanoid == nil or humanoid.Health <= 0
+				respawnLabel.Visible = isDead
+				if isDead then
+					respawnLabel.Text = "ELIMINADO — renascendo em instantes..."
+				end
+			end
+
+			if scoreboardPanel ~= nil then
+				scoreboardPanel.Visible = scoreboardHeld or scoreboardToggled
+			end
+
+			local now = os.clock()
+			if now - lastScoreboardRefresh >= 0.3 then
+				lastScoreboardRefresh = now
+				refreshScoreboard()
+				refreshResultsPanel()
+			end
+
+			task.wait(0.2)
+		end
+	end)
 end
 
 local function startCrosshairTracker(): ()
@@ -4608,6 +5189,9 @@ function HudService.init(): { fire: TextButton?, reload: TextButton? }
 	buildCrosshair(gui)
 	buildDamageEdges(gui)
 	buildTouchButtons(gui)
+	buildMatchWidgets(gui)
+	buildResultsPanel(gui)
+	buildScoreboard(gui)
 
 	ammoLabel = makeLabel("AmmoLabel", gui, UDim2.new(0.5, 0, 0.86, 0), UDim2.fromOffset(300, 30))
 	-- TTK heritage: the magazine is hidden until inspected (R).
@@ -4616,11 +5200,154 @@ function HudService.init(): { fire: TextButton?, reload: TextButton? }
 	weaponLabel.TextSize = 15
 
 	startCrosshairTracker()
+	refreshMatchLoop()
 
 	return {
 		fire = touchFireButton,
 		reload = touchReloadButton,
 	}
+end
+
+function HudService.setScoreboardHeld(pressed: boolean): ()
+	scoreboardHeld = pressed
+	if scoreboardPanel ~= nil then
+		scoreboardPanel.Visible = scoreboardHeld or scoreboardToggled
+	end
+	if scoreboardHeld then
+		refreshScoreboard()
+	end
+end
+
+function HudService.setMatchState(state: MatchState): ()
+	matchState = state
+	refreshScoreboard()
+	refreshResultsPanel()
+end
+
+function HudService.getMatchState(): MatchState
+	return matchState
+end
+
+local function flashKillConfirm(text: string, color: Color3): ()
+	local label = killConfirmLabel
+	if label == nil then
+		return
+	end
+
+	killConfirmToken += 1
+	local token = killConfirmToken
+	label.Text = text
+	label.TextColor3 = color
+	label.TextTransparency = 0
+
+	task.delay(2.4, function()
+		if killConfirmToken ~= token or killConfirmLabel == nil then
+			return
+		end
+		local tween = TweenService:Create(label, TweenInfo.new(0.4), { TextTransparency = 1 })
+		tween:Play()
+	end)
+end
+
+local function flashHitmarker(): ()
+	local label = hitmarkerLabel
+	if label == nil then
+		return
+	end
+
+	hitmarkerToken += 1
+	local token = hitmarkerToken
+	label.TextTransparency = 0
+
+	task.delay(0.35, function()
+		if hitmarkerToken == token and hitmarkerLabel ~= nil then
+			hitmarkerLabel.TextTransparency = 1
+		end
+	end)
+end
+
+function HudService.pushElimination(payload: Types.EliminationPayload): ()
+	local feed = killFeedContainer
+	if feed ~= nil and typeof(payload) == "table" then
+		local label = Instance.new("TextLabel")
+		label.Name = "Elimination"
+		label.AnchorPoint = Vector2.new(1, 0)
+		label.AutomaticSize = Enum.AutomaticSize.X
+		label.Size = UDim2.fromOffset(0, 24)
+		label.BackgroundColor3 = COLOR_PANEL
+		label.BackgroundTransparency = 0.3
+		label.BorderSizePixel = 0
+		label.Font = Enum.Font.GothamMedium
+		label.TextSize = 13
+		label.TextColor3 = COLOR_TEXT
+		label.RichText = true
+		label.LayoutOrder = 1
+		label.Parent = feed
+		addCorner(label, 6)
+
+		local pad = Instance.new("UIPadding")
+		pad.PaddingLeft = UDim.new(0, 10)
+		pad.PaddingRight = UDim.new(0, 10)
+		pad.Parent = label
+
+		local text: string
+		if payload.isSuicide or payload.killerUserId == 0 then
+			text = string.format('<font color="#FF7777">%s</font> se eliminou', escapeRich(tostring(payload.victimName)))
+		else
+			local weaponName = WEAPON_SHORT_NAMES[tostring(payload.weaponId)] or tostring(payload.weaponId)
+			local bounceTag = ""
+			local bounces = tonumber(payload.bounces) or 0
+			if bounces == 1 then
+				bounceTag = " (1 quique)"
+			elseif bounces > 1 then
+				bounceTag = string.format(" (%d quiques)", bounces)
+			end
+			local warmupTag = if payload.counted == false then " [treino]" else ""
+			text = string.format(
+				'<font color="#FFFFFF">%s</font>  ·  <font color="#FFD27A">%s%s</font>  ·  <font color="#FF8888">%s</font>%s',
+				escapeRich(tostring(payload.killerName)),
+				escapeRich(weaponName),
+				bounceTag,
+				escapeRich(tostring(payload.victimName)),
+				warmupTag
+			)
+		end
+		label.Text = text
+
+		table.insert(feedItems, 1, label)
+		for i, item in feedItems do
+			item.LayoutOrder = i
+		end
+		while #feedItems > 5 do
+			local oldest = table.remove(feedItems)
+			if oldest ~= nil then
+				oldest:Destroy()
+			end
+		end
+
+		task.delay(6.5, function()
+			local index = table.find(feedItems, label)
+			if index ~= nil then
+				table.remove(feedItems, index)
+				for i, item in feedItems do
+					item.LayoutOrder = i
+				end
+			end
+			label:Destroy()
+		end)
+	end
+
+	if typeof(payload) ~= "table" then
+		return
+	end
+
+	if payload.killerUserId == player.UserId and not payload.isSuicide then
+		flashKillConfirm("ELIMINOU " .. tostring(payload.victimName), COLOR_KILL)
+		flashHitmarker()
+	elseif payload.victimUserId == player.UserId then
+		local who = if payload.isSuicide or payload.killerUserId == 0 then "queda" else tostring(payload.killerName)
+		flashKillConfirm("ELIMINADO por " .. who, COLOR_DEATH)
+	end
 end
 
 --[[
@@ -4677,7 +5404,7 @@ end
 
 return HudService
 ]]></ProtectedString>
-							<string name="ScriptGuid">{365CC9F1-D1B7-4F54-B368-E7EE7C4042AA}</string>
+							<string name="ScriptGuid">{058CC081-1A08-4268-8640-74357D5882E0}</string>
 							<BinaryString name="AttributesSerialize"></BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 							<bool name="DefinesCapabilities">false</bool>
@@ -4686,10 +5413,10 @@ return HudService
 							<BinaryString name="SerializedOverrides"></BinaryString>
 							<int64 name="SourceAssetId">-1</int64>
 							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082dd</UniqueId>
+							<UniqueId name="UniqueId">38c41043866d19a50b44476900000c69</UniqueId>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="22">
+					<Item class="ModuleScript" referent="27">
 						<Properties>
 							<Content name="LinkedSource"><null></null></Content>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -4698,15 +5425,17 @@ return HudService
 -- cross-device replacement for UserInputService.InputBegan.
 --
 -- One handler per action covers keyboard, gamepad and touch:
---   Fire       MouseLeftButton | ButtonR2  | on-screen button (touch)
---   Reload     R                  | DPadUp     | on-screen button (touch)
---   Weapon1-4  One..Four          (keyboard direct select)
---   PrevWeapon / NextWeapon       ButtonL1 / ButtonR1 (gamepad cycle)
+--   Fire         MouseLeftButton | ButtonR2   | on-screen button (touch)
+--   Reload       R               | DPadUp     | on-screen button (touch)
+--   Scoreboard   Tab (hold)      | ButtonSelect (hold)
+--   Weapon1-4    One..Four       (keyboard direct select)
+--   PrevWeapon / NextWeapon      ButtonL1 / ButtonR1 (gamepad cycle)
 --
 -- Touch buttons are created by HudService and passed in via `touchButtons`
 -- so the InputBindings can drive them with UIButton.
 
 local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
 
 local InputService = {}
 
@@ -4715,6 +5444,7 @@ export type InputHandlers = {
 	onReload: (weaponIdHint: string?) -> (),
 	onWeaponSelected: (index: number) -> (),
 	onWeaponCycle: (delta: number) -> (),
+	onScoreboard: ((pressed: boolean) -> ())?,
 	touchButtons: { fire: TextButton?, reload: TextButton? }?,
 }
 
@@ -4782,6 +5512,25 @@ function InputService.init(handlers: InputHandlers): InputContext
 		handlers.onReload(nil)
 	end)
 
+	-- Scoreboard (hold Tab / ButtonSelect) --------------------------------
+	if handlers.onScoreboard ~= nil then
+		local onScoreboard = handlers.onScoreboard :: (boolean) -> ()
+		local scoreboard = makeAction(context, "Scoreboard", Enum.InputActionType.Bool)
+		bindKeyCode(scoreboard, Enum.KeyCode.Tab)
+		bindKeyCode(scoreboard, Enum.KeyCode.ButtonSelect)
+		scoreboard.Pressed:Connect(function()
+			onScoreboard(true)
+		end)
+		scoreboard.Released:Connect(function()
+			onScoreboard(false)
+		end)
+
+		-- Never leave the scoreboard stuck open if the window loses focus.
+		UserInputService.WindowFocusReleased:Connect(function()
+			onScoreboard(false)
+		end)
+	end
+
 	-- Direct weapon select (keyboard) ------------------------------------
 	for _, entry in WEAPON_KEYS do
 		local action = makeAction(context, "Weapon" .. entry.index, Enum.InputActionType.Bool)
@@ -4812,7 +5561,7 @@ end
 
 return InputService
 ]]></ProtectedString>
-							<string name="ScriptGuid">{E3F6B398-C867-4E7D-ACCF-48CDE3393FC4}</string>
+							<string name="ScriptGuid">{7EA2A6A0-EC01-4F9B-A298-C5DE4378A312}</string>
 							<BinaryString name="AttributesSerialize"></BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 							<bool name="DefinesCapabilities">false</bool>
@@ -4821,10 +5570,10 @@ return InputService
 							<BinaryString name="SerializedOverrides"></BinaryString>
 							<int64 name="SourceAssetId">-1</int64>
 							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082de</UniqueId>
+							<UniqueId name="UniqueId">38c41043866d19a50b44476900000c6a</UniqueId>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="23">
+					<Item class="ModuleScript" referent="28">
 						<Properties>
 							<Content name="LinkedSource"><null></null></Content>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -4979,7 +5728,7 @@ end
 
 return SurfaceAudioService
 ]]></ProtectedString>
-							<string name="ScriptGuid">{9E69B1A7-9227-4F70-8D1F-AC1D0ECD5B1E}</string>
+							<string name="ScriptGuid">{28B52221-4E1F-418B-AD33-F3F0CFB177DC}</string>
 							<BinaryString name="AttributesSerialize"></BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 							<bool name="DefinesCapabilities">false</bool>
@@ -4988,10 +5737,10 @@ return SurfaceAudioService
 							<BinaryString name="SerializedOverrides"></BinaryString>
 							<int64 name="SourceAssetId">-1</int64>
 							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082df</UniqueId>
+							<UniqueId name="UniqueId">38c41043866d19a50b44476900000c6b</UniqueId>
 						</Properties>
 					</Item>
-					<Item class="ModuleScript" referent="24">
+					<Item class="ModuleScript" referent="29">
 						<Properties>
 							<Content name="LinkedSource"><null></null></Content>
 							<ProtectedString name="Source"><![CDATA[--!strict
@@ -5107,7 +5856,7 @@ end
 
 return TracerService
 ]]></ProtectedString>
-							<string name="ScriptGuid">{10BB1480-A317-4D46-8454-838D7958D846}</string>
+							<string name="ScriptGuid">{0BB5FE43-15B1-4998-AD77-3B91CC0D9CB2}</string>
 							<BinaryString name="AttributesSerialize"></BinaryString>
 							<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 							<bool name="DefinesCapabilities">false</bool>
@@ -5116,27 +5865,14 @@ return TracerService
 							<BinaryString name="SerializedOverrides"></BinaryString>
 							<int64 name="SourceAssetId">-1</int64>
 							<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-							<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082e0</UniqueId>
+							<UniqueId name="UniqueId">38c41043866d19a50b44476900000c6c</UniqueId>
 						</Properties>
 					</Item>
 				</Item>
 			</Item>
 		</Item>
-		<Item class="StarterCharacterScripts" referent="RBX7DB66B537B8B4B33B376FEA0695E5530">
-			<Properties>
-				<BinaryString name="AttributesSerialize"></BinaryString>
-				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-				<bool name="DefinesCapabilities">false</bool>
-				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-				<string name="Name">StarterCharacterScripts</string>
-				<BinaryString name="SerializedOverrides"></BinaryString>
-				<int64 name="SourceAssetId">-1</int64>
-				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082e2</UniqueId>
-			</Properties>
-		</Item>
 	</Item>
-	<Item class="StarterPack" referent="RBXC03F3259F50B4FEAB0A9769068A839A1">
+	<Item class="StarterPack" referent="RBXDD8F5D54A64945D59FC4A5B0B4CB7E5C">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5146,10 +5882,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008271</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bea</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="StarterGui" referent="RBXB9415D452EA3487F9170593FB6739051">
+	<Item class="StarterGui" referent="RBXC2E3F6523CC7405283707228DA829671">
 		<Properties>
 			<token name="ClipsDescendantsSupportsRotation">0</token>
 			<token name="InteractionMode">0</token>
@@ -5168,10 +5904,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008272</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000beb</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="LocalizationService" referent="RBX85EF885ACE6F4CAFA9FB6B45E873F169">
+	<Item class="LocalizationService" referent="RBX62FECBF167324C81B1C83ECB8F0958F7">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5181,10 +5917,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008274</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bed</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="TeleportService" referent="RBX117004AD4D79419C9841F1C77957CC0A">
+	<Item class="TeleportService" referent="RBX8ECE4DC00671459E8D02A46C6531F930">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5194,10 +5930,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008278</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bf1</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="PhysicsService" referent="RBX59C6A506561041B89F639BCCBE9FC731">
+	<Item class="PhysicsService" referent="RBX5C5A7B890CBA41689BB0C8795C2CDD43">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5207,10 +5943,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000827a</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bf3</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="InsertService" referent="RBXEB34988EB7A44FC4A889A858633EF9DA">
+	<Item class="InsertService" referent="RBXB9C510E54BAF44A695732AF043D1A465">
 		<Properties>
 			<bool name="AllowInsertFreeModels">false</bool>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -5221,11 +5957,11 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000827d</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bf6</UniqueId>
 		</Properties>
-		<Item class="StringValue" referent="RBXD18BB6C682A841DFA9D820313589367C">
+		<Item class="StringValue" referent="RBX6AC34E42AB9C4D1C83F7313470BF3C8F">
 			<Properties>
-				<string name="Value">{724F660C-4D12-4B3C-B03D-B64D4782A64E}</string>
+				<string name="Value">{32776DF9-D765-49A3-BB76-74BF72DA4208}</string>
 				<BinaryString name="AttributesSerialize"></BinaryString>
 				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 				<bool name="DefinesCapabilities">false</bool>
@@ -5234,11 +5970,11 @@ return TracerService
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000877c</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900001105</UniqueId>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="GamePassService" referent="RBXE806E76D2358410BBDACBBF86A1622D0">
+	<Item class="GamePassService" referent="RBXFB264FE89ADD4BA98378724816E0A026">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5248,10 +5984,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000827e</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bf7</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Debris" referent="RBX4BA42AC9128C4C2B9F4FF871102278ED">
+	<Item class="Debris" referent="RBX0E3502B2265046B8BEF39328BE0331C5">
 		<Properties>
 			<int name="MaxItems">1000</int>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -5262,10 +5998,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000827f</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bf8</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="CookiesService" referent="RBX2F1B7DFD1E0A4CAE951C920C0CF2500A">
+	<Item class="CookiesService" referent="RBX7A9C645857C44D5688E6EEF8204B0BB9">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5275,10 +6011,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008280</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bf9</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Selection" referent="RBX9FF275E9174440498E2C232C34ED8246">
+	<Item class="Selection" referent="RBX5D6A440F68F54CE0926B51603F244788">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5288,10 +6024,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008281</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bfa</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="VRService" referent="RBX0AC7B59CAD1248CD843758B9BE70F7DC">
+	<Item class="VRService" referent="RBX2C030A6E200F4324A5CC37535E6BD4B7">
 		<Properties>
 			<token name="AutomaticScaling">0</token>
 			<bool name="AvatarGestures">false</bool>
@@ -5306,10 +6042,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008285</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bfe</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="ContextActionService" referent="RBX2533A82ED2384A85B2A5691FE726370A">
+	<Item class="ContextActionService" referent="RBX5F4E58E16B13471BA4054A627EB00B91">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5319,10 +6055,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008286</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000bff</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="ScriptService" referent="RBX907473E182944E59943BD1C220C041A1">
+	<Item class="ScriptService" referent="RBX2A241DC1CCB944D0AD215FC9FD1D7C57">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5332,10 +6068,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008287</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c00</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="AssetService" referent="RBX05E546F3659F401387F5952238A0CA14">
+	<Item class="AssetService" referent="RBX799CE45CBF2D4A8B87315A1E2187C9FF">
 		<Properties>
 			<bool name="AllowInsertFreeAssets">false</bool>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -5346,10 +6082,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008288</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c01</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="TouchInputService" referent="RBX285ABE7C262C4CD5BC78CEF3190FF041">
+	<Item class="TouchInputService" referent="RBX4DA48FB9EC8B4ECF85B1D62744977F5B">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5359,10 +6095,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000828a</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c03</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="AvatarSettings" referent="RBX91BDA429DEA64A8B96D3DF3CE94DCCF5">
+	<Item class="AvatarSettings" referent="RBX8447D4B275014649A588D6E97BBEE86C">
 		<Properties>
 			<int name="RulesSchemaVersion">0</int>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -5373,10 +6109,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008290</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c09</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Packages" referent="RBX4DCC26424DF54C30B570AD7182206BE5">
+	<Item class="Packages" referent="RBXECDE4F56DFFC4190994F1E577AFF1962">
 		<Properties>
 			<bool name="IsDehydrated">false</bool>
 			<bool name="OverridesRecalculated">false</bool>
@@ -5390,10 +6126,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008294</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c0d</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="GuidRegistryService" referent="RBXB75B97BBAE64442F9E3C7A7D254B55B8">
+	<Item class="GuidRegistryService" referent="RBXB8724A86F75C4FB09B2059367A1D9923">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5403,10 +6139,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a00008295</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c0e</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="LuaWebService" referent="RBX9F837D8EAE224A628E4955EA6B9B05B7">
+	<Item class="LuaWebService" referent="RBX2602348C0C03475EB321C05F1339DEFD">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5416,10 +6152,10 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000829d</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c16</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="ProcessInstancePhysicsService" referent="RBXA38A350DDC934D07871A5E844E939294">
+	<Item class="ProcessInstancePhysicsService" referent="RBXB521C90963BD44A49888381930EFE583">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -5429,7 +6165,7 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000829e</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c17</UniqueId>
 		</Properties>
 	</Item>
 	<Item class="ReplicatedStorage" referent="0">
@@ -5442,7 +6178,7 @@ return TracerService
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000829f</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c18</UniqueId>
 		</Properties>
 		<Item class="Folder" referent="1">
 			<Properties>
@@ -5462,7 +6198,7 @@ return TracerService
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082c8</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900000c41</UniqueId>
 			</Properties>
 			<Item class="Folder" referent="2">
 				<Properties>
@@ -5482,7 +6218,7 @@ return TracerService
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082c9</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b44476900000c42</UniqueId>
 				</Properties>
 				<Item class="ModuleScript" referent="3">
 					<Properties>
@@ -5700,7 +6436,7 @@ end
 
 return ArenaLayout
 ]]></ProtectedString>
-						<string name="ScriptGuid">{0223824D-3BFE-4F89-80ED-96CCFD95C4D0}</string>
+						<string name="ScriptGuid">{3ABE5E38-C188-4849-880A-1224F94FA83D}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -5709,10 +6445,130 @@ return ArenaLayout
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082ca</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900000c43</UniqueId>
 					</Properties>
 				</Item>
 				<Item class="ModuleScript" referent="4">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[--!strict
+-- MatchConfig — Quick Play (FFA) rules shared by server and client.
+--
+-- Design (.docs/documentacao-inicial.md):
+--   FFA with up to 12 players, rounds of 5-8 minutes, every weapon unlocked,
+--   no health regeneration and no shields. A round ends when someone reaches
+--   SCORE_LIMIT eliminations or when the timer runs out (top score wins).
+
+export type MatchPhase = "Intermission" | "Playing" | "Results"
+
+local MatchConfig = {
+	MAX_PLAYERS = 12,
+	MIN_PLAYERS_TO_START = 1, -- 1 keeps solo Studio playtests playable
+	INTERMISSION_DURATION = 10,
+	ROUND_DURATION = 360, -- 6 minutes (inside the 5-8 min design window)
+	RESULTS_DURATION = 12,
+	RESPAWN_DELAY = 3,
+	SCORE_LIMIT = 25,
+	KILL_ATTRIBUTION_WINDOW = 8, -- seconds between last hit and death
+	SPAWN_SAFE_RADIUS = 22, -- preferred minimum distance from living enemies
+	SPAWN_CLAIM_WINDOW = 2, -- avoid spawning two players on the exact same pad
+}
+
+-- Replicated attribute names on ReplicatedStorage.BulletBounce.
+MatchConfig.Attributes = {
+	Phase = "Phase",
+	RoundNumber = "RoundNumber",
+	PhaseEndsAt = "PhaseEndsAt",
+	ScoreLimit = "ScoreLimit",
+	WinnerUserId = "WinnerUserId",
+	WinnerName = "WinnerName",
+}
+
+--[[
+	Pure spawn selector: given candidate SpawnLocations, positions of living
+	enemies and recent pad claims, returns the safest spawn (furthest from
+	enemies, ideally >= safeRadius, not just claimed by another spawn).
+
+	`randomIndex` (optional) returns a 1..n index among tied best candidates;
+	injectable so unit tests can be deterministic.
+]]
+function MatchConfig.chooseSpawn(
+	spawns: { SpawnLocation },
+	enemyPositions: { Vector3 },
+	safeRadius: number,
+	now: number,
+	lastClaims: { [SpawnLocation]: number }?,
+	claimWindow: number?,
+	randomIndex: ((number) -> number)?
+): SpawnLocation?
+	local count = #spawns
+	if count == 0 then
+		return nil
+	end
+
+	local window = claimWindow or 0
+	local bestScore = -math.huge
+	local best: { SpawnLocation } = {}
+
+	for _, spawn in spawns do
+		local spawnPos = spawn.Position
+		local nearestEnemy = math.huge
+		for _, enemyPos in enemyPositions do
+			local dist = (Vector3.new(enemyPos.X, 0, enemyPos.Z) - Vector3.new(spawnPos.X, 0, spawnPos.Z)).Magnitude
+			if dist < nearestEnemy then
+				nearestEnemy = dist
+			end
+		end
+
+		local cappedDist = math.min(nearestEnemy, safeRadius * 3)
+		local score = cappedDist
+
+		local claimedAt = lastClaims and lastClaims[spawn]
+		local recentlyClaimed = claimedAt ~= nil and (now - claimedAt) < window
+		if recentlyClaimed then
+			score -= safeRadius * 4
+		end
+		if nearestEnemy < safeRadius then
+			score -= (safeRadius - nearestEnemy) * 2
+		end
+
+		if score > bestScore + 0.001 then
+			bestScore = score
+			table.clear(best)
+			best[1] = spawn
+		elseif math.abs(score - bestScore) <= 0.001 then
+			best[#best + 1] = spawn
+		end
+	end
+
+	if #best == 1 then
+		return best[1]
+	end
+
+	local index = 1
+	if randomIndex ~= nil then
+		index = math.clamp(randomIndex(#best), 1, #best)
+	else
+		index = math.random(1, #best)
+	end
+	return best[index]
+end
+
+return MatchConfig
+]]></ProtectedString>
+						<string name="ScriptGuid">{53A923C2-59A1-4A88-BD0C-5121B0BAB4F3}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">MatchConfig</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900000c44</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="5">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -5746,28 +6602,50 @@ export type Trajectory = Types.Trajectory
 export type TrajectorySegment = Types.TrajectorySegment
 export type ComputeBounceOptions = Types.ComputeBounceOptions
 
+-- Never trust Vector3.Unit or Vector3.Magnitude on hostile input: in Luau
+-- Vector3.zero.Unit is (NaN, NaN, NaN) and tiny components underflow float32
+-- ((inf, nan, inf)), and NaN comparisons (< 1e-6) are always false.
+local function isFiniteVector(v: any): boolean
+	if typeof(v) ~= "Vector3" then
+		return false
+	end
+	local x, y, z = v.X, v.Y, v.Z
+	return x == x and y == y and z == z
+		and x ~= math.huge and x ~= -math.huge
+		and y ~= math.huge and y ~= -math.huge
+		and z ~= math.huge and z ~= -math.huge
+end
+
+local function safeUnitWithMinLen(v: any, minLen: number): Vector3?
+	if not isFiniteVector(v) then
+		return nil
+	end
+	-- Compute length in float64 via math.sqrt so float32 subnormal squares do
+	-- not underflow to zero.
+	local len = math.sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z)
+	if len ~= len or len == math.huge or len < minLen then
+		return nil
+	end
+	local inv = 1 / len
+	return Vector3.new(v.X * inv, v.Y * inv, v.Z * inv)
+end
+
 --[[
 	Reflects `direction` off a surface with normal `normal`.
 	R = D - 2 * (D · N) * N
 
-	Returns nil for degenerate inputs (zero vectors, grazing angles that
-	produce a near-zero reflection).
+	Returns nil for non-finite/degenerate inputs (zero vectors, NaN/Inf, or
+	grazing angles that produce a near-zero reflection).
 ]]
 function RicochetCalculator.reflect(direction: Vector3, normal: Vector3): Vector3?
-	if direction.Magnitude < 1e-6 or normal.Magnitude < 1e-6 then
+	local unitDirection = safeUnitWithMinLen(direction, 1e-6)
+	local unitNormal = safeUnitWithMinLen(normal, 1e-6)
+	if unitDirection == nil or unitNormal == nil then
 		return nil
 	end
 
-	local unitDirection = direction.Unit
-	local unitNormal = normal.Unit
 	local reflected = unitDirection - 2 * unitDirection:Dot(unitNormal) * unitNormal
-
-	if reflected.Magnitude < 1e-4 then
-		-- Bullet is traveling (almost) parallel to the surface: no usable bounce.
-		return nil
-	end
-
-	return reflected.Unit
+	return safeUnitWithMinLen(reflected, 1e-4)
 end
 
 local function findCharacterFromInstance(instance: Instance): Model?
@@ -5802,17 +6680,30 @@ function RicochetCalculator.computeBounce(
 	options = options or {}
 
 	local range = options.range or RicochetCalculator.DEFAULT_RANGE
+	if typeof(range) ~= "number" or range ~= range or range == math.huge or range == -math.huge then
+		range = RicochetCalculator.DEFAULT_RANGE
+	elseif range < 0 then
+		range = 0
+	end
+
+	local safeMaxBounces = maxBounces
+	if typeof(safeMaxBounces) ~= "number" or safeMaxBounces ~= safeMaxBounces or safeMaxBounces < 0 then
+		safeMaxBounces = 0
+	elseif safeMaxBounces ~= math.huge then
+		safeMaxBounces = math.floor(safeMaxBounces)
+	end
+
 	local ignoreDescendants = options.ignoreDescendants or {}
 
 	local segments: { TrajectorySegment } = {}
 	local cursor = origin
-	local travelDirection = direction.Unit
+	local unitDirection = safeUnitWithMinLen(direction, 1e-6)
 	local remainingRange = range
 	local bounces = 0
 	local hit: Types.TargetHit? = nil
 	local terminatedBy: Types.TrajectoryTermination = "range"
 
-	if travelDirection.Magnitude < 1e-6 then
+	if unitDirection == nil or not isFiniteVector(origin) then
 		return {
 			segments = segments,
 			bounces = 0,
@@ -5820,6 +6711,7 @@ function RicochetCalculator.computeBounce(
 			terminatedBy = "degenerate",
 		}
 	end
+	local travelDirection = unitDirection
 
 	while remainingRange > 0 do
 		local params = RaycastParams.new()
@@ -5875,7 +6767,7 @@ function RicochetCalculator.computeBounce(
 		end
 
 		-- 3) No bounces left: the bullet dies on this hard surface.
-		if bounces >= maxBounces then
+		if bounces >= safeMaxBounces then
 			terminatedBy = "max-bounces"
 			break
 		end
@@ -5930,7 +6822,7 @@ end
 
 return RicochetCalculator
 ]]></ProtectedString>
-						<string name="ScriptGuid">{7FA5544F-B6A7-4490-9A36-D98182868023}</string>
+						<string name="ScriptGuid">{38427B54-5D00-4438-AD20-AC3760BDC76F}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -5939,10 +6831,10 @@ return RicochetCalculator
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082cb</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900000c45</UniqueId>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="5">
+				<Item class="ModuleScript" referent="6">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6049,7 +6941,7 @@ end
 
 return SurfaceAudioConfig
 ]]></ProtectedString>
-						<string name="ScriptGuid">{618650BD-6AB6-4CA1-BB6B-4374B4930D84}</string>
+						<string name="ScriptGuid">{020982B9-4E0F-4A79-A175-253C2C45793C}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -6058,10 +6950,10 @@ return SurfaceAudioConfig
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082cc</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900000c46</UniqueId>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="6">
+				<Item class="ModuleScript" referent="7">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6111,7 +7003,7 @@ end
 
 return SurfaceTags
 ]]></ProtectedString>
-						<string name="ScriptGuid">{9EA542A4-0973-4A12-807B-B06A691B73B3}</string>
+						<string name="ScriptGuid">{EB4BEFE0-4A35-47E4-A81C-18A8ED4B2424}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -6120,10 +7012,10 @@ return SurfaceTags
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082cd</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900000c47</UniqueId>
 					</Properties>
 				</Item>
-				<Item class="ModuleScript" referent="7">
+				<Item class="ModuleScript" referent="8">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6192,7 +7084,7 @@ local WeaponConfig: { [string]: ConfigTable } = {
 
 return WeaponConfig
 ]]></ProtectedString>
-						<string name="ScriptGuid">{85EE3F2C-7FF1-4543-A5ED-38AF9B891DBD}</string>
+						<string name="ScriptGuid">{BDD355FE-1B7C-4EFE-AE94-0D80B9813F34}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -6201,11 +7093,11 @@ return WeaponConfig
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082ce</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900000c48</UniqueId>
 					</Properties>
 				</Item>
 			</Item>
-			<Item class="Folder" referent="8">
+			<Item class="Folder" referent="9">
 				<Properties>
 					<Content name="ExplorerIconContent">
 						<null></null>
@@ -6223,9 +7115,9 @@ return WeaponConfig
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082cf</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b44476900000c49</UniqueId>
 				</Properties>
-				<Item class="ModuleScript" referent="9">
+				<Item class="ModuleScript" referent="10">
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[--!strict
@@ -6288,9 +7180,20 @@ export type ShotPayload = {
 	hitCharacter: Model?,
 }
 
+export type EliminationPayload = {
+	victimUserId: number,
+	victimName: string,
+	killerUserId: number, -- 0 when suicide / environment
+	killerName: string,
+	weaponId: string, -- "" when unknown / suicide
+	bounces: number,
+	isSuicide: boolean,
+	counted: boolean, -- counted toward round K/D (false during warmup/results)
+}
+
 return {}
 ]]></ProtectedString>
-						<string name="ScriptGuid">{E86CD255-FD48-4B75-BAEB-7578250F471C}</string>
+						<string name="ScriptGuid">{EE56AFD5-187C-4443-A08C-26207DE1D9A0}</string>
 						<BinaryString name="AttributesSerialize"></BinaryString>
 						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 						<bool name="DefinesCapabilities">false</bool>
@@ -6299,13 +7202,112 @@ return {}
 						<BinaryString name="SerializedOverrides"></BinaryString>
 						<int64 name="SourceAssetId">-1</int64>
 						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-						<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082d0</UniqueId>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900000c4a</UniqueId>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Folder" referent="RBX3B7D01D979F247819F5E53A549829808">
+				<Properties>
+					<Content name="ExplorerIconContent">
+						<null></null>
+					</Content>
+					<Color3 name="IconTint">
+						<R>0</R>
+						<G>0</G>
+						<B>0</B>
+					</Color3>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">Remotes</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">38c41043866d19a50b444769000010fe</UniqueId>
+				</Properties>
+				<Item class="RemoteEvent" referent="RBXE7E11569F55240DC922AA368764E2E33">
+					<Properties>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">RequestFire</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">38c41043866d19a50b444769000010ff</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="RemoteEvent" referent="RBXB6E36D9855604ECDBC306C8E29051AA0">
+					<Properties>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">InspectRequest</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900001100</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="RemoteEvent" referent="RBXAF3DB0F7172945DC8E1E6E0BC1E6A3D6">
+					<Properties>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">FireEvent</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900001101</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="RemoteEvent" referent="RBX04DF6465EF4C463EA0FA9B01D4287131">
+					<Properties>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">AmmoSyncEvent</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900001102</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="RemoteEvent" referent="RBX8400EFB6C6D94B959E904A8B632E779C">
+					<Properties>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">DamageEvent</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900001103</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="RemoteEvent" referent="RBX5BF981FB2B8F44AFAFCE826EA529D4C7">
+					<Properties>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">EliminationEvent</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">38c41043866d19a50b44476900001104</UniqueId>
 					</Properties>
 				</Item>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerScriptService" referent="10">
+	<Item class="ServerScriptService" referent="11">
 		<Properties>
 			<bool name="LoadStringEnabled">false</bool>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -6316,9 +7318,9 @@ return {}
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082a0</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c19</UniqueId>
 		</Properties>
-		<Item class="Folder" referent="11">
+		<Item class="Folder" referent="12">
 			<Properties>
 				<Content name="ExplorerIconContent">
 					<null></null>
@@ -6336,17 +7338,17 @@ return {}
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082d3</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b44476900000c54</UniqueId>
 			</Properties>
-			<Item class="ModuleScript" referent="12">
+			<Item class="ModuleScript" referent="13">
 				<Properties>
 					<Content name="LinkedSource"><null></null></Content>
 					<ProtectedString name="Source"><![CDATA[--!strict
 -- AntiCheat — server-side shot validation.
 --
 -- The client only ever ASKS to shoot; every decision (cadence, ammo,
--- geometry sanity, weapon validity) lives here. Checks from the design
--- doc section 3.5, plus NaN/Inf sanitization required by roblox-security.
+-- geometry sanity, alive state, weapon validity) lives here. Checks from
+-- the design doc section 3.5, plus NaN/Inf sanitization from roblox-security.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -6355,11 +7357,14 @@ local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("
 
 local AntiCheat = {}
 
-local lastShotTime: { [Player]: number } = {}
+-- Per-weapon last shot timestamp: switching weapons never bypasses the
+-- cadence of the weapon you fired (and never inherits another weapon's cooldown).
+local lastShotTime: { [Player]: { [string]: number } } = {}
 local ammoRemaining: { [Player]: { [string]: number } } = {}
 
 export type ValidationFailure =
 	"invalid-weapon"
+	| "dead"
 	| "invalid-origin"
 	| "invalid-direction"
 	| "origin-far-from-player"
@@ -6377,13 +7382,21 @@ local function isFiniteVector(v: any): boolean
 		and vec.Magnitude < math.huge
 end
 
-function AntiCheat.onPlayerAdded(player: Player): ()
+function AntiCheat.resetMagazines(player: Player): ()
 	local magazines: { [string]: number } = {}
+	local lastByWeapon: { [string]: number } = {}
 	for weaponId, config in WeaponConfig do
 		magazines[weaponId] = config.magazineSize
+		-- -inf lets a freshly spawned player shoot immediately regardless of
+		-- how long ago the server started (os.clock() is uptime-based).
+		lastByWeapon[weaponId] = -math.huge
 	end
 	ammoRemaining[player] = magazines
-	lastShotTime[player] = 0
+	lastShotTime[player] = lastByWeapon
+end
+
+function AntiCheat.onPlayerAdded(player: Player): ()
+	AntiCheat.resetMagazines(player)
 end
 
 function AntiCheat.onPlayerRemoving(player: Player): ()
@@ -6413,7 +7426,7 @@ end
 
 	The server NEVER trusts client-supplied geometry: `origin` must be close
 	to the player's HumanoidRootPart and `direction` must be a sane, finite,
-	(normalized) vector.
+	(normalized) vector. The player must be alive with a living Humanoid.
 ]]
 function AntiCheat.validateShot(
 	player: Player,
@@ -6423,6 +7436,12 @@ function AntiCheat.validateShot(
 ): (boolean, ValidationFailure?)
 	if typeof(weaponId) ~= "string" or WeaponConfig[weaponId :: string] == nil then
 		return false, "invalid-weapon"
+	end
+
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if character == nil or character.Parent == nil or humanoid == nil or humanoid.Health <= 0 then
+		return false, "dead"
 	end
 
 	if not isFiniteVector(origin) or not isFiniteVector(direction) then
@@ -6439,8 +7458,7 @@ function AntiCheat.validateShot(
 	end
 
 	-- Origin must be near the player's torso: nobody else's gun.
-	local character = player.Character
-	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+	local rootPart = character:FindFirstChild("HumanoidRootPart")
 	if rootPart == nil or not rootPart:IsA("BasePart") then
 		return false, "origin-far-from-player"
 	end
@@ -6450,10 +7468,11 @@ function AntiCheat.validateShot(
 		return false, "origin-far-from-player"
 	end
 
-	-- Cadence: faster than the weapon allows = tampering.
+	-- Cadence is tracked per weapon id.
 	local config = WeaponConfig[weaponId :: string]
 	local now = os.clock()
-	local last = lastShotTime[player] or 0
+	local lastByWeapon = lastShotTime[player]
+	local last = (lastByWeapon and lastByWeapon[weaponId :: string]) or -math.huge
 	if now - last < config.fireRate * 0.9 then
 		return false, "cadence"
 	end
@@ -6468,10 +7487,16 @@ function AntiCheat.validateShot(
 end
 
 --[[
-	Consumes one round. Call AFTER the shot was validated and simulated.
+	Consumes one round and stamps the cadence of THIS weapon.
+	Call AFTER the shot was validated and simulated.
 ]]
 function AntiCheat.consumeShot(player: Player, weaponId: string): ()
-	lastShotTime[player] = os.clock()
+	local lastByWeapon = lastShotTime[player]
+	if lastByWeapon == nil then
+		lastByWeapon = {}
+		lastShotTime[player] = lastByWeapon
+	end
+	lastByWeapon[weaponId] = os.clock()
 
 	local magazines = ammoRemaining[player]
 	if magazines ~= nil and (magazines[weaponId] or 0) > 0 then
@@ -6481,7 +7506,7 @@ end
 
 return AntiCheat
 ]]></ProtectedString>
-					<string name="ScriptGuid">{11A7F3A3-07C3-4131-9F5A-56A8CD9ABC0E}</string>
+					<string name="ScriptGuid">{C839917E-2669-4ECA-9EFF-AD9D84FC75E8}</string>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
@@ -6490,10 +7515,10 @@ return AntiCheat
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082d4</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b44476900000c55</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Script" referent="13">
+			<Item class="Script" referent="14">
 				<Properties>
 					<ProtectedString name="Source"><![CDATA[--!strict
 -- ArenaBuilder — server bootstrap for "The Three Lanes".
@@ -6514,7 +7539,7 @@ print("[BulletBounce] arena ready")
 					<bool name="Disabled">false</bool>
 					<Content name="LinkedSource"><null></null></Content>
 					<token name="RunContext">0</token>
-					<string name="ScriptGuid">{2CF2EF3F-EB8D-4D3D-BD0F-4399129DBC6E}</string>
+					<string name="ScriptGuid">{03949479-5535-4EE9-9455-FB95DB16973A}</string>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
@@ -6523,10 +7548,914 @@ print("[BulletBounce] arena ready")
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082d5</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b44476900000c56</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="ModuleScript" referent="14">
+			<Item class="ModuleScript" referent="15">
+				<Properties>
+					<Content name="LinkedSource"><null></null></Content>
+					<ProtectedString name="Source"><![CDATA[--!strict
+-- LifecycleService — spawn, respawn and pure-TTK life rules (Sprint 4).
+--
+-- Rules (.docs/documentacao-inicial.md):
+--   - No health regeneration, no spawn shield/ForceField ("sem escudo").
+--     StarterCharacterScripts/Health overrides Roblox's regen script; here we
+--     also clamp upward HealthChanged changes on the server.
+--   - Full magazines on every spawn (all weapons unlocked).
+--   - Manual lifecycle: Players.CharacterAutoLoads = false, we call
+--     LoadCharacterAsync with Player.RespawnLocation pointing to the safest
+--     arena spawn away from living enemies.
+--   - Respawn after RESPAWN_DELAY on death. Every character life has at most
+--     one endLife() transition (gated by st.currentCharacter == character).
+--
+-- Roblox lifecycle edge cases handled explicitly:
+--   1. CharacterAdded fires BEFORE character.Parent is set to Workspace and
+--      sometimes before Humanoid exists. hookCharacter therefore never yields
+--      inside the signal and never requires character.Parent synchronously:
+--      it claims currentCharacter synchronously, then finishes wiring in its
+--      own coroutine and re-validates identity after every yield.
+--   2. Killing a Humanoid before its character finishes spawning can leave
+--      Health < 0 (e.g. -9900) without entering Dead state or firing Died.
+--      Death detection therefore listens to HealthChanged (newHealth <= 0),
+--      Died, StateChanged (Dead) AND checks health immediately after wiring;
+--      endLife() also forces ChangeState(Dead) on non-dead 0-HP humanoids.
+--   3. Generation only advances on explicit respawnNow/leave, while
+--      respawnToken invalidates scheduled respawn timers on any superseding
+--      life, timer or manual spawn. Killing a character mid-spawn never
+--      causes a zero-delay respawn loop, and a manual respawnNow never gets
+--      clobbered later by an older 3-second death timer.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
+local MatchConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("MatchConfig"))
+local ArenaLayout = require(bulletBounce:WaitForChild("Modules"):WaitForChild("ArenaLayout"))
+
+local AntiCheat = require(script.Parent:WaitForChild("AntiCheat"))
+
+local LifecycleService = {}
+
+type PlayerLifeState = {
+	currentCharacter: Model?,
+	spawning: boolean,
+	spawnAgain: boolean,
+	generation: number,
+	respawnToken: number,
+	pendingTimerToken: number?,
+}
+
+type DiedListener = (player: Player, character: Model) -> ()
+type SpawnedListener = (player: Player, character: Model) -> ()
+
+local states: { [Player]: PlayerLifeState } = {}
+local lastClaims: { [SpawnLocation]: number } = {}
+local diedListeners: { DiedListener } = {}
+local spawnedListeners: { SpawnedListener } = {}
+local hookedCharacters: { [Model]: boolean } = setmetatable({}, { __mode = "k" })
+local initialized = false
+
+local MAX_SPAWN_FAILURES = 3
+local WIRE_TIMEOUT = 5
+
+local spawnInternal: (player: Player, st: PlayerLifeState) -> ()
+local scheduleRespawn: (player: Player, st: PlayerLifeState, delaySeconds: number) -> ()
+
+local function notifySpawned(player: Player, character: Model): ()
+	for _, listener in spawnedListeners do
+		local ok, err = pcall(listener, player, character)
+		if not ok then
+			warn("[BulletBounce] LifecycleService spawned listener error:", err)
+		end
+	end
+end
+
+local function notifyDied(player: Player, character: Model): ()
+	for _, listener in diedListeners do
+		local ok, err = pcall(listener, player, character)
+		if not ok then
+			warn("[BulletBounce] LifecycleService died listener error:", err)
+		end
+	end
+end
+
+local function getSpawnLocations(): { SpawnLocation }
+	local result: { SpawnLocation } = {}
+	local arena = workspace:FindFirstChild(ArenaLayout.NAME)
+	local root: Instance = if arena ~= nil then arena else workspace
+
+	for _, inst in root:GetDescendants() do
+		if inst:IsA("SpawnLocation") and inst.Enabled and inst:IsDescendantOf(workspace) then
+			result[#result + 1] = inst
+		end
+	end
+	return result
+end
+
+local function chooseSpawnForPlayer(player: Player): SpawnLocation?
+	local spawns = getSpawnLocations()
+	if #spawns == 0 then
+		return nil
+	end
+
+	local enemyPositions: { Vector3 } = {}
+	for _, other in Players:GetPlayers() do
+		if other ~= player then
+			local character = other.Character
+			local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+			local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+			if character ~= nil and humanoid ~= nil and humanoid.Health > 0 and rootPart ~= nil and rootPart:IsA("BasePart") then
+				enemyPositions[#enemyPositions + 1] = rootPart.Position
+			end
+		end
+	end
+
+	return MatchConfig.chooseSpawn(
+		spawns,
+		enemyPositions,
+		MatchConfig.SPAWN_SAFE_RADIUS,
+		os.clock(),
+		lastClaims,
+		MatchConfig.SPAWN_CLAIM_WINDOW
+	)
+end
+
+-- Ends a life at most once. Clears currentCharacter BEFORE running callbacks
+-- (some of which yield or fire signals) so re-entrant Died / StateChanged /
+-- HealthChanged / CharacterRemoving events become no-ops.
+local function endLife(player: Player, character: Model): ()
+	local st = states[player]
+	if st == nil or st.currentCharacter ~= character then
+		return
+	end
+	st.currentCharacter = nil
+	st.respawnToken += 1
+	st.pendingTimerToken = nil
+
+	-- If death happened before Humanoid completed its spawn state machine, it
+	-- can be stuck at negative HP in Running state (never enters Dead / Died).
+	-- Force proper death so the corpse cannot be controlled while waiting.
+	pcall(function()
+		local hum = character:FindFirstChildOfClass("Humanoid")
+		if hum ~= nil and hum.Health <= 0 then
+			if hum.Health ~= 0 then
+				hum.Health = 0
+			end
+			if hum:GetState() ~= Enum.HumanoidStateType.Dead then
+				hum:ChangeState(Enum.HumanoidStateType.Dead)
+			end
+		end
+	end)
+
+	if player.Parent ~= Players then
+		return
+	end
+
+	notifyDied(player, character)
+	scheduleRespawn(player, st, MatchConfig.RESPAWN_DELAY)
+end
+
+local function hookCharacter(player: Player, character: Model): ()
+	local st = states[player]
+	if st == nil or player.Parent ~= Players or hookedCharacters[character] then
+		return
+	end
+	hookedCharacters[character] = true
+	st.currentCharacter = character
+	st.respawnToken += 1 -- a live character supersedes any pending death timer
+	st.pendingTimerToken = nil
+
+	-- Full magazines immediately (all weapons unlocked).
+	AntiCheat.resetMagazines(player)
+
+	-- Never yield inside CharacterAdded: finish wiring asynchronously and
+	-- re-check character identity after every yield point.
+	task.spawn(function()
+		local deadline = os.clock() + WIRE_TIMEOUT
+
+		-- CharacterAdded can fire before character.Parent is assigned.
+		while character.Parent == nil and os.clock() < deadline do
+			if st.currentCharacter ~= character or player.Parent ~= Players then
+				return
+			end
+			character:GetPropertyChangedSignal("Parent"):Wait()
+		end
+
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		while humanoid == nil and os.clock() < deadline do
+			if st.currentCharacter ~= character or character.Parent == nil then
+				return
+			end
+			character.ChildAdded:Wait()
+			humanoid = character:FindFirstChildOfClass("Humanoid")
+		end
+
+		if humanoid == nil or st.currentCharacter ~= character or character.Parent == nil or player.Parent ~= Players then
+			return
+		end
+		local hum = humanoid :: Humanoid
+
+		local lastHealth = hum.Health
+		local clamping = false
+		local conns: { RBXScriptConnection } = {}
+
+		local function cleanupConns(): ()
+			for _, c in conns do
+				c:Disconnect()
+			end
+			table.clear(conns)
+		end
+
+		conns[#conns + 1] = hum.HealthChanged:Connect(function(newHealth: number)
+			if st.currentCharacter ~= character then
+				return
+			end
+			if newHealth <= 0 or hum.Health <= 0 then
+				endLife(player, character)
+				return
+			end
+			if clamping then
+				return
+			end
+			-- Defense in depth against any health regeneration.
+			if newHealth > lastHealth + 0.01 then
+				clamping = true
+				hum.Health = lastHealth
+				clamping = false
+			else
+				lastHealth = newHealth
+			end
+		end)
+
+		conns[#conns + 1] = hum.Died:Once(function()
+			cleanupConns()
+			endLife(player, character)
+		end)
+
+		conns[#conns + 1] = hum.StateChanged:Connect(function(_, newState: Enum.HumanoidStateType)
+			if newState == Enum.HumanoidStateType.Dead then
+				endLife(player, character)
+			end
+		end)
+
+		conns[#conns + 1] = character.Destroying:Once(function()
+			cleanupConns()
+			endLife(player, character)
+		end)
+
+		-- Catch any death that already happened before our signals connected.
+		if st.currentCharacter ~= character then
+			cleanupConns()
+			return
+		end
+		if hum.Health <= 0 then
+			cleanupConns()
+			endLife(player, character)
+			return
+		end
+
+		notifySpawned(player, character)
+	end)
+end
+
+spawnInternal = function(player: Player, st: PlayerLifeState): ()
+	if st.spawning then
+		st.spawnAgain = true
+		return
+	end
+
+	st.spawning = true
+	local okRun, errRun = xpcall(function()
+		local failures = 0
+		repeat
+			local passGen = st.generation
+			st.spawnAgain = false
+			st.currentCharacter = nil -- detach previous life before replacing
+			st.respawnToken += 1 -- spawning now cancels older scheduled timers
+			st.pendingTimerToken = nil
+
+			local spawnLocation = chooseSpawnForPlayer(player)
+			if spawnLocation ~= nil and spawnLocation:IsDescendantOf(workspace) then
+				lastClaims[spawnLocation] = os.clock()
+				local okSet = pcall(function()
+					player.RespawnLocation = spawnLocation
+				end)
+				if not okSet then
+					pcall(function()
+						player.RespawnLocation = nil
+					end)
+				end
+			end
+
+			local okLoad, loadErr = pcall(function()
+				player:LoadCharacterAsync()
+			end)
+
+			if player.Parent ~= Players then
+				return
+			end
+
+			local character = player.Character
+			if okLoad and character ~= nil then
+				if not hookedCharacters[character] then
+					hookCharacter(player, character)
+				end
+
+				local hum = character:FindFirstChildOfClass("Humanoid")
+				local hasNewerExplicit = st.spawnAgain or (st.generation ~= passGen)
+				local isAliveNow = hum ~= nil and hum.Health > 0 and st.currentCharacter == character
+
+				if isAliveNow then
+					-- Make sure the character actually landed on the chosen safe pad.
+					if spawnLocation ~= nil then
+						local rootPart = character:FindFirstChild("HumanoidRootPart")
+						if rootPart ~= nil and rootPart:IsA("BasePart") then
+							if (rootPart.Position - spawnLocation.Position).Magnitude > 10 then
+								character:PivotTo(CFrame.new(spawnLocation.Position + Vector3.new(0, 4, 0)))
+							end
+						end
+					end
+				end
+
+				-- Only repeat immediately for explicit respawnNow requests made
+				-- during this pass. Natural death mid-spawn falls through to the
+				-- delayed respawn scheduled by endLife (never a tight loop).
+				st.spawnAgain = hasNewerExplicit
+				failures = 0
+			else
+				failures += 1
+				if not okLoad then
+					warn(`[BulletBounce] LoadCharacterAsync failed for {player.Name} ({failures}): {tostring(loadErr)}`)
+				end
+				if failures <= MAX_SPAWN_FAILURES then
+					st.spawnAgain = true
+					task.wait(1)
+				end
+			end
+		until not st.spawnAgain
+	end, debug.traceback)
+
+	st.spawning = false
+
+	if not okRun then
+		warn(`[BulletBounce] spawnInternal error for {player.Name}: {tostring(errRun)}`)
+	end
+
+	-- Safety net: never strand a player with neither a current character nor a
+	-- pending respawn timer (e.g. hook wiring superseded by external removal).
+	if player.Parent == Players and st.currentCharacter == nil and st.pendingTimerToken == nil then
+		scheduleRespawn(player, st, MatchConfig.RESPAWN_DELAY)
+	end
+end
+
+scheduleRespawn = function(player: Player, st: PlayerLifeState, delaySeconds: number): ()
+	st.respawnToken += 1
+	local token = st.respawnToken
+	st.pendingTimerToken = token
+
+	task.delay(delaySeconds, function()
+		local current = states[player]
+		if current ~= st or current.respawnToken ~= token then
+			return
+		end
+		current.pendingTimerToken = nil
+		if current.currentCharacter ~= nil or player.Parent ~= Players then
+			return
+		end
+		spawnInternal(player, st)
+	end)
+end
+
+function LifecycleService._handleDied(player: Player, character: Model): ()
+	endLife(player, character)
+end
+
+-- Immediate respawn (join / round start). Never blocks the caller.
+function LifecycleService.respawnNow(player: Player): ()
+	local st = states[player]
+	if st == nil or player.Parent ~= Players then
+		return
+	end
+
+	st.generation += 1
+	st.respawnToken += 1
+	st.pendingTimerToken = nil
+	if st.spawning then
+		st.spawnAgain = true
+		return
+	end
+
+	task.spawn(spawnInternal, player, st)
+end
+
+function LifecycleService.forceRespawnAll(): ()
+	for _, player in Players:GetPlayers() do
+		LifecycleService.respawnNow(player)
+	end
+end
+
+function LifecycleService.getDebugState(player: Player): { [string]: any }
+	local st = states[player]
+	if st == nil then
+		return { exists = false }
+	end
+	return {
+		exists = true,
+		spawning = st.spawning,
+		spawnAgain = st.spawnAgain,
+		generation = st.generation,
+		respawnToken = st.respawnToken,
+		pendingTimerToken = st.pendingTimerToken,
+		hasCurrentCharacter = st.currentCharacter ~= nil,
+	}
+end
+
+local function setupPlayer(player: Player): ()
+	if states[player] ~= nil then
+		return
+	end
+
+	if #Players:GetPlayers() > MatchConfig.MAX_PLAYERS then
+		player:Kick(`Servidor cheio: maximo de {MatchConfig.MAX_PLAYERS} jogadores.`)
+		return
+	end
+
+	local st: PlayerLifeState = {
+		currentCharacter = nil,
+		spawning = false,
+		spawnAgain = false,
+		generation = 0,
+		respawnToken = 0,
+		pendingTimerToken = nil,
+	}
+	states[player] = st
+
+	player.CharacterAdded:Connect(function(character: Model)
+		hookCharacter(player, character)
+	end)
+
+	player.CharacterRemoving:Connect(function(character: Model)
+		local current = states[player]
+		if current == nil or current.currentCharacter ~= character then
+			return
+		end
+		endLife(player, character)
+	end)
+
+	-- If a character somehow existed before CharacterAutoLoads was disabled,
+	-- adopt it instead of spawning twice.
+	local existingChar = player.Character
+	if existingChar ~= nil and existingChar.Parent ~= nil then
+		hookCharacter(player, existingChar)
+	else
+		LifecycleService.respawnNow(player)
+	end
+end
+
+function LifecycleService.addDiedListener(listener: DiedListener): ()
+	diedListeners[#diedListeners + 1] = listener
+end
+
+function LifecycleService.addCharacterSpawnedListener(listener: SpawnedListener): ()
+	spawnedListeners[#spawnedListeners + 1] = listener
+end
+
+function LifecycleService.init(): ()
+	if initialized then
+		return
+	end
+	initialized = true
+
+	Players.CharacterAutoLoads = false
+	Players.RespawnTime = MatchConfig.RESPAWN_DELAY
+
+	Players.PlayerAdded:Connect(setupPlayer)
+	Players.PlayerRemoving:Connect(function(player: Player)
+		local st = states[player]
+		if st ~= nil then
+			st.generation += 1
+			st.respawnToken += 1
+		end
+		states[player] = nil
+	end)
+
+	for _, player in Players:GetPlayers() do
+		task.spawn(setupPlayer, player)
+	end
+end
+
+return LifecycleService
+]]></ProtectedString>
+					<string name="ScriptGuid">{84D47F26-E22D-4A35-8D94-0A28F3C25B32}</string>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">LifecycleService</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">38c41043866d19a50b44476900000c57</UniqueId>
+				</Properties>
+			</Item>
+			<Item class="ModuleScript" referent="16">
+				<Properties>
+					<Content name="LinkedSource"><null></null></Content>
+					<ProtectedString name="Source"><![CDATA[--!strict
+-- MatchService — Quick Play (FFA) round loop, scoreboard and win conditions.
+--
+-- Phases:
+--   Intermission (10s warmup) -> Playing (up to 6 min) -> Results (12s) -> ...
+--
+-- Win conditions (Playing only):
+--   - A player reaches SCORE_LIMIT eliminations -> immediate win.
+--   - Timer expires -> highest Kills wins (ties -> "Empate", 0 kills -> "Sem vencedor").
+--
+-- K/D on leaderstats and our scoreboard only advances during Playing; warmup
+-- and post-round shots still simulate normally but never score.
+--
+-- Replication (no per-frame remotes):
+--   - Attributes on ReplicatedStorage.BulletBounce:
+--     Phase, RoundNumber, PhaseEndsAt (workspace:GetServerTimeNow()),
+--     ScoreLimit, WinnerUserId, WinnerName.
+--   - leaderstats IntValues Kills and Deaths on each Player.
+--   - EliminationEvent remote (plain EliminationPayload) for kill feed +
+--     local kill confirmation.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
+local Types = require(bulletBounce:WaitForChild("Shared"):WaitForChild("Types"))
+local MatchConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("MatchConfig"))
+local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
+
+local LifecycleService = require(script.Parent:WaitForChild("LifecycleService"))
+
+local MatchService = {}
+
+type MatchPhase = "Intermission" | "Playing" | "Results"
+
+type DamageRecord = {
+	attacker: Player,
+	time: number,
+	weaponId: string,
+	bounces: number,
+}
+
+local remotes = bulletBounce:WaitForChild("Remotes")
+local eliminationEvent = remotes:WaitForChild("EliminationEvent") :: RemoteEvent
+
+local attrNames = MatchConfig.Attributes
+
+local currentPhase: MatchPhase = "Intermission"
+local roundNumber = 1
+local phaseEndsAt = 0
+local winnerUserId = 0
+local winnerName = ""
+local scoreLimit = MatchConfig.SCORE_LIMIT
+
+local intermissionDuration = MatchConfig.INTERMISSION_DURATION
+local roundDuration = MatchConfig.ROUND_DURATION
+local resultsDuration = MatchConfig.RESULTS_DURATION
+local minPlayersToStart = MatchConfig.MIN_PLAYERS_TO_START
+
+local lastDamage: { [Player]: DamageRecord } = {}
+local initialized = false
+
+local function ensureStatFolder(player: Player): Folder
+	local existing = player:FindFirstChild("leaderstats")
+	if existing ~= nil and existing:IsA("Folder") then
+		return existing
+	end
+	if existing ~= nil then
+		existing:Destroy()
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "leaderstats"
+	folder.Parent = player
+	return folder
+end
+
+local function ensureIntValue(folder: Folder, name: string): IntValue
+	local existing = folder:FindFirstChild(name)
+	if existing ~= nil and existing:IsA("IntValue") then
+		return existing
+	end
+	if existing ~= nil then
+		existing:Destroy()
+	end
+	local value = Instance.new("IntValue")
+	value.Name = name
+	value.Value = 0
+	value.Parent = folder
+	return value
+end
+
+local function setupLeaderstats(player: Player): ()
+	local folder = ensureStatFolder(player)
+	ensureIntValue(folder, "Kills")
+	ensureIntValue(folder, "Deaths")
+end
+
+local function getStat(player: Player, statName: string): IntValue?
+	local folder = player:FindFirstChild("leaderstats")
+	if folder == nil then
+		return nil
+	end
+	local stat = folder:FindFirstChild(statName)
+	if stat ~= nil and stat:IsA("IntValue") then
+		return stat
+	end
+	return nil
+end
+
+local function resetAllScores(): ()
+	for _, player in Players:GetPlayers() do
+		setupLeaderstats(player)
+		local kills = getStat(player, "Kills")
+		local deaths = getStat(player, "Deaths")
+		if kills ~= nil then
+			kills.Value = 0
+		end
+		if deaths ~= nil then
+			deaths.Value = 0
+		end
+	end
+end
+
+local function replicateState(): ()
+	-- Write Phase LAST so any listener reacting to a phase change always
+	-- observes matching RoundNumber / PhaseEndsAt / winner attributes.
+	bulletBounce:SetAttribute(attrNames.RoundNumber, roundNumber)
+	bulletBounce:SetAttribute(attrNames.PhaseEndsAt, phaseEndsAt)
+	bulletBounce:SetAttribute(attrNames.ScoreLimit, scoreLimit)
+	bulletBounce:SetAttribute(attrNames.WinnerUserId, winnerUserId)
+	bulletBounce:SetAttribute(attrNames.WinnerName, winnerName)
+	bulletBounce:SetAttribute(attrNames.Phase, currentPhase)
+end
+
+local function setPhase(phase: MatchPhase, duration: number): ()
+	currentPhase = phase
+	phaseEndsAt = workspace:GetServerTimeNow() + math.max(0.5, duration)
+	replicateState()
+end
+
+local function resolveScoreWinner(): (number, string)
+	local topScore = -1
+	local countAtTop = 0
+	local leader: Player? = nil
+
+	for _, player in Players:GetPlayers() do
+		local kills = getStat(player, "Kills")
+		local score = if kills ~= nil then kills.Value else 0
+		if score > topScore then
+			topScore = score
+			countAtTop = 1
+			leader = player
+		elseif score == topScore then
+			countAtTop += 1
+		end
+	end
+
+	if topScore <= 0 then
+		return 0, "Sem vencedor"
+	end
+	if countAtTop ~= 1 or leader == nil then
+		return 0, "Empate"
+	end
+
+	local winner = leader :: Player
+	return winner.UserId, winner.DisplayName
+end
+
+local function enterIntermission(advanceRound: boolean): ()
+	if advanceRound then
+		roundNumber += 1
+	end
+	winnerUserId = 0
+	winnerName = ""
+	setPhase("Intermission", intermissionDuration)
+end
+
+local function enterResults(explicitWinnerUserId: number?, explicitWinnerName: string?): ()
+	if currentPhase == "Results" then
+		return
+	end
+
+	if explicitWinnerUserId ~= nil and explicitWinnerName ~= nil then
+		winnerUserId = explicitWinnerUserId
+		winnerName = explicitWinnerName
+	else
+		local uid, wname = resolveScoreWinner()
+		winnerUserId = uid
+		winnerName = wname
+	end
+
+	setPhase("Results", resultsDuration)
+end
+
+local function enterPlaying(): ()
+	if currentPhase == "Playing" then
+		return
+	end
+
+	-- Fresh slate and fresh life for the scored round: full HP, full mags,
+	-- no health regen, scoreboard reset.
+	table.clear(lastDamage)
+	resetAllScores()
+	winnerUserId = 0
+	winnerName = ""
+	setPhase("Playing", roundDuration)
+
+	LifecycleService.forceRespawnAll()
+	print(`[BulletBounce] round {roundNumber} started (limit {scoreLimit} eliminations, {roundDuration}s)`)
+end
+
+function MatchService.recordDamage(
+	attacker: Player,
+	hit: Types.TargetHit,
+	_damage: number,
+	weaponId: string,
+	bounces: number
+): ()
+	if typeof(attacker) ~= "Instance" or not attacker:IsA("Player") or attacker.Parent ~= Players then
+		return
+	end
+	if typeof(weaponId) ~= "string" or WeaponConfig[weaponId] == nil then
+		return
+	end
+	if typeof(hit) ~= "table" or typeof(hit.character) ~= "Instance" then
+		return
+	end
+
+	local victim = Players:GetPlayerFromCharacter(hit.character)
+	if victim == nil or victim == attacker then
+		return
+	end
+
+	lastDamage[victim] = {
+		attacker = attacker,
+		time = os.clock(),
+		weaponId = weaponId,
+		bounces = bounces,
+	}
+end
+
+local function onPlayerDied(victim: Player, _character: Model): ()
+	local scored = currentPhase == "Playing"
+	local rec = lastDamage[victim]
+	lastDamage[victim] = nil
+
+	local killer: Player? = nil
+	if
+		rec ~= nil
+		and (os.clock() - rec.time) <= MatchConfig.KILL_ATTRIBUTION_WINDOW
+		and rec.attacker ~= victim
+		and rec.attacker.Parent == Players
+	then
+		killer = rec.attacker
+	end
+
+	if scored then
+		local deaths = getStat(victim, "Deaths")
+		if deaths ~= nil then
+			deaths.Value += 1
+		end
+		if killer ~= nil then
+			local kills = getStat(killer :: Player, "Kills")
+			if kills ~= nil then
+				kills.Value += 1
+			end
+		end
+	end
+
+	local isSuicide = killer == nil
+	local payload: Types.EliminationPayload = {
+		victimUserId = victim.UserId,
+		victimName = victim.DisplayName,
+		killerUserId = if killer ~= nil then killer.UserId else 0,
+		killerName = if killer ~= nil then killer.DisplayName else "",
+		weaponId = if killer ~= nil and rec ~= nil then rec.weaponId else "",
+		bounces = if killer ~= nil and rec ~= nil then rec.bounces else 0,
+		isSuicide = isSuicide,
+		counted = scored,
+	}
+	eliminationEvent:FireAllClients(payload)
+
+	if scored and killer ~= nil then
+		local kills = getStat(killer, "Kills")
+		if kills ~= nil and kills.Value >= scoreLimit then
+			enterResults(killer.UserId, killer.DisplayName)
+		end
+	end
+end
+
+function MatchService.getPhase(): MatchPhase
+	return currentPhase
+end
+
+function MatchService.getScoreLimit(): number
+	return scoreLimit
+end
+
+function MatchService.setScoreLimit(limit: number): ()
+	if typeof(limit) ~= "number" or limit ~= limit or limit < 1 or limit == math.huge then
+		return
+	end
+	scoreLimit = math.floor(limit)
+	replicateState()
+end
+
+function MatchService.getSnapshot(): {
+	phase: MatchPhase,
+	roundNumber: number,
+	phaseEndsAt: number,
+	scoreLimit: number,
+	winnerUserId: number,
+	winnerName: string,
+}
+	return {
+		phase = currentPhase,
+		roundNumber = roundNumber,
+		phaseEndsAt = phaseEndsAt,
+		scoreLimit = scoreLimit,
+		winnerUserId = winnerUserId,
+		winnerName = winnerName,
+	}
+end
+
+-- Test helper: shortens the current phase deadline so the next loop tick
+-- transitions it naturally (never transitions Playing twice).
+function MatchService.forceExpirePhase(): ()
+	phaseEndsAt = workspace:GetServerTimeNow() - 0.05
+	replicateState()
+end
+
+local function startLoop(): ()
+	task.spawn(function()
+		while true do
+			local now = workspace:GetServerTimeNow()
+			local remaining = phaseEndsAt - now
+
+			if remaining <= 0 then
+				if currentPhase == "Intermission" then
+					if #Players:GetPlayers() >= minPlayersToStart then
+						enterPlaying()
+					else
+						setPhase("Intermission", intermissionDuration)
+					end
+				elseif currentPhase == "Playing" then
+					enterResults(nil, nil)
+				else
+					enterIntermission(true)
+				end
+			else
+				task.wait(math.min(0.25, remaining))
+			end
+		end
+	end)
+end
+
+function MatchService.init(): ()
+	if initialized then
+		return
+	end
+	initialized = true
+
+	Players.PlayerAdded:Connect(setupLeaderstats)
+	Players.PlayerRemoving:Connect(function(player: Player)
+		lastDamage[player] = nil
+	end)
+	for _, player in Players:GetPlayers() do
+		setupLeaderstats(player)
+	end
+
+	LifecycleService.addDiedListener(onPlayerDied)
+	LifecycleService.addCharacterSpawnedListener(function(player: Player, _character: Model)
+		-- New life: a previous life's attacker must not claim this life's death.
+		lastDamage[player] = nil
+	end)
+
+	enterIntermission(false)
+	startLoop()
+end
+
+return MatchService
+]]></ProtectedString>
+					<string name="ScriptGuid">{B5CFEB39-6BD5-4B43-BA62-4A266309B786}</string>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">MatchService</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">38c41043866d19a50b44476900000c58</UniqueId>
+				</Properties>
+			</Item>
+			<Item class="ModuleScript" referent="17">
 				<Properties>
 					<Content name="LinkedSource"><null></null></Content>
 					<ProtectedString name="Source"><![CDATA[--!strict
@@ -6534,7 +8463,7 @@ print("[BulletBounce] arena ready")
 --
 -- Flow per shot:
 --   validate (AntiCheat) -> simulate trajectory (RicochetCalculator) ->
---   apply damage to first living target -> consume ammo ->
+--   damageHook (kill attribution) -> apply damage -> consume ammo ->
 --   replicate trajectory to all clients for tracer rendering.
 --
 -- All raycasts happen on the server: clients never decide hits.
@@ -6550,6 +8479,35 @@ local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("
 local AntiCheat = require(script.Parent:WaitForChild("AntiCheat"))
 
 local ProjectileService = {}
+
+export type DamageHook = (attacker: Player, hit: Types.TargetHit, damage: number, weaponId: string, bounces: number) -> ()
+
+-- Wired by ServerMain to MatchService.recordDamage. Invoked BEFORE TakeDamage
+-- with the segment's bounce count so kills can be attributed to the last hit.
+ProjectileService.damageHook = nil :: DamageHook?
+
+-- Throttle rejection warnings per player so exploit spam cannot flood output.
+local WARN_THROTTLE_INTERVAL = 3
+local lastRejectionWarn: { [Player]: number } = {}
+
+Players.PlayerRemoving:Connect(function(player: Player)
+	lastRejectionWarn[player] = nil
+end)
+
+local function warnRejectionThrottled(player: Player, failure: string?)
+	-- Cadence/no-ammo/dead happen in normal play (spam click, dead player);
+	-- never log them to console, and throttle geometry/weapon rejections.
+	if failure == "cadence" or failure == "no-ammo" or failure == "dead" then
+		return
+	end
+
+	local now = os.clock()
+	local last = lastRejectionWarn[player] or -math.huge
+	if now - last >= WARN_THROTTLE_INTERVAL then
+		lastRejectionWarn[player] = now
+		warn(`[BulletBounce] shot rejected from {player.Name}: {failure}`)
+	end
+end
 
 local remotes = bulletBounce:WaitForChild("Remotes")
 local fireEvent = remotes:WaitForChild("FireEvent")
@@ -6603,7 +8561,7 @@ function ProjectileService.processShot(
 ): (boolean, any)
 	local ok, failure = AntiCheat.validateShot(player, weaponId, origin, direction)
 	if not ok then
-		warn(`[BulletBounce] shot rejected from {player.Name}: {failure}`)
+		warnRejectionThrottled(player, failure)
 		return false, failure
 	end
 
@@ -6642,12 +8600,21 @@ function ProjectileService.processShot(
 		-- the bounces it already took); further pellets can hit others.
 		local hit = trajectory.hit
 		if hit ~= nil and hit.humanoid.Health > 0 and hit.character ~= player.Character then
+			local bounces = segmentBounceCount(hit, trajectory)
 			local damage = RicochetCalculator.applyBouncePenalties(
 				config.baseDamage,
 				config.projectileSpeed,
-				segmentBounceCount(hit, trajectory),
+				bounces,
 				config.noSpeedLossOnFirstBounce
 			)
+
+			local hook = ProjectileService.damageHook
+			if hook ~= nil then
+				local hookOk, hookErr = pcall(hook, player, hit, damage, id, bounces)
+				if not hookOk then
+					warn("[BulletBounce] damageHook failed:", hookErr)
+				end
+			end
 
 			hit.humanoid:TakeDamage(damage)
 
@@ -6676,8 +8643,8 @@ function ProjectileService.processShot(
 					return
 				end
 
-				-- Only refill if still empty (player may have rejoined/reset
-				-- state; avoids overwriting a fresh magazine).
+				-- Only refill if still empty: avoids overwriting a fresh
+				-- magazine granted by respawn/round reset.
 				local current = AntiCheat.getAmmo(player, id)
 				if current == 0 then
 					AntiCheat.reload(player, id)
@@ -6705,7 +8672,7 @@ end
 
 return ProjectileService
 ]]></ProtectedString>
-					<string name="ScriptGuid">{B7F268CF-DDE1-4E1D-B87F-AD18E9321DED}</string>
+					<string name="ScriptGuid">{F7555D6F-29F8-4AE2-86B0-4BFD7D7AFB81}</string>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
@@ -6714,23 +8681,25 @@ return ProjectileService
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082d6</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b44476900000c59</UniqueId>
 				</Properties>
 			</Item>
-			<Item class="Script" referent="15">
+			<Item class="Script" referent="18">
 				<Properties>
 					<ProtectedString name="Source"><![CDATA[--!strict
 -- ServerMain — bootstrap for the Bullet Bounce server side.
 --
 -- Creates the remote contract, wires player lifecycle to AntiCheat and
--- exposes the trusted entry points: RequestFire, InspectRequest.
+-- LifecycleService, runs the FFA MatchService loop and exposes the trusted
+-- entry points: RequestFire, InspectRequest.
 --
 -- Remote contract:
---   RequestFire     client -> server   shot request (weaponId, origin, direction)
---   InspectRequest  client -> server   magazine inspection (weaponId)
---   FireEvent       server -> clients  replicated trajectory (tracers)
---   AmmoSyncEvent   server -> shooter  authoritative ammo (weaponId, ammo, isInspect)
---   DamageEvent     server -> victim   damage feedback (damage, attackerName)
+--   RequestFire      client -> server   shot request (weaponId, origin, direction)
+--   InspectRequest   client -> server   magazine inspection (weaponId)
+--   FireEvent        server -> clients  replicated trajectory (tracers)
+--   AmmoSyncEvent    server -> shooter  authoritative ammo (weaponId, ammo, isInspect)
+--   DamageEvent      server -> victim   damage feedback (damage, attackerName)
+--   EliminationEvent server -> clients  kill feed payload (Types.EliminationPayload)
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -6767,12 +8736,20 @@ local requestFire = ensureRemote("RequestFire", "RemoteEvent")
 local inspectRequest = ensureRemote("InspectRequest", "RemoteEvent")
 local ammoSyncEvent = ensureRemote("AmmoSyncEvent", "RemoteEvent")
 local damageEvent = ensureRemote("DamageEvent", "RemoteEvent")
+local eliminationEvent = ensureRemote("EliminationEvent", "RemoteEvent")
 
 -- 2) Services.
 local ProjectileService = require(ServerScriptService.BulletBounce:WaitForChild("ProjectileService"))
 local AntiCheat = require(ServerScriptService.BulletBounce:WaitForChild("AntiCheat"))
+local LifecycleService = require(ServerScriptService.BulletBounce:WaitForChild("LifecycleService"))
+local MatchService = require(ServerScriptService.BulletBounce:WaitForChild("MatchService"))
 
--- 3) Player lifecycle: full magazines on join, cleanup on leave.
+-- Lifecycle first: disables CharacterAutoLoads before anyone joins/spawns.
+LifecycleService.init()
+ProjectileService.damageHook = MatchService.recordDamage
+MatchService.init()
+
+-- 3) Player lifecycle: full magazines on join and on every spawn, cleanup on leave.
 local function onPlayerJoined(player: Player): ()
 	AntiCheat.onPlayerAdded(player)
 
@@ -6790,6 +8767,12 @@ end)
 for _, player in Players:GetPlayers() do
 	onPlayerJoined(player)
 end
+
+LifecycleService.addCharacterSpawnedListener(function(player: Player, _character: Model)
+	for weaponId, config in WeaponConfig do
+		ammoSyncEvent:FireClient(player, weaponId, config.magazineSize, false)
+	end
+end)
 
 -- 4) The only shooting entry point. Everything is validated server-side;
 --    the client merely asks.
@@ -6809,9 +8792,10 @@ inspectRequest.OnServerEvent:Connect(function(player: Player, weaponId: any)
 	end
 end)
 
-print("[BulletBounce] server ready")
+print("[BulletBounce] server ready (FFA Sprint 4)")
 
--- Exported for tests via the Studio MCP (execute_luau in Edit mode).
+-- Exported for server Scripts in the main game VM (note: Studio MCP
+-- execute_luau runs in an isolated command VM with its own _G/module cache).
 _G.BulletBounce = {
 	remotes = remotes,
 	fireEvent = fireEvent,
@@ -6819,14 +8803,17 @@ _G.BulletBounce = {
 	inspectRequest = inspectRequest,
 	ammoSyncEvent = ammoSyncEvent,
 	damageEvent = damageEvent,
+	eliminationEvent = eliminationEvent,
 	ProjectileService = ProjectileService,
 	AntiCheat = AntiCheat,
+	LifecycleService = LifecycleService,
+	MatchService = MatchService,
 }
 ]]></ProtectedString>
 					<bool name="Disabled">false</bool>
 					<Content name="LinkedSource"><null></null></Content>
 					<token name="RunContext">0</token>
-					<string name="ScriptGuid">{89A0ED4C-81A2-4569-9474-DDA775C1F509}</string>
+					<string name="ScriptGuid">{EAB11E09-B64A-4980-A339-27AE77D911C4}</string>
 					<BinaryString name="AttributesSerialize"></BinaryString>
 					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 					<bool name="DefinesCapabilities">false</bool>
@@ -6835,12 +8822,12 @@ _G.BulletBounce = {
 					<BinaryString name="SerializedOverrides"></BinaryString>
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-					<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082d7</UniqueId>
+					<UniqueId name="UniqueId">38c41043866d19a50b44476900000c5a</UniqueId>
 				</Properties>
 			</Item>
 		</Item>
 	</Item>
-	<Item class="ServerStorage" referent="RBXE614038327854FB6B4CB514E5F9B0E6F">
+	<Item class="ServerStorage" referent="RBXF10FD45316D74F87833D381068B451C4">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -6850,10 +8837,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082a1</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c1a</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="ServiceVisibilityService" referent="RBXE70F6B7D278249579924E13EA475929C">
+	<Item class="ServiceVisibilityService" referent="RBXCFF229FB65D34B70AA41F9215B4D0756">
 		<Properties>
 			<BinaryString name="HiddenServices">AAAAAA==</BinaryString>
 			<BinaryString name="VisibleServices">AAAAAA==</BinaryString>
@@ -6865,10 +8852,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082b5</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c28</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="VideoService" referent="RBX4E22C56E0640475F879B16D2C12A91D0">
+	<Item class="VideoService" referent="RBXE3331DB9D6DA4EB18F0339D47DBD763C">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -6878,10 +8865,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082ba</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c33</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="HttpService" referent="RBXC97CE644FEE84BBDBF061BBB88DE185A">
+	<Item class="HttpService" referent="RBX2611EF8DCB4C4722AFE76CBB357173BC">
 		<Properties>
 			<bool name="HttpEnabled">false</bool>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -6892,10 +8879,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082bb</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c34</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="Lighting" referent="RBX9FDAD4A351B84FC3BBAF6443F108E68E">
+	<Item class="Lighting" referent="RBX9D2695C4DCBC49FFBDAC16833CA26F28">
 		<Properties>
 			<Color3 name="Ambient">
 				<R>0.149019614</R>
@@ -6947,9 +8934,9 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082f7</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c78</UniqueId>
 		</Properties>
-		<Item class="Atmosphere" referent="RBXAC5B657A94E14D0496C21A30DF767643">
+		<Item class="Atmosphere" referent="RBXBBA7CF6D3C6749FB81CD85540E4B56BD">
 			<Properties>
 				<Color3 name="Color">
 					<R>0.274509817</R>
@@ -6974,11 +8961,11 @@ _G.BulletBounce = {
 				<BinaryString name="SerializedOverrides"></BinaryString>
 				<int64 name="SourceAssetId">-1</int64>
 				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-				<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000877b</UniqueId>
+				<UniqueId name="UniqueId">38c41043866d19a50b444769000010fd</UniqueId>
 			</Properties>
 		</Item>
 	</Item>
-	<Item class="LodDataService" referent="RBXE2B4019598C54AF5BF1CB803BA109CBD">
+	<Item class="LodDataService" referent="RBX507D8EFD81F2415DA75AD8E4071CC350">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -6988,10 +8975,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082fa</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c7b</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="VideoScreenCaptureService" referent="RBXF229FA44B6BD4B70B73637C2BEA1EE5C">
+	<Item class="VideoScreenCaptureService" referent="RBX3F3690DCF84B4D80AE4A583264D0F8D9">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -7001,10 +8988,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000082fc</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000c7d</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="TestService" referent="RBX6AA70AF9F17743C18389DE27F98E22D1">
+	<Item class="TestService" referent="RBX4E38E4E3C6C94F8994AB6D774B277A28">
 		<Properties>
 			<bool name="AutoRuns">true</bool>
 			<string name="Description"></string>
@@ -7023,10 +9010,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000844a</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000e8a</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="SerializationService" referent="RBXB5A902AE061B4F60B24CE565C4A0C007">
+	<Item class="SerializationService" referent="RBX28A713525DB644F89DEE2F114E21A3EB">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -7036,10 +9023,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a000084a0</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000e93</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="VirtualInputManager" referent="RBX8EF8BEAC75A04A59824352F47B8B365B">
+	<Item class="VirtualInputManager" referent="RBX8C9027EBDBE848C3BA1A39F371C1529B">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -7049,10 +9036,10 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000858a</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000f0a</UniqueId>
 		</Properties>
 	</Item>
-	<Item class="AnimationFromVideoCreatorService" referent="RBXBE0F6029552646C9806F98C4DCA83AD8">
+	<Item class="AnimationFromVideoCreatorService" referent="RBXD1C391C5507E413FB8BAFF04E5F9BEC2">
 		<Properties>
 			<BinaryString name="AttributesSerialize"></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -7062,7 +9049,7 @@ _G.BulletBounce = {
 			<BinaryString name="SerializedOverrides"></BinaryString>
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">3370262fdb244d5a0b3dce2a0000858b</UniqueId>
+			<UniqueId name="UniqueId">38c41043866d19a50b44476900000f0b</UniqueId>
 		</Properties>
 	</Item>
 	<SharedStrings>

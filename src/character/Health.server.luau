@@ -1,0 +1,10 @@
+--!strict
+-- Health — replaces Roblox's default character health regeneration script.
+--
+-- Roblox injects a server Script named "Health" into every character that
+-- regenerates 1% of MaxHealth per second. Defining our own server Script
+-- named "Health" in StarterCharacterScripts overrides that default script.
+--
+-- Design rule (.docs/documentacao-inicial.md): TTK puro — sem regeneração de
+-- vida, sem escudo, sem segunda chance. LifecycleService also clamps upward
+-- HealthChanged changes on the server as defense in depth.

@@ -2,8 +2,8 @@
 -- AntiCheat — server-side shot validation.
 --
 -- The client only ever ASKS to shoot; every decision (cadence, ammo,
--- geometry sanity, weapon validity) lives here. Checks from the design
--- doc section 3.5, plus NaN/Inf sanitization required by roblox-security.
+-- geometry sanity, alive state, weapon validity) lives here. Checks from
+-- the design doc section 3.5, plus NaN/Inf sanitization from roblox-security.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -12,11 +12,14 @@ local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("
 
 local AntiCheat = {}
 
-local lastShotTime: { [Player]: number } = {}
+-- Per-weapon last shot timestamp: switching weapons never bypasses the
+-- cadence of the weapon you fired (and never inherits another weapon's cooldown).
+local lastShotTime: { [Player]: { [string]: number } } = {}
 local ammoRemaining: { [Player]: { [string]: number } } = {}
 
 export type ValidationFailure =
 	"invalid-weapon"
+	| "dead"
 	| "invalid-origin"
 	| "invalid-direction"
 	| "origin-far-from-player"
@@ -34,13 +37,21 @@ local function isFiniteVector(v: any): boolean
 		and vec.Magnitude < math.huge
 end
 
-function AntiCheat.onPlayerAdded(player: Player): ()
+function AntiCheat.resetMagazines(player: Player): ()
 	local magazines: { [string]: number } = {}
+	local lastByWeapon: { [string]: number } = {}
 	for weaponId, config in WeaponConfig do
 		magazines[weaponId] = config.magazineSize
+		-- -inf lets a freshly spawned player shoot immediately regardless of
+		-- how long ago the server started (os.clock() is uptime-based).
+		lastByWeapon[weaponId] = -math.huge
 	end
 	ammoRemaining[player] = magazines
-	lastShotTime[player] = 0
+	lastShotTime[player] = lastByWeapon
+end
+
+function AntiCheat.onPlayerAdded(player: Player): ()
+	AntiCheat.resetMagazines(player)
 end
 
 function AntiCheat.onPlayerRemoving(player: Player): ()
@@ -70,7 +81,7 @@ end
 
 	The server NEVER trusts client-supplied geometry: `origin` must be close
 	to the player's HumanoidRootPart and `direction` must be a sane, finite,
-	(normalized) vector.
+	(normalized) vector. The player must be alive with a living Humanoid.
 ]]
 function AntiCheat.validateShot(
 	player: Player,
@@ -80,6 +91,12 @@ function AntiCheat.validateShot(
 ): (boolean, ValidationFailure?)
 	if typeof(weaponId) ~= "string" or WeaponConfig[weaponId :: string] == nil then
 		return false, "invalid-weapon"
+	end
+
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if character == nil or character.Parent == nil or humanoid == nil or humanoid.Health <= 0 then
+		return false, "dead"
 	end
 
 	if not isFiniteVector(origin) or not isFiniteVector(direction) then
@@ -96,8 +113,7 @@ function AntiCheat.validateShot(
 	end
 
 	-- Origin must be near the player's torso: nobody else's gun.
-	local character = player.Character
-	local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+	local rootPart = character:FindFirstChild("HumanoidRootPart")
 	if rootPart == nil or not rootPart:IsA("BasePart") then
 		return false, "origin-far-from-player"
 	end
@@ -107,10 +123,11 @@ function AntiCheat.validateShot(
 		return false, "origin-far-from-player"
 	end
 
-	-- Cadence: faster than the weapon allows = tampering.
+	-- Cadence is tracked per weapon id.
 	local config = WeaponConfig[weaponId :: string]
 	local now = os.clock()
-	local last = lastShotTime[player] or 0
+	local lastByWeapon = lastShotTime[player]
+	local last = (lastByWeapon and lastByWeapon[weaponId :: string]) or -math.huge
 	if now - last < config.fireRate * 0.9 then
 		return false, "cadence"
 	end
@@ -125,10 +142,16 @@ function AntiCheat.validateShot(
 end
 
 --[[
-	Consumes one round. Call AFTER the shot was validated and simulated.
+	Consumes one round and stamps the cadence of THIS weapon.
+	Call AFTER the shot was validated and simulated.
 ]]
 function AntiCheat.consumeShot(player: Player, weaponId: string): ()
-	lastShotTime[player] = os.clock()
+	local lastByWeapon = lastShotTime[player]
+	if lastByWeapon == nil then
+		lastByWeapon = {}
+		lastShotTime[player] = lastByWeapon
+	end
+	lastByWeapon[weaponId] = os.clock()
 
 	local magazines = ammoRemaining[player]
 	if magazines ~= nil and (magazines[weaponId] or 0) > 0 then

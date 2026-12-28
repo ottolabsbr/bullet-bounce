@@ -2,14 +2,16 @@
 -- ServerMain — bootstrap for the Bullet Bounce server side.
 --
 -- Creates the remote contract, wires player lifecycle to AntiCheat and
--- exposes the trusted entry points: RequestFire, InspectRequest.
+-- LifecycleService, runs the FFA MatchService loop and exposes the trusted
+-- entry points: RequestFire, InspectRequest.
 --
 -- Remote contract:
---   RequestFire     client -> server   shot request (weaponId, origin, direction)
---   InspectRequest  client -> server   magazine inspection (weaponId)
---   FireEvent       server -> clients  replicated trajectory (tracers)
---   AmmoSyncEvent   server -> shooter  authoritative ammo (weaponId, ammo, isInspect)
---   DamageEvent     server -> victim   damage feedback (damage, attackerName)
+--   RequestFire      client -> server   shot request (weaponId, origin, direction)
+--   InspectRequest   client -> server   magazine inspection (weaponId)
+--   FireEvent        server -> clients  replicated trajectory (tracers)
+--   AmmoSyncEvent    server -> shooter  authoritative ammo (weaponId, ammo, isInspect)
+--   DamageEvent      server -> victim   damage feedback (damage, attackerName)
+--   EliminationEvent server -> clients  kill feed payload (Types.EliminationPayload)
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -46,12 +48,20 @@ local requestFire = ensureRemote("RequestFire", "RemoteEvent")
 local inspectRequest = ensureRemote("InspectRequest", "RemoteEvent")
 local ammoSyncEvent = ensureRemote("AmmoSyncEvent", "RemoteEvent")
 local damageEvent = ensureRemote("DamageEvent", "RemoteEvent")
+local eliminationEvent = ensureRemote("EliminationEvent", "RemoteEvent")
 
 -- 2) Services.
 local ProjectileService = require(ServerScriptService.BulletBounce:WaitForChild("ProjectileService"))
 local AntiCheat = require(ServerScriptService.BulletBounce:WaitForChild("AntiCheat"))
+local LifecycleService = require(ServerScriptService.BulletBounce:WaitForChild("LifecycleService"))
+local MatchService = require(ServerScriptService.BulletBounce:WaitForChild("MatchService"))
 
--- 3) Player lifecycle: full magazines on join, cleanup on leave.
+-- Lifecycle first: disables CharacterAutoLoads before anyone joins/spawns.
+LifecycleService.init()
+ProjectileService.damageHook = MatchService.recordDamage
+MatchService.init()
+
+-- 3) Player lifecycle: full magazines on join and on every spawn, cleanup on leave.
 local function onPlayerJoined(player: Player): ()
 	AntiCheat.onPlayerAdded(player)
 
@@ -69,6 +79,12 @@ end)
 for _, player in Players:GetPlayers() do
 	onPlayerJoined(player)
 end
+
+LifecycleService.addCharacterSpawnedListener(function(player: Player, _character: Model)
+	for weaponId, config in WeaponConfig do
+		ammoSyncEvent:FireClient(player, weaponId, config.magazineSize, false)
+	end
+end)
 
 -- 4) The only shooting entry point. Everything is validated server-side;
 --    the client merely asks.
@@ -88,9 +104,10 @@ inspectRequest.OnServerEvent:Connect(function(player: Player, weaponId: any)
 	end
 end)
 
-print("[BulletBounce] server ready")
+print("[BulletBounce] server ready (FFA Sprint 4)")
 
--- Exported for tests via the Studio MCP (execute_luau in Edit mode).
+-- Exported for server Scripts in the main game VM (note: Studio MCP
+-- execute_luau runs in an isolated command VM with its own _G/module cache).
 _G.BulletBounce = {
 	remotes = remotes,
 	fireEvent = fireEvent,
@@ -98,6 +115,9 @@ _G.BulletBounce = {
 	inspectRequest = inspectRequest,
 	ammoSyncEvent = ammoSyncEvent,
 	damageEvent = damageEvent,
+	eliminationEvent = eliminationEvent,
 	ProjectileService = ProjectileService,
 	AntiCheat = AntiCheat,
+	LifecycleService = LifecycleService,
+	MatchService = MatchService,
 }

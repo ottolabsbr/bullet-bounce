@@ -4,15 +4,17 @@
 -- cross-device replacement for UserInputService.InputBegan.
 --
 -- One handler per action covers keyboard, gamepad and touch:
---   Fire       MouseLeftButton | ButtonR2  | on-screen button (touch)
---   Reload     R                  | DPadUp     | on-screen button (touch)
---   Weapon1-4  One..Four          (keyboard direct select)
---   PrevWeapon / NextWeapon       ButtonL1 / ButtonR1 (gamepad cycle)
+--   Fire         MouseLeftButton | ButtonR2   | on-screen button (touch)
+--   Reload       R               | DPadUp     | on-screen button (touch)
+--   Scoreboard   Tab (hold)      | ButtonSelect (hold)
+--   Weapon1-4    One..Four       (keyboard direct select)
+--   PrevWeapon / NextWeapon      ButtonL1 / ButtonR1 (gamepad cycle)
 --
 -- Touch buttons are created by HudService and passed in via `touchButtons`
 -- so the InputBindings can drive them with UIButton.
 
 local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
 
 local InputService = {}
 
@@ -21,6 +23,7 @@ export type InputHandlers = {
 	onReload: (weaponIdHint: string?) -> (),
 	onWeaponSelected: (index: number) -> (),
 	onWeaponCycle: (delta: number) -> (),
+	onScoreboard: ((pressed: boolean) -> ())?,
 	touchButtons: { fire: TextButton?, reload: TextButton? }?,
 }
 
@@ -87,6 +90,25 @@ function InputService.init(handlers: InputHandlers): InputContext
 	reload.Pressed:Connect(function()
 		handlers.onReload(nil)
 	end)
+
+	-- Scoreboard (hold Tab / ButtonSelect) --------------------------------
+	if handlers.onScoreboard ~= nil then
+		local onScoreboard = handlers.onScoreboard :: (boolean) -> ()
+		local scoreboard = makeAction(context, "Scoreboard", Enum.InputActionType.Bool)
+		bindKeyCode(scoreboard, Enum.KeyCode.Tab)
+		bindKeyCode(scoreboard, Enum.KeyCode.ButtonSelect)
+		scoreboard.Pressed:Connect(function()
+			onScoreboard(true)
+		end)
+		scoreboard.Released:Connect(function()
+			onScoreboard(false)
+		end)
+
+		-- Never leave the scoreboard stuck open if the window loses focus.
+		UserInputService.WindowFocusReleased:Connect(function()
+			onScoreboard(false)
+		end)
+	end
 
 	-- Direct weapon select (keyboard) ------------------------------------
 	for _, entry in WEAPON_KEYS do
