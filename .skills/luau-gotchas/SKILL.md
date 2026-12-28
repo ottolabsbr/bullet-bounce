@@ -115,6 +115,45 @@ local um `Script` não tem permissão para setar `LocalScript.Source`
 (`PluginOrOpenCloud`). Sinais (`Died`, `HealthChanged`) são deferred: após
 `TakeDamage(10000)` síncrono o `Health` só zera na retomada deferred.
 
+## 15. `Part.CanThrow` NÃO existe (Sprint 5)
+
+Atribuir `part.CanThrow = false` lança
+`CanThrow is not a valid member of Part "Handle"` em runtime (o `pcall` do
+`WeaponService` salvou o jogo, mas as 4 Tools falharam). Flags válidas de
+`BasePart` para "fantasma": `CanCollide`, `CanQuery`, `CanTouch` (e
+`Massless`/`Anchored` conforme o caso). Não invente properties — confirme com
+um `pcall(function() return part.Nome END)` no Studio antes de usar.
+
+## 16. Pós-processamento foi renomeado no Roblox atual (Sprint 5)
+
+`Instance.new("Bloom")`, `("ColorCorrection")`, `("DepthOfField")` e
+`("SunRays")` falham com `Unable to create an Instance of type "X"`. Classes
+atuais: **`BloomEffect`** (`Intensity`/`Threshold`/`Size`),
+**`ColorGradingEffect`** (instance name `ColorGrading`; set de properties
+diferente do antigo `ColorCorrection` — deixe nos defaults), e seguem válidas
+`Atmosphere`, `Sky`, `BlurEffect`. A migração de iluminação ("voxel lighting")
+já injeta `BloomEffect` + `ColorGradingEffect` no `Lighting` — use
+`FindFirstChildOfClass` antes de criar e envolva a criação em `pcall` (polish
+nunca pode derrubar o build da arena).
+
+## 17. Cache de source compilado ao injetar `.Source` (Sprint 5)
+
+Setar `inst.Source = <novo>` num ModuleScript/Script existente via
+`execute_luau` (Edit) NÃO garante recompilação na mesma sessão do Studio: um
+`require` posterior pode executar o chunk compilado da versão ANTIGA (o
+`Source` lido volta já atualizado, mas o código antigo roda — sintoma: erro de
+código que você já corrigiu). Correção: `Destroy()` a instância e recrie com o
+source novo (identidade nova = compilação nova). Instâncias recém-criadas não
+são afetadas.
+
+## 18. Catalog API do Roblox sem autenticação (Sprint 5)
+
+`GET https://catalog.roblox.com/v1/search/items?keyword=X&category=Models`
+funciona sem auth, mas retorna só `{id, itemType}` (sem nome/preço).
+`POST /v1/catalog/items/details` exige token XSRF (403 sem cookie de sessão).
+Buscas paralelas rápidas → 429 ( espaçe ≥ 1,5s). `api.roblox.com` não resolve
+mais. Para pesquisa de assets, use o search GET + páginas do Creator Store.
+
 ## Verificação rápida antes de commitar
 
 ```
