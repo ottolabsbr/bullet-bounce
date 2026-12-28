@@ -87,6 +87,34 @@ Escrever esta propriedade de um LocalScript lança
 `The current thread cannot write 'DefaultListenerLocation' (lacking capability PluginOrOpenCloud)`.
 Configure no Studio (`Edit`, via MCP) ou use `pcall` e o listener padrão.
 
+## 12. `Vector3.Unit` produz NaN/Inf em vetores zero ou muito pequenos (Sprint 4)
+
+`Vector3.zero.Unit` é `(nan, nan, nan)` e `Vector3.new(1e-20, 0, 1e-20).Unit` é
+`(inf, nan, inf)` (underflow de float32 na magnitude). Pior: `NaN < 1e-6` é
+**falso**, então `if v.Magnitude < 1e-6` não protege contra NaN. Sempre valide
+componente a componente (`x == x` e `x ~= math.huge`) e normalize com módulo em
+float64 (`math.sqrt(x*x + y*y + z*z)`). Ver `RicochetCalculator.safeUnitWithMinLen`.
+
+## 13. `CharacterAdded` pode vir com `character.Parent == nil` e morte pré-spawn trava HP (Sprint 4)
+
+No `LoadCharacterAsync` (`CharacterAutoLoads = false`), `CharacterAdded` dispara
+antes de `character.Parent` ser atribuído e com `Humanoid` já existente. Não
+rejeite o hook por `Parent == nil`. E matar o Humanoid nessa janela pode deixar
+`Health = -9900` em `Running` para sempre (sem `Died`): ouça também
+`HealthChanged <= 0` / `StateChanged(Dead)` e force `ChangeState(Dead)` no
+tratamento de fim de vida. Veja `.skills/sprint4-ffa/SKILL.md`.
+
+## 14. `execute_luau` do Studio MCP roda em VM isolada (Sprint 4)
+
+`execute_luau` (`datamodel_type = "Server"` ou `"Client"`) usa cache de módulos e
+`_G` **próprios**: `require(LifecycleService)` ou ler `_G.BulletBounce` dentro de
+`execute_luau` NÃO enxerga o estado do jogo em Play! Para testar/inspecionar
+módulos vivos, crie um `Script` real em `ServerScriptService` durante Play e
+troque resultados via `StringValue` em `ReplicatedStorage`. Além disso, num Play
+local um `Script` não tem permissão para setar `LocalScript.Source`
+(`PluginOrOpenCloud`). Sinais (`Died`, `HealthChanged`) são deferred: após
+`TakeDamage(10000)` síncrono o `Health` só zera na retomada deferred.
+
 ## Verificação rápida antes de commitar
 
 ```
