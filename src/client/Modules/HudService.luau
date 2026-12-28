@@ -57,7 +57,23 @@ local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
 
 local ammoLabel: TextLabel? = nil
-local weaponLabel: TextLabel? = nil
+
+-- Weapon selection bar (Sprint 5): four visible slots, click/tap to select.
+local WEAPON_BAR_ORDER = { "Corner", "BankShot", "Skipper", "Mirror" }
+
+type WeaponBarSlot = {
+	weaponId: string,
+	root: TextButton,
+	key: TextLabel,
+	name: TextLabel,
+	underline: Frame,
+	scale: UIScale,
+}
+
+local weaponBarSlots: { WeaponBarSlot } = {}
+local weaponSelectCallback: ((weaponId: string) -> ())? = nil
+local currentBarWeapon = "Corner"
+
 local crosshairParts: { Frame }? = nil
 local damageEdges: { Frame } = {}
 local touchFireButton: TextButton? = nil
@@ -679,6 +695,103 @@ local function startCrosshairTracker(): ()
 	end)
 end
 
+local function refreshWeaponBar(): ()
+	for _, slot in weaponBarSlots do
+		local selected = slot.weaponId == currentBarWeapon
+		slot.root.BackgroundColor3 = if selected then Color3.fromRGB(64, 54, 30) else COLOR_PANEL
+		slot.root.BackgroundTransparency = if selected then 0.12 else 0.45
+		slot.key.TextColor3 = if selected then COLOR_ACCENT else COLOR_MUTED
+		slot.name.Font = if selected then Enum.Font.GothamBold else Enum.Font.GothamMedium
+		slot.name.TextColor3 = if selected then COLOR_TEXT else COLOR_MUTED
+		slot.underline.BackgroundTransparency = if selected then 0 else 0.65
+
+		local target = if selected then 1.06 else 1
+		local tween = TweenService:Create(
+			slot.scale,
+			TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Scale = target }
+		)
+		tween:Play()
+	end
+end
+
+local function buildWeaponBar(root: ScreenGui): ()
+	local bar = Instance.new("Frame")
+	bar.Name = "WeaponBar"
+	bar.AnchorPoint = Vector2.new(0.5, 1)
+	bar.Position = UDim2.new(0.5, 0, 1, -14)
+	bar.Size = UDim2.fromOffset(0, 50)
+	bar.AutomaticSize = Enum.AutomaticSize.X
+	bar.BackgroundTransparency = 1
+	bar.Parent = root
+
+	local layout = Instance.new("UIListLayout")
+	layout.FillDirection = Enum.FillDirection.Horizontal
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	layout.VerticalAlignment = Enum.VerticalAlignment.Bottom
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Padding = UDim.new(0, 6)
+	layout.Parent = bar
+
+	for i, weaponId in WEAPON_BAR_ORDER do
+		local config = WeaponConfig[weaponId]
+
+		local slot = Instance.new("TextButton")
+		slot.Name = "Slot" .. weaponId
+		slot.Size = UDim2.fromOffset(120, 48)
+		slot.BackgroundColor3 = COLOR_PANEL
+		slot.BackgroundTransparency = 0.45
+		slot.AutoButtonColor = false
+		slot.Text = ""
+		slot.LayoutOrder = i
+		slot.Parent = bar
+		addCorner(slot, 7)
+
+		local scale = Instance.new("UIScale")
+		scale.Parent = slot
+
+		local key = makeLabel("Key", slot, UDim2.new(0, 14, 0, 12), UDim2.fromOffset(20, 18))
+		key.AnchorPoint = Vector2.new(0, 0)
+		key.Text = tostring(i)
+		key.TextSize = 12
+		key.Font = Enum.Font.GothamBold
+		key.TextXAlignment = Enum.TextXAlignment.Left
+		key.TextColor3 = COLOR_MUTED
+
+		local name = makeLabel("Name", slot, UDim2.new(0.5, 0, 0.5, 2), UDim2.fromOffset(108, 20))
+		name.Text = WEAPON_SHORT_NAMES[weaponId] or weaponId
+		name.TextSize = 14
+
+		local underline = Instance.new("Frame")
+		underline.Name = "Accent"
+		underline.AnchorPoint = Vector2.new(0.5, 1)
+		underline.Position = UDim2.new(0.5, 0, 1, -4)
+		underline.Size = UDim2.fromOffset(84, 3)
+		underline.BackgroundColor3 = config.tracerColor
+		underline.BorderSizePixel = 0
+		underline.BackgroundTransparency = 0.65
+		underline.Parent = slot
+		addCorner(underline, 2)
+
+		slot.Activated:Connect(function()
+			if weaponSelectCallback ~= nil then
+				weaponSelectCallback(weaponId)
+			end
+		end)
+
+		weaponBarSlots[#weaponBarSlots + 1] = {
+			weaponId = weaponId,
+			root = slot,
+			key = key,
+			name = name,
+			underline = underline,
+			scale = scale,
+		}
+	end
+
+	refreshWeaponBar()
+end
+
 --[[
 	Creates the HUD. Must run before InputService.init so the touch buttons
 	exist for the UIButton bindings. Returns the buttons for input wiring.
@@ -698,11 +811,10 @@ function HudService.init(): { fire: TextButton?, reload: TextButton? }
 	buildResultsPanel(gui)
 	buildScoreboard(gui)
 
-	ammoLabel = makeLabel("AmmoLabel", gui, UDim2.new(0.5, 0, 0.86, 0), UDim2.fromOffset(300, 30))
+	ammoLabel = makeLabel("AmmoLabel", gui, UDim2.new(0.5, 0, 0.84, 0), UDim2.fromOffset(300, 30))
 	-- TTK heritage: the magazine is hidden until inspected (R).
 	ammoLabel.Visible = false
-	weaponLabel = makeLabel("WeaponLabel", gui, UDim2.new(0.5, 0, 0.92, 0), UDim2.fromOffset(500, 24))
-	weaponLabel.TextSize = 15
+	buildWeaponBar(gui)
 
 	startCrosshairTracker()
 	refreshMatchLoop()
@@ -881,13 +993,17 @@ function HudService.showAmmo(ammo: number, weaponId: string, seconds: number?): 
 end
 
 function HudService.setWeapon(weaponId: string): ()
-	local label = weaponLabel
-	if label == nil then
-		return
-	end
+	currentBarWeapon = weaponId
+	refreshWeaponBar()
+end
 
-	local config = WeaponConfig[weaponId]
-	label.Text = string.format("%s   ·   quiques máx: %d", config.name, config.maxRicochets)
+--[[
+	Wires clicks/taps on the weapon bar slots to weapon selection (Sprint 5).
+	The client passes its own selectWeapon so keys, RMB, gamepad and clicks all
+	stay in sync.
+]]
+function HudService.setWeaponSelectCallback(callback: (weaponId: string) -> ()): ()
+	weaponSelectCallback = callback
 end
 
 function HudService.flashDamage(): ()

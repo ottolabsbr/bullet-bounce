@@ -77,6 +77,150 @@ local function styleLighting(): ()
 	atmosphere.Density = 0.25
 	atmosphere.Glare = 0.1
 	atmosphere.Color = Color3.fromRGB(70, 82, 105)
+
+	-- Sprint 5 polish: subtle bloom on neon/emissive.
+	-- Current Roblox renamed the post-effect classes: "Bloom" is now
+	-- "BloomEffect" (Instance.new("Bloom") fails), and ColorCorrection was
+	-- replaced by the migration's ColorGradingEffect (different property
+	-- set — left at defaults). Defensive: a post-effect hiccup must never
+	-- break the arena build.
+	local bloom = Lighting:FindFirstChildOfClass("BloomEffect")
+	if bloom == nil then
+		local okCreate, created = pcall(function()
+			return Instance.new("BloomEffect")
+		end)
+		if okCreate and created ~= nil then
+			(created :: Instance).Parent = Lighting
+			bloom = created :: Instance
+		end
+	end
+	if bloom ~= nil then
+		(bloom :: any).Intensity = 0.4
+		(bloom :: any).Threshold = 1
+		(bloom :: any).Size = 28
+	end
+end
+
+--[[
+	Decoration part: anchored, untagged and invisible to raycasts/bullets/
+	movement (CanQuery/CanCollide/CanTouch = false). Sprint 5 visual polish
+	never touches ballistics.
+]]
+local function makeDecor(
+	parent: Model,
+	name: string,
+	size: Vector3,
+	position: Vector3,
+	material: Enum.Material,
+	color: Color3
+): BasePart
+	local part = Instance.new("Part")
+	part.Name = name
+	part.Size = size
+	part.CFrame = CFrame.new(position)
+	part.Material = material
+	part.Color = color
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.Anchored = true
+	part.Massless = true
+	part.Parent = parent
+	return part :: BasePart
+end
+
+local function decorate(arena: Model): ()
+	-- Floor lane strips: dim neon guide lines down each lane.
+	local laneXs = { -33, 0, 33 }
+	local laneColors = {
+		Color3.fromRGB(40, 58, 88),
+		Color3.fromRGB(52, 50, 84),
+		Color3.fromRGB(40, 58, 88),
+	}
+	for i, laneX in laneXs do
+		makeDecor(arena, "LaneStrip" .. i, Vector3.new(1.6, 0.06, 92), Vector3.new(laneX, 0.03, 0), Enum.Material.Neon, laneColors[i])
+	end
+
+	-- Wall trim: two horizontal bands per outer wall.
+	local trimColor = Color3.fromRGB(28, 32, 40)
+	for _, y in { 1.4, 8.6 } do
+		makeDecor(arena, "TrimWest" .. y, Vector3.new(1.2, 0.5, 100), Vector3.new(-50.5, y, 0), Enum.Material.Metal, trimColor)
+		makeDecor(arena, "TrimEast" .. y, Vector3.new(1.2, 0.5, 100), Vector3.new(50.5, y, 0), Enum.Material.Metal, trimColor)
+		makeDecor(arena, "TrimNorth" .. y, Vector3.new(100, 0.5, 1.2), Vector3.new(0, y, -50.5), Enum.Material.Metal, trimColor)
+		makeDecor(arena, "TrimSouth" .. y, Vector3.new(100, 0.5, 1.2), Vector3.new(0, y, 50.5), Enum.Material.Metal, trimColor)
+	end
+
+	-- Divider top accents: warm on the interior divider, cool on the exterior.
+	local dividerSegments = {
+		{ z = -33, length = 34 },
+		{ z = 0, length = 16 },
+		{ z = 33, length = 34 },
+	}
+	for _, seg in dividerSegments do
+		makeDecor(arena, "DividerAccentInt" .. seg.z, Vector3.new(1.1, 0.16, seg.length), Vector3.new(-16, 9.6, seg.z), Enum.Material.Neon, Color3.fromRGB(112, 72, 36))
+		makeDecor(arena, "DividerAccentExt" .. seg.z, Vector3.new(1.1, 0.16, seg.length), Vector3.new(16, 9.6, seg.z), Enum.Material.Neon, Color3.fromRGB(42, 74, 104))
+	end
+
+	-- Ceiling light fixtures (middle + exterior lanes; the interior lane has
+	-- the low CeilingBounce slab at y≈8.3).
+	local warmFixture = Color3.fromRGB(255, 238, 205)
+	for _, fx in { 0, 34 } do
+		for _, fz in { -30, 0, 30 } do
+			local fixture = makeDecor(arena, `Fixture_{fx}_{fz}`, Vector3.new(5, 0.12, 1.4), Vector3.new(fx, 9.8, fz), Enum.Material.Neon, warmFixture)
+			local light = Instance.new("PointLight")
+			light.Color = Color3.fromRGB(255, 240, 214)
+			light.Brightness = 0.55
+			light.Range = 20
+			light.Parent = fixture
+		end
+	end
+
+	-- Hazard stripes on the absorb zones (yellow/black bands, front edge).
+	local hazardYellow = Color3.fromRGB(222, 184, 40)
+	local hazardBlack = Color3.fromRGB(24, 24, 27)
+	local absorbZones = {
+		{ name = "Interior", centerX = -34, centerZ = 0, topY = 3, width = 8, depth = 8 },
+		{ name = "Middle", centerX = 0, centerZ = -32, topY = 3, width = 6, depth = 6 },
+		{ name = "Exterior", centerX = 34, centerZ = 24, topY = 3, width = 8, depth = 8 },
+		{ name = "Crossing", centerX = 0, centerZ = 12, topY = 2, width = 4, depth = 4 },
+	}
+	for _, zone in absorbZones do
+		local stripeWidth = zone.width / 5
+		for s = 1, 5 do
+			local color = if s % 2 == 1 then hazardYellow else hazardBlack
+			local x = zone.centerX - zone.width / 2 + stripeWidth * (s - 0.5)
+			local z = zone.centerZ - zone.depth / 2 + 0.7
+			makeDecor(arena, `Hazard_{zone.name}_{s}`, Vector3.new(stripeWidth, 0.07, 1.2), Vector3.new(x, zone.topY + 0.04, z), Enum.Material.SmoothPlastic, color)
+		end
+	end
+
+	-- Glowing band across each ricochet panel.
+	local panelPositions = {
+		Vector3.new(-7, 4, -26),
+		Vector3.new(7, 4, -26),
+		Vector3.new(-7, 4, 26),
+		Vector3.new(7, 4, 26),
+	}
+	for i, position in panelPositions do
+		makeDecor(arena, "PanelBand" .. i, Vector3.new(0.56, 0.3, 9.4), position, Enum.Material.Neon, Color3.fromRGB(56, 128, 168))
+	end
+
+	-- Spawn pad glow plates (blue south side, orange north side).
+	local southGlow = Color3.fromRGB(56, 100, 140)
+	local northGlow = Color3.fromRGB(140, 76, 58)
+	local spawnSpecs = {
+		{ x = -34, z = -42, color = southGlow },
+		{ x = 0, z = -42, color = southGlow },
+		{ x = 34, z = -42, color = southGlow },
+		{ x = -34, z = 42, color = northGlow },
+		{ x = 0, z = 42, color = northGlow },
+		{ x = 34, z = 42, color = northGlow },
+	}
+	for i, spec in spawnSpecs do
+		makeDecor(arena, "SpawnGlow" .. i, Vector3.new(5.4, 0.06, 5.4), Vector3.new(spec.x, 0.93, spec.z), Enum.Material.Neon, spec.color)
+	end
 end
 
 --[[
@@ -201,6 +345,9 @@ function ArenaLayout.build(parent: Instance): Model
 	makeSpawn(arena, "Spawn_Interior_North", Vector3.new(-34, 0.6, 42), Color3.fromRGB(220, 120, 90))
 	makeSpawn(arena, "Spawn_Middle_North", Vector3.new(0, 0.6, 42), Color3.fromRGB(220, 120, 90))
 	makeSpawn(arena, "Spawn_Exterior_North", Vector3.new(34, 0.6, 42), Color3.fromRGB(220, 120, 90))
+
+	-- Sprint 5 visual polish (decoration only — ballistics untouched).
+	decorate(arena)
 
 	styleLighting()
 	print(`[BulletBounce] arena built: {#arena:GetChildren()} parts, ` ..

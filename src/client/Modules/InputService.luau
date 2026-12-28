@@ -133,6 +133,15 @@ function InputService.init(handlers: InputHandlers): InputContext
 		handlers.onWeaponCycle(1)
 	end)
 
+	-- Weapon cycle (right mouse button tap). First person (LockFirstPerson +
+	-- mouse lock) leaves RMB free — no default camera function uses it — so a
+	-- tap cycles to the next weapon (Sprint 5 request).
+	local cycleRmb = makeAction(context, "CycleWeaponRmb", Enum.InputActionType.Bool)
+	bindKeyCode(cycleRmb, Enum.KeyCode.MouseRightButton)
+	cycleRmb.Pressed:Connect(function()
+		handlers.onWeaponCycle(1)
+	end)
+
 	context.Parent = player:WaitForChild("PlayerScripts")
 
 	return context

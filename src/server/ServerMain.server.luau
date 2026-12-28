@@ -55,11 +55,14 @@ local ProjectileService = require(ServerScriptService.BulletBounce:WaitForChild(
 local AntiCheat = require(ServerScriptService.BulletBounce:WaitForChild("AntiCheat"))
 local LifecycleService = require(ServerScriptService.BulletBounce:WaitForChild("LifecycleService"))
 local MatchService = require(ServerScriptService.BulletBounce:WaitForChild("MatchService"))
+local WeaponService = require(ServerScriptService.BulletBounce:WaitForChild("WeaponService"))
 
 -- Lifecycle first: disables CharacterAutoLoads before anyone joins/spawns.
 LifecycleService.init()
 ProjectileService.damageHook = MatchService.recordDamage
 MatchService.init()
+-- Visual weapon Tools in the Backpack on every spawn (Sprint 5).
+WeaponService.init()
 
 -- 3) Player lifecycle: full magazines on join and on every spawn, cleanup on leave.
 local function onPlayerJoined(player: Player): ()
@@ -120,4 +123,5 @@ _G.BulletBounce = {
 	AntiCheat = AntiCheat,
 	LifecycleService = LifecycleService,
 	MatchService = MatchService,
+	WeaponService = WeaponService,
 }

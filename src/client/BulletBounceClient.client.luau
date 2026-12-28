@@ -25,6 +25,7 @@ local TracerService = require(script.Parent:WaitForChild("Modules"):WaitForChild
 local HudService = require(script.Parent:WaitForChild("Modules"):WaitForChild("HudService"))
 local InputService = require(script.Parent:WaitForChild("Modules"):WaitForChild("InputService"))
 local SurfaceAudioService = require(script.Parent:WaitForChild("Modules"):WaitForChild("SurfaceAudioService"))
+local WeaponVisualService = require(script.Parent:WaitForChild("Modules"):WaitForChild("WeaponVisualService"))
 
 local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
@@ -86,10 +87,15 @@ local function fireCurrentWeapon(): ()
 		return
 	end
 
-	local origin = camera.CFrame.Position
+	-- The bullet leaves the gun: the muzzle is the shot origin (server
+	-- validates it stays within 10 studs of the player root; the muzzle is
+	-- ~1-2 studs away). Falls back to the camera while the weapon Tool has
+	-- not replicated/equipped yet.
+	local origin = WeaponVisualService.getMuzzlePosition() or camera.CFrame.Position
 	local direction = camera.CFrame.LookVector
 
 	TracerService.predict(currentWeaponId(), origin, direction)
+	WeaponVisualService.playMuzzleFlash()
 	SurfaceAudioService.playGunshot(origin, true)
 	requestFire:FireServer(currentWeaponId(), origin, direction)
 end
@@ -106,6 +112,7 @@ local function selectWeapon(index: number): ()
 		return
 	end
 	currentWeaponIndex = index
+	WeaponVisualService.selectWeapon(currentWeaponId())
 	HudService.setWeapon(currentWeaponId())
 end
 
@@ -124,6 +131,16 @@ InputService.init({
 	end,
 	touchButtons = touchButtons,
 })
+
+-- Visual weapons (Sprint 5): equip on spawn/switch; the HUD weapon bar and
+-- right mouse button also select/cycle weapons.
+WeaponVisualService.init()
+HudService.setWeaponSelectCallback(function(weaponId: string)
+	local index = table.find(WEAPON_ORDER, weaponId)
+	if index ~= nil then
+		selectWeapon(index)
+	end
+end)
 
 -- Match state replication via attributes on ReplicatedStorage.BulletBounce.
 local attrNames = MatchConfig.Attributes
@@ -232,4 +249,4 @@ damageEvent.OnClientEvent:Connect(function(_damage: number, _attacker: string)
 	HudService.flashDamage()
 end)
 
-print("[BulletBounce] client ready — M1 fire, R magazine, 1-4 weapons, Tab placar")
+print("[BulletBounce] client ready — M1 fire, R magazine, 1-4/RMB/bar weapons, Tab placar")
