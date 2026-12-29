@@ -196,6 +196,7 @@ type Bullet = {
 	sparkPoints: { Vector3 },
 	sparkDistances: { number },
 	nextSpark: number,
+	isBolt: boolean,
 }
 
 local function destroyBullet(record: Bullet): ()
@@ -226,7 +227,14 @@ local function ensureLoop(): ()
 				local tailDistance = math.max(0, travelled - TracerService.TRAIL_LENGTH)
 				local tailPosition = TracerService.pointAt(record.points, record.cum, tailDistance)
 
-				record.bullet.CFrame = CFrame.new(position)
+				if record.isBolt then
+					local dir = TracerService.directionAt(record.points, record.cum, travelled)
+					record.bullet.CFrame = if dir.Magnitude > 0
+						then CFrame.lookAt(position, position + dir) * CFrame.Angles(math.rad(90), 0, 0)
+						else CFrame.new(position)
+				else
+					record.bullet.CFrame = CFrame.new(position)
+				end
 				record.tailAnchor.CFrame = CFrame.new(tailPosition)
 				record.headAnchor.CFrame = CFrame.new(position)
 
@@ -252,7 +260,7 @@ end
 	ricocheting path). Shotgun pellets arrive as separate paths and each gets
 	its own bullet.
 ]]
-local function spawnBullet(segments: { Types.TrajectorySegment }, color: Color3, speed: number): ()
+local function spawnBullet(segments: { Types.TrajectorySegment }, config: WeaponConfig.ConfigTable): ()
 	if #segments == 0 then
 		return
 	end
@@ -269,7 +277,17 @@ local function spawnBullet(segments: { Types.TrajectorySegment }, color: Color3,
 		return
 	end
 
-	local bullet = makeInertPart("Bullet", points[1], TracerService.BULLET_SIZE, Enum.Material.Neon, color)
+	-- Per-weapon projectile look (Sprint 6): size, ball/bolt shape, trail
+	-- widths and brightness all come from the weapon config.
+	local color = config.tracerColor
+	local size = config.bulletSize or TracerService.BULLET_SIZE
+	local isBolt = config.bulletBolt == true
+
+	local bullet = makeInertPart("Bullet", points[1], size, Enum.Material.Neon, color)
+	if isBolt then
+		bullet.Shape = Enum.PartType.Cylinder
+		bullet.Size = Vector3.new(size, size * 6, size)
+	end
 	local tailAnchor = makeInertPart("TailAnchor", points[1])
 	local headAnchor = makeInertPart("HeadAnchor", points[1])
 
@@ -277,12 +295,12 @@ local function spawnBullet(segments: { Types.TrajectorySegment }, color: Color3,
 	beam.Attachment0 = makeAttachment(tailAnchor, "Tail")
 	beam.Attachment1 = makeAttachment(headAnchor, "Head")
 	beam.Color = ColorSequence.new(darkColor(color), color)
-	beam.Width0 = TRAIL_TAIL_WIDTH
-	beam.Width1 = TRAIL_HEAD_WIDTH
+	beam.Width0 = config.trailWidth0 or TRAIL_TAIL_WIDTH
+	beam.Width1 = config.trailWidth1 or TRAIL_HEAD_WIDTH
 	beam.FaceCamera = true
 	beam.LightEmission = 1
 	beam.LightInfluence = 0
-	beam.Brightness = 2
+	beam.Brightness = config.trailBrightness or 2
 	beam.Parent = getFolder()
 
 	-- Beam.Transparency exists on current Roblox; guard for older runtimes.
@@ -308,7 +326,7 @@ local function spawnBullet(segments: { Types.TrajectorySegment }, color: Color3,
 		points = points,
 		cum = cum,
 		total = cum[#cum],
-		speed = speed,
+		speed = config.projectileSpeed,
 		color = color,
 		born = os.clock(),
 		bullet = bullet,
@@ -318,6 +336,7 @@ local function spawnBullet(segments: { Types.TrajectorySegment }, color: Color3,
 		sparkPoints = sparkPoints,
 		sparkDistances = sparkDistances,
 		nextSpark = 1,
+		isBolt = isBolt,
 	} :: Bullet
 
 	ensureLoop()
@@ -361,7 +380,7 @@ function TracerService.renderServerPayload(payload: Types.ShotPayload): ()
 	end
 
 	for _, path in splitPaths(payload.segments) do
-		spawnBullet(path, config.tracerColor, config.projectileSpeed)
+		spawnBullet(path, config)
 	end
 end
 
@@ -379,7 +398,7 @@ function TracerService.predict(weaponId: string, origin: Vector3, direction: Vec
 		ignoreDescendants = { localPlayer.Character },
 	})
 
-	spawnBullet(trajectory.segments, config.tracerColor, config.projectileSpeed)
+	spawnBullet(trajectory.segments, config)
 
 	return trajectory.bounces
 end

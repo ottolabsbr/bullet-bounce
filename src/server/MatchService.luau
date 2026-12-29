@@ -219,7 +219,9 @@ function MatchService.recordDamage(
 	if typeof(attacker) ~= "Instance" or not attacker:IsA("Player") or attacker.Parent ~= Players then
 		return
 	end
-	if typeof(weaponId) ~= "string" or WeaponConfig[weaponId] == nil then
+	-- "Grenade" is a pseudo-weapon: not in WeaponConfig (no magazine/ricochet),
+	-- but allowed here so grenade kills are attributed in the kill feed.
+	if typeof(weaponId) ~= "string" or (WeaponConfig[weaponId] == nil and weaponId ~= "Grenade") then
 		return
 	end
 	if typeof(hit) ~= "table" or typeof(hit.character) ~= "Instance" then

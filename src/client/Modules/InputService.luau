@@ -23,6 +23,7 @@ export type InputHandlers = {
 	onReload: (weaponIdHint: string?) -> (),
 	onWeaponSelected: (index: number) -> (),
 	onWeaponCycle: (delta: number) -> (),
+	onGrenade: (() -> ())?,
 	onScoreboard: ((pressed: boolean) -> ())?,
 	touchButtons: { fire: TextButton?, reload: TextButton? }?,
 }
@@ -141,6 +142,17 @@ function InputService.init(handlers: InputHandlers): InputContext
 	cycleRmb.Pressed:Connect(function()
 		handlers.onWeaponCycle(1)
 	end)
+
+	-- Rainbow grenade (Sprint 6): G key / gamepad ButtonX.
+	if handlers.onGrenade ~= nil then
+		local onGrenade = handlers.onGrenade
+		local grenade = makeAction(context, "ThrowGrenade", Enum.InputActionType.Bool)
+		bindKeyCode(grenade, Enum.KeyCode.G)
+		bindKeyCode(grenade, Enum.KeyCode.ButtonX)
+		grenade.Pressed:Connect(function()
+			onGrenade()
+		end)
+	end
 
 	context.Parent = player:WaitForChild("PlayerScripts")
 

@@ -32,6 +32,7 @@ local camera = workspace.CurrentCamera
 
 local requestFire = remotes:WaitForChild("RequestFire")
 local inspectRequest = remotes:WaitForChild("InspectRequest")
+local requestGrenade = remotes:WaitForChild("RequestGrenade")
 local fireEvent = remotes:WaitForChild("FireEvent")
 local ammoSyncEvent = remotes:WaitForChild("AmmoSyncEvent")
 local damageEvent = remotes:WaitForChild("DamageEvent")
@@ -107,6 +108,18 @@ local function inspectCurrentWeapon(): ()
 	inspectRequest:FireServer(currentWeaponId())
 end
 
+-- G = rainbow grenade (Sprint 6): the server validates cooldown/alive and
+-- spawns the physical grenade; the client only asks with the look direction.
+local function throwGrenade(): ()
+	if not isLocalAlive() then
+		return
+	end
+	if camera == nil then
+		return
+	end
+	requestGrenade:FireServer(camera.CFrame.LookVector)
+end
+
 local function selectWeapon(index: number): ()
 	if index < 1 or index > #WEAPON_ORDER then
 		return
@@ -126,6 +139,7 @@ InputService.init({
 	onReload = inspectCurrentWeapon,
 	onWeaponSelected = selectWeapon,
 	onWeaponCycle = cycleWeapon,
+	onGrenade = throwGrenade,
 	onScoreboard = function(pressed: boolean)
 		HudService.setScoreboardHeld(pressed)
 	end,
@@ -249,4 +263,4 @@ damageEvent.OnClientEvent:Connect(function(_damage: number, _attacker: string)
 	HudService.flashDamage()
 end)
 
-print("[BulletBounce] client ready — M1 fire, R magazine, 1-4/RMB/bar weapons, Tab placar")
+print("[BulletBounce] client ready — M1 fire, R magazine, G grenade, 1-4/RMB/bar weapons, Tab placar")

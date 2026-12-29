@@ -221,6 +221,50 @@ local function decorate(arena: Model): ()
 	for i, spec in spawnSpecs do
 		makeDecor(arena, "SpawnGlow" .. i, Vector3.new(5.4, 0.06, 5.4), Vector3.new(spec.x, 0.93, spec.z), Enum.Material.Neon, spec.color)
 	end
+
+	-- Firefly atmosphere (Sprint 6): drifting warm sparkles filling the arena.
+	-- Inert anchored hosts; built-in sparkle texture (no external asset).
+	local fireflyPositions = {
+		Vector3.new(-33, 3, -30), Vector3.new(-33, 5, 2), Vector3.new(-33, 3, 30),
+		Vector3.new(0, 4, -24), Vector3.new(0, 6, 6), Vector3.new(0, 3, 30),
+		Vector3.new(33, 3, -30), Vector3.new(33, 5, 2), Vector3.new(33, 3, 30),
+		Vector3.new(-16, 4, -12), Vector3.new(16, 4, 12), Vector3.new(0, 5, -45),
+	}
+	for i, position in fireflyPositions do
+		local host = makeDecor(arena, "FireflyHost" .. i, Vector3.new(0.2, 0.2, 0.2), position, Enum.Material.SmoothPlastic, Color3.fromRGB(255, 240, 160))
+		host.Transparency = 1
+
+		local emitter = Instance.new("ParticleEmitter")
+		emitter.Name = "Fireflies"
+		emitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+		emitter.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0.0, Color3.fromRGB(255, 244, 160)),
+			ColorSequenceKeypoint.new(0.5, Color3.fromRGB(214, 255, 140)),
+			ColorSequenceKeypoint.new(1.0, Color3.fromRGB(255, 214, 110)),
+		})
+		emitter.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0.0, 0),
+			NumberSequenceKeypoint.new(0.2, 0.34),
+			NumberSequenceKeypoint.new(0.8, 0.28),
+			NumberSequenceKeypoint.new(1.0, 0),
+		})
+		emitter.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0.0, 1),
+			NumberSequenceKeypoint.new(0.15, 0.25),
+			NumberSequenceKeypoint.new(0.5, 0.6),
+			NumberSequenceKeypoint.new(0.85, 0.3),
+			NumberSequenceKeypoint.new(1.0, 1),
+		})
+		emitter.Lifetime = NumberRange.new(4, 7)
+		emitter.Rate = 6
+		emitter.Speed = NumberRange.new(0.3, 0.9)
+		emitter.SpreadAngle = Vector2.new(180, 180)
+		emitter.Acceleration = Vector3.new(0, 0.12, 0)
+		emitter.LightEmission = 1
+		emitter.LightInfluence = 0
+		emitter.ZOffset = 1
+		emitter.Parent = host
+	end
 end
 
 --[[

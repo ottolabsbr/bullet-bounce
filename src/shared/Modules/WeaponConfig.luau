@@ -14,6 +14,13 @@ export type ConfigTable = {
 	pellets: number?, -- default 1
 	spreadDegrees: number?, -- default 0
 	noSpeedLossOnFirstBounce: boolean?, -- default false
+	-- Visual projectile (Sprint 6): each weapon's bullet has its own size and
+	-- trail. ball (default) or bolt (elongated cylinder) shape.
+	bulletSize: number?, -- projectile diameter in studs (default 0.16)
+	bulletBolt: boolean?, -- elongated "bolt" instead of a ball (sniper)
+	trailWidth0: number?, -- trail width at the tail/weapon side (default 0.03)
+	trailWidth1: number?, -- trail width at the head/bullet side (default 0.13)
+	trailBrightness: number?, -- beam brightness (default 2)
 }
 
 local WeaponConfig: { [string]: ConfigTable } = {
@@ -26,6 +33,11 @@ local WeaponConfig: { [string]: ConfigTable } = {
 		projectileSpeed = 200,
 		range = 300,
 		tracerColor = Color3.fromRGB(255, 200, 100),
+		-- Small fast round with a thin trail (pistol feel).
+		bulletSize = 0.12,
+		trailWidth0 = 0.02,
+		trailWidth1 = 0.10,
+		trailBrightness = 2,
 	},
 	BankShot = {
 		name = "Rifle Bank Shot",
@@ -36,6 +48,11 @@ local WeaponConfig: { [string]: ConfigTable } = {
 		projectileSpeed = 180,
 		range = 400,
 		tracerColor = Color3.fromRGB(100, 255, 150),
+		-- Standard round.
+		bulletSize = 0.18,
+		trailWidth0 = 0.03,
+		trailWidth1 = 0.14,
+		trailBrightness = 2,
 	},
 	Skipper = {
 		name = "Escopeta Skipper",
@@ -48,6 +65,11 @@ local WeaponConfig: { [string]: ConfigTable } = {
 		projectileSpeed = 150,
 		range = 150,
 		tracerColor = Color3.fromRGB(255, 100, 100),
+		-- Five tiny pellets with short wide trails.
+		bulletSize = 0.09,
+		trailWidth0 = 0.025,
+		trailWidth1 = 0.10,
+		trailBrightness = 2,
 	},
 	Mirror = {
 		name = "Precision Mirror",
@@ -59,6 +81,12 @@ local WeaponConfig: { [string]: ConfigTable } = {
 		projectileSpeed = 250,
 		range = 600,
 		tracerColor = Color3.fromRGB(200, 200, 255),
+		-- Elongated bright bolt with a long trail (sniper feel).
+		bulletSize = 0.14,
+		bulletBolt = true,
+		trailWidth0 = 0.04,
+		trailWidth1 = 0.18,
+		trailBrightness = 3,
 	},
 }
 

@@ -51,6 +51,7 @@ local WEAPON_SHORT_NAMES: { [string]: string } = {
 	BankShot = "Bank Shot",
 	Skipper = "Skipper",
 	Mirror = "Mirror",
+	Grenade = "Granada",
 }
 
 local player = Players.LocalPlayer
@@ -815,6 +816,13 @@ function HudService.init(): { fire: TextButton?, reload: TextButton? }
 	-- TTK heritage: the magazine is hidden until inspected (R).
 	ammoLabel.Visible = false
 	buildWeaponBar(gui)
+
+	-- Grenade hint (Sprint 6): small, muted, above the weapon bar.
+	local grenadeHint = makeLabel("GrenadeHint", gui, UDim2.new(0.5, 0, 0.885, 0), UDim2.fromOffset(460, 20))
+	grenadeHint.Text = "G · Granada arco-íris (recarga 4s)"
+	grenadeHint.TextSize = 13
+	grenadeHint.TextColor3 = COLOR_MUTED
+	grenadeHint.TextTransparency = 0.3
 
 	startCrosshairTracker()
 	refreshMatchLoop()

@@ -16,6 +16,12 @@ export type WeaponConfigType = {
 	pellets: number?, -- default 1
 	spreadDegrees: number?, -- default 0
 	noSpeedLossOnFirstBounce: boolean?, -- default false
+	-- Visual projectile (Sprint 6)
+	bulletSize: number?,
+	bulletBolt: boolean?,
+	trailWidth0: number?,
+	trailWidth1: number?,
+	trailBrightness: number?,
 }
 
 export type SurfaceKind = "ricochet" | "absorb" | "default"

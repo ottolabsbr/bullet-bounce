@@ -10,7 +10,16 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 
 ## Status
 
-**Sprint 5 — Armas visuais e polimento (implementado e testado: 72/72)**
+**Sprint 6 — Atmosfera e granadas (implementado e testado: 22/22)**
+
+- [x] Sprint 6 (código e testes automatizados):
+  - **Vaga-lumes na arena**: 12 emissores de partículas (textura built-in `sparkles`, sem asset externo) derivando pelas três pistas — hosts inertes/invisíveis, balística intacta.
+  - **Granadas arco-íris** (`GrenadeService` + remoto `RequestGrenade`): tecla `G` (ou `ButtonX`) arremessa uma granada física que quica, cicla matizes do arco-íris com rastro de faíscas e explode após 2,2s — flash + burst arco-íris + dano em área com falloff linear (20–85) + knockback; abate creditado via `MatchService` ("Granada" no kill feed); cooldown de 4s validado no servidor; o atirador é imune à própria explosão.
+  - **Balas com personalidade por arma** (`WeaponConfig` + `TracerService`): Corner = esfera pequena/rápida, BankShot = padrão, Skipper = 5 pellets miúdos, Mirror = "bolt" cilíndrico longo e brilhante; largura e brilho do rastro por arma.
+  - Testes em Solo Play: **22/22** (`dev/sprint6-test.luau`).
+- [ ] **Pendências**: publicação da atualização Sprint 6; playtest visual das armas (ajuste de `Grip`); modelos de armas reais do Creator Store (aguardando IDs — a busca anônima da API retorna lixo); `MaxPlayers = 12` no dashboard (aguardando aceite dos termos); capas do jogo (prompts prontos; geração por IA sem crédito).
+
+**Sprint 5 — Armas visuais e polimento (implementado, testado 72/72 e publicado)**
 
 - [x] Sprint 1 — Fundação: Rojo, `RicochetCalculator`, `WeaponConfig`, `ProjectileService` + `AntiCheat`, traçantes
 - [x] Sprint 2 — Combate: HUD dinâmico, munição autoritativa, recarga automática, feedback de dano, controles teclado/mouse/touch/gamepad
@@ -41,6 +50,7 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 | Ação | Teclado / Mouse | Gamepad / Touch |
 |------|-----------------|-----------------|
 | Atirar | Botão esquerdo (a bala sai do cano da arma) | `RT` / botão na tela |
+| Granada arco-íris | `G` | `ButtonX` |
 | Inspecionar munição (mostra por 2s) | `R` | `DPadUp` / botão de recarga |
 | Selecionar arma | `1` `2` `3` `4` ou clicar na barra do HUD | `LB` / `RB` ciclam |
 | Trocar arma (cliclo) | **Botão direito** | `LB` / `RB` |
@@ -63,6 +73,7 @@ src/
 │   ├── MatchService.luau         fases FFA, K/D, kill feed e vitória
 │   ├── ProjectileService.luau    simulação autoritativa de tiros
 │   ├── WeaponService.luau        arma visual no Backpack a cada spawn
+│   ├── GrenadeService.luau       granadas arco-íris (física, dano, knockback)
 │   └── AntiCheat.luau            validação server-side (cadência por arma, vivo)
 ├── character/ → StarterPlayer/StarterCharacterScripts
 │   └── Health.server.luau        sobrescreve o regen padrão do Roblox
@@ -76,7 +87,7 @@ default.project.json  mapeamento Rojo
 build/                saída do rojo build (ignorado no git)
 graphify-out/         grafo de conhecimento do Graphify (ignorado no git)
 dev/                  scripts de teste (greybox, balance-test, sprint4-test,
-                      sprint4-concurrency-test, sprint5-test)
+                      sprint4-concurrency-test, sprint5-test, sprint6-test)
 .skills/              skills do projeto (descobertas e fluxos)
 .docs/                documentação de design
 ```

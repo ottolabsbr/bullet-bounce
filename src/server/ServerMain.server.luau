@@ -8,6 +8,7 @@
 -- Remote contract:
 --   RequestFire      client -> server   shot request (weaponId, origin, direction)
 --   InspectRequest   client -> server   magazine inspection (weaponId)
+--   RequestGrenade   client -> server   rainbow grenade throw (direction)
 --   FireEvent        server -> clients  replicated trajectory (tracers)
 --   AmmoSyncEvent    server -> shooter  authoritative ammo (weaponId, ammo, isInspect)
 --   DamageEvent      server -> victim   damage feedback (damage, attackerName)
@@ -46,6 +47,7 @@ end
 local fireEvent = ensureRemote("FireEvent", "RemoteEvent")
 local requestFire = ensureRemote("RequestFire", "RemoteEvent")
 local inspectRequest = ensureRemote("InspectRequest", "RemoteEvent")
+local requestGrenade = ensureRemote("RequestGrenade", "RemoteEvent")
 local ammoSyncEvent = ensureRemote("AmmoSyncEvent", "RemoteEvent")
 local damageEvent = ensureRemote("DamageEvent", "RemoteEvent")
 local eliminationEvent = ensureRemote("EliminationEvent", "RemoteEvent")
@@ -56,10 +58,12 @@ local AntiCheat = require(ServerScriptService.BulletBounce:WaitForChild("AntiChe
 local LifecycleService = require(ServerScriptService.BulletBounce:WaitForChild("LifecycleService"))
 local MatchService = require(ServerScriptService.BulletBounce:WaitForChild("MatchService"))
 local WeaponService = require(ServerScriptService.BulletBounce:WaitForChild("WeaponService"))
+local GrenadeService = require(ServerScriptService.BulletBounce:WaitForChild("GrenadeService"))
 
 -- Lifecycle first: disables CharacterAutoLoads before anyone joins/spawns.
 LifecycleService.init()
 ProjectileService.damageHook = MatchService.recordDamage
+GrenadeService.damageHook = MatchService.recordDamage
 MatchService.init()
 -- Visual weapon Tools in the Backpack on every spawn (Sprint 5).
 WeaponService.init()
@@ -95,6 +99,12 @@ requestFire.OnServerEvent:Connect(function(player: Player, weaponId: any, origin
 	ProjectileService.processShot(player, weaponId, origin, direction)
 end)
 
+-- 4b) Rainbow grenades (Sprint 6): cooldown/alive/geometry all validated
+--    server-side in GrenadeService.handleRequest.
+requestGrenade.OnServerEvent:Connect(function(player: Player, direction: any)
+	GrenadeService.handleRequest(player, direction)
+end)
+
 -- 5) Magazine inspection (R): the server is the source of truth for ammo.
 inspectRequest.OnServerEvent:Connect(function(player: Player, weaponId: any)
 	if typeof(weaponId) ~= "string" or WeaponConfig[weaponId :: string] == nil then
@@ -116,6 +126,7 @@ _G.BulletBounce = {
 	fireEvent = fireEvent,
 	requestFire = requestFire,
 	inspectRequest = inspectRequest,
+	requestGrenade = requestGrenade,
 	ammoSyncEvent = ammoSyncEvent,
 	damageEvent = damageEvent,
 	eliminationEvent = eliminationEvent,
@@ -124,4 +135,5 @@ _G.BulletBounce = {
 	LifecycleService = LifecycleService,
 	MatchService = MatchService,
 	WeaponService = WeaponService,
+	GrenadeService = GrenadeService,
 }
