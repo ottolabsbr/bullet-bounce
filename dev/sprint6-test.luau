@@ -99,6 +99,16 @@ local function runSuite()
 			and GrenadeService.MIN_DAMAGE > 0
 	)
 
+	check(
+		"gum constants valid",
+		GrenadeService.GUM_SLOW_DIRECT > 0 and GrenadeService.GUM_SLOW_DIRECT < 1
+			and GrenadeService.GUM_SLOW_SPLASH > 0 and GrenadeService.GUM_SLOW_SPLASH < 1
+			and GrenadeService.GUM_SLOW_TIME_DIRECT > 0
+			and GrenadeService.GUM_COAT_TIME > 0
+			and GrenadeService.ELASTICITY > 0
+			and GrenadeService.SPLAT_LIFE > 0
+	)
+
 	check("damage at center = MAX", GrenadeService._computeExplosionDamage(0) == GrenadeService.MAX_DAMAGE)
 	check("damage at edge = MIN", GrenadeService._computeExplosionDamage(GrenadeService.RADIUS) == GrenadeService.MIN_DAMAGE)
 	check("damage beyond radius = 0", GrenadeService._computeExplosionDamage(GrenadeService.RADIUS + 1) == 0)
@@ -145,6 +155,17 @@ local function runSuite()
 			count = GrenadeService._getActiveCount(),
 		})
 
+		-- Grenade structure: rainbow trail + gravity drips + elasticity.
+		local grenadePart = workspace:FindFirstChild("RainbowGrenade")
+		check("grenade part exists in workspace", grenadePart ~= nil)
+		if grenadePart ~= nil and grenadePart:IsA("BasePart") then
+			check("grenade has Trail emitter", grenadePart:FindFirstChild("Trail") ~= nil)
+			check("grenade has Drips emitter", grenadePart:FindFirstChild("Drips") ~= nil)
+			check("grenade is elastic", math.abs(grenadePart.Elasticity - GrenadeService.ELASTICITY) < 0.01, {
+				elasticity = grenadePart.Elasticity,
+			})
+		end
+
 		-- Cooldown: an immediate second throw is rejected.
 		GrenadeService.handleRequest(player, Vector3.new(0, 0, 1))
 		check("cooldown rejects immediate second throw", GrenadeService._getActiveCount() == before + 1)
@@ -167,6 +188,36 @@ local function runSuite()
 			end
 		end
 		check("explosion visuals cleaned up", leftovers == 0, { leftovers = leftovers })
+
+		-- Gum (chiclete): slow + rainbow coating apply and restore.
+		-- (The thrower is immune to their own grenade, so no gum leaked in.)
+		local character = player.Character
+		local hum = character ~= nil and character:FindFirstChildOfClass("Humanoid") or nil
+		if hum ~= nil then
+			local originalSpeed = hum.WalkSpeed
+			GrenadeService._applyGumForTest(player)
+			local state = GrenadeService._getGumState(player)
+			check("gum applies slow + coat", state.slowed and state.coated, state)
+			check("gum slows the victim", hum.WalkSpeed < originalSpeed, {
+				speed = hum.WalkSpeed,
+				original = originalSpeed,
+			})
+			local coatedPartIsFoil = false
+			for _, inst in character:GetDescendants() do
+				if inst:IsA("BasePart") and inst.Name ~= "HumanoidRootPart"
+					and inst.Material == Enum.Material.Foil then
+					coatedPartIsFoil = true
+					break
+				end
+			end
+			check("victim parts coated with rainbow foil", coatedPartIsFoil)
+			task.wait(1.8)
+			local stateAfter = GrenadeService._getGumState(player)
+			check("gum expires (state cleared)", not stateAfter.slowed and not stateAfter.coated, stateAfter)
+			check("walk speed restored", hum.WalkSpeed == originalSpeed, { speed = hum.WalkSpeed })
+		else
+			check("humanoid available for gum test", false)
+		end
 	else
 		check("local player exists for grenade test", false, "no players in Play")
 	end

@@ -59,6 +59,7 @@ local LifecycleService = require(ServerScriptService.BulletBounce:WaitForChild("
 local MatchService = require(ServerScriptService.BulletBounce:WaitForChild("MatchService"))
 local WeaponService = require(ServerScriptService.BulletBounce:WaitForChild("WeaponService"))
 local GrenadeService = require(ServerScriptService.BulletBounce:WaitForChild("GrenadeService"))
+local SpeedCubeService = require(ServerScriptService.BulletBounce:WaitForChild("SpeedCubeService"))
 
 -- Lifecycle first: disables CharacterAutoLoads before anyone joins/spawns.
 LifecycleService.init()
@@ -67,6 +68,8 @@ GrenadeService.damageHook = MatchService.recordDamage
 MatchService.init()
 -- Visual weapon Tools in the Backpack on every spawn (Sprint 5).
 WeaponService.init()
+-- Blue floor speed cubes: 10s speed boost + blue trail, respawn elsewhere (Sprint 6).
+SpeedCubeService.init()
 
 -- 3) Player lifecycle: full magazines on join and on every spawn, cleanup on leave.
 local function onPlayerJoined(player: Player): ()
@@ -136,4 +139,5 @@ _G.BulletBounce = {
 	MatchService = MatchService,
 	WeaponService = WeaponService,
 	GrenadeService = GrenadeService,
+	SpeedCubeService = SpeedCubeService,
 }

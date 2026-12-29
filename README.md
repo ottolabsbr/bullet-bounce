@@ -10,13 +10,14 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 
 ## Status
 
-**Sprint 6 — Atmosfera e granadas (implementado e testado: 22/22)**
+**Sprint 6 — Atmosfera, granada de chiclete e cubos de velocidade (implementado e testado: 32/32 + 28/28)**
 
 - [x] Sprint 6 (código e testes automatizados):
   - **Vaga-lumes na arena**: 12 emissores de partículas (textura built-in `sparkles`, sem asset externo) derivando pelas três pistas — hosts inertes/invisíveis, balística intacta.
-  - **Granadas arco-íris** (`GrenadeService` + remoto `RequestGrenade`): tecla `G` (ou `ButtonX`) arremessa uma granada física que quica, cicla matizes do arco-íris com rastro de faíscas e explode após 2,2s — flash + burst arco-íris + dano em área com falloff linear (20–85) + knockback; abate creditado via `MatchService` ("Granada" no kill feed); cooldown de 4s validado no servidor; o atirador é imune à própria explosão.
+  - **Granadas de chiclete arco-íris** (`GrenadeService` + remoto `RequestGrenade`): tecla `G` (ou `ButtonX`) arremessa uma granada elástica que quica e pinga gotas/manchas arco-íris pelo chão até estourar após 2,2s — flash + burst arco-íris + dano em área com falloff linear (20–85) + knockback; vítimas atingidas ficam **lentas e cobertas de chiclete arco-íris** por tempo limitado (efeito expira e devolve a velocidade original); abate creditado via `MatchService` ("Granada" no kill feed); cooldown de 4s validado no servidor; o atirador é imune à própria explosão.
+  - **Cubos azuis de velocidade** (`SpeedCubeService`): **6 cubos neon azuis** espalhados pelo chão das três pistas (`CanCollide/CanQuery/CanTouch = false` — balística e física intactas). Encostar num cubo deixa o jogador **muito rápido (WalkSpeed 72, 4,5× os 16 base)** por **10 segundos**, deixando um **rastro azul** (trail + faíscas + brilho) para onde vai. Quem já está com boost não consome outro cubo; quando o efeito acaba (ou na morte/saída do jogador), o cubo **reaparece em um lugar diferente**, livre de paredes/obstáculos. Tudo autoritativo no servidor.
   - **Balas com personalidade por arma** (`WeaponConfig` + `TracerService`): Corner = esfera pequena/rápida, BankShot = padrão, Skipper = 5 pellets miúdos, Mirror = "bolt" cilíndrico longo e brilhante; largura e brilho do rastro por arma.
-  - Testes em Solo Play: **22/22** (`dev/sprint6-test.luau`).
+  - Testes em Solo Play: **32/32** (`dev/sprint6-test.luau`) e **28/28** (`dev/speed-cube-test.luau`, incluindo medição real de duração de ~10s).
 - [ ] **Pendências**: publicação da atualização Sprint 6; playtest visual das armas (ajuste de `Grip`); modelos de armas reais do Creator Store (aguardando IDs — a busca anônima da API retorna lixo); `MaxPlayers = 12` no dashboard (aguardando aceite dos termos); capas do jogo (prompts prontos; geração por IA sem crédito).
 
 **Sprint 5 — Armas visuais e polimento (implementado, testado 72/72 e publicado)**
@@ -50,7 +51,8 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 | Ação | Teclado / Mouse | Gamepad / Touch |
 |------|-----------------|-----------------|
 | Atirar | Botão esquerdo (a bala sai do cano da arma) | `RT` / botão na tela |
-| Granada arco-íris | `G` | `ButtonX` |
+| Granada de chiclete arco-íris | `G` | `ButtonX` |
+| Cubo de velocidade azul | passar por cima (automático, 10s de boost) | passar por cima |
 | Inspecionar munição (mostra por 2s) | `R` | `DPadUp` / botão de recarga |
 | Selecionar arma | `1` `2` `3` `4` ou clicar na barra do HUD | `LB` / `RB` ciclam |
 | Trocar arma (cliclo) | **Botão direito** | `LB` / `RB` |
@@ -73,7 +75,8 @@ src/
 │   ├── MatchService.luau         fases FFA, K/D, kill feed e vitória
 │   ├── ProjectileService.luau    simulação autoritativa de tiros
 │   ├── WeaponService.luau        arma visual no Backpack a cada spawn
-│   ├── GrenadeService.luau       granadas arco-íris (física, dano, knockback)
+│   ├── GrenadeService.luau       granadas de chiclete arco-íris (física, slow/coating, dano)
+│   ├── SpeedCubeService.luau     cubos azuis de velocidade no chão (10s, rastro, respawn)
 │   └── AntiCheat.luau            validação server-side (cadência por arma, vivo)
 ├── character/ → StarterPlayer/StarterCharacterScripts
 │   └── Health.server.luau        sobrescreve o regen padrão do Roblox
@@ -87,7 +90,8 @@ default.project.json  mapeamento Rojo
 build/                saída do rojo build (ignorado no git)
 graphify-out/         grafo de conhecimento do Graphify (ignorado no git)
 dev/                  scripts de teste (greybox, balance-test, sprint4-test,
-                      sprint4-concurrency-test, sprint5-test, sprint6-test)
+                      sprint4-concurrency-test, sprint5-test, sprint6-test,
+                      speed-cube-test)
 .skills/              skills do projeto (descobertas e fluxos)
 .docs/                documentação de design
 ```
