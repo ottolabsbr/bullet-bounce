@@ -154,6 +154,25 @@ funciona sem auth, mas retorna só `{id, itemType}` (sem nome/preço).
 Buscas paralelas rápidas → 429 ( espaçe ≥ 1,5s). `api.roblox.com` não resolve
 mais. Para pesquisa de assets, use o search GET + páginas do Creator Store.
 
+## 19. `save_place` com place publicado salva no Team Create, não no arquivo (Sprint 6)
+
+Com o place linkado/publicado (`placeId > 0` no sessão), `save_place` do MCP
+retorna `{"location":"TeamCreate","status":"Saved","version":N}` — grava na
+**nuvem** (sessão Team Create) e deixa o `place.rbxlx` local atrás do place
+canônico. O jogo ao vivo (o que os jogadores entram) só muda com **publicação**:
+menu Arquivo → "Salvar na Roblox" (log: `publish request routing ...
+publishType=1` → `Publish succeeded for placeId ...`). Para validar o que foi
+publicado, compare o `version`/log, não o arquivo local.
+
+## 20. Ruído do CoreGui (TopBar/InExperienceShop) não é bug do jogo (Sprint 6)
+
+Console em Play mostra `Failure to Start CoreScript module TopBar` e
+`Requested module experienced an error while loading` de
+`CorePackages.Workspace.Packages._Workspace.InExperienceShop` /
+`RobloxGui.Modules.TopBar` — é interno do Studio/Roblox (shop/topbar), não do
+projeto. Ao validar playtests, filtre por `[BulletBounce]`; esses erros do
+CoreGui podem ser ignorados (não aparecem no jogo publicado).
+
 ## Verificação rápida antes de commitar
 
 ```
