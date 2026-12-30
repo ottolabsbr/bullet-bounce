@@ -1,5 +1,5 @@
 --!strict
--- WeaponService — grants the four visual weapon Tools to each player's
+-- WeaponService — grants the six visual weapon Tools to each player's
 -- Backpack on every spawn (Sprint 5).
 --
 -- Purely visual: these Tools never fire by themselves (no Activated handler);
@@ -7,8 +7,9 @@
 -- RequestFire remote. Equipping is a client decision (WeaponVisualService),
 -- and equipping replicates, so every player sees each other's weapons.
 --
--- Idempotent per spawn: a Tool already in the Backpack is kept; only missing
--- ones (e.g. destroyed with the previous character on death) are rebuilt.
+-- Idempotent per spawn: a Tool already in the Backpack OR currently equipped
+-- on the character is kept (equipping moves it out of the Backpack, so checking
+-- only the Backpack would create duplicate Tools); only missing ones are built.
 
 local Players = game:GetService("Players")
 
@@ -35,7 +36,14 @@ local function ensureTools(player: Player): ()
 		if player.Parent == nil then
 			return
 		end
-		if backpack:FindFirstChild(weaponId :: string) == nil then
+		local character = player.Character
+		local inBackpack = backpack:FindFirstChild(weaponId :: string)
+		local inCharacter = if character ~= nil
+			then character:FindFirstChild(weaponId :: string)
+			else nil
+		local hasTool = (inBackpack ~= nil and inBackpack:IsA("Tool"))
+			or (inCharacter ~= nil and inCharacter:IsA("Tool"))
+		if not hasTool then
 			local ok, tool = pcall(WeaponVisuals.build, weaponId :: string)
 			if ok and tool ~= nil then
 				(tool :: Tool).Parent = backpack

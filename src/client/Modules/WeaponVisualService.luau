@@ -2,7 +2,7 @@
 -- WeaponVisualService — first-person weapon handling (Sprint 5).
 --
 -- Responsibilities:
---   - Equip the currently selected weapon Tool (keys 1-4, right mouse,
+--   - Equip the currently selected weapon Tool (keys 1-6, right mouse,
 --     gamepad LB/RB, or clicking the HUD weapon bar) and re-equip it on
 --     every respawn.
 --   - Expose the equipped weapon's Muzzle world position so shots render

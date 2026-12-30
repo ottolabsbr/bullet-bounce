@@ -60,16 +60,25 @@ local MatchService = require(ServerScriptService.BulletBounce:WaitForChild("Matc
 local WeaponService = require(ServerScriptService.BulletBounce:WaitForChild("WeaponService"))
 local GrenadeService = require(ServerScriptService.BulletBounce:WaitForChild("GrenadeService"))
 local SpeedCubeService = require(ServerScriptService.BulletBounce:WaitForChild("SpeedCubeService"))
+local StatusEffectService = require(ServerScriptService.BulletBounce:WaitForChild("StatusEffectService"))
 
 -- Lifecycle first: disables CharacterAutoLoads before anyone joins/spawns.
 LifecycleService.init()
 ProjectileService.damageHook = MatchService.recordDamage
+ProjectileService.statusEffectHook = function(attacker: Player, hit: any, weaponId: string)
+	if weaponId == "ShrinkRay" or weaponId == "BalloonGun" then
+		StatusEffectService.onWeaponHit(attacker, hit, weaponId)
+	end
+end
 GrenadeService.damageHook = MatchService.recordDamage
+StatusEffectService.damageHook = MatchService.recordDamage
 MatchService.init()
 -- Visual weapon Tools in the Backpack on every spawn (Sprint 5).
 WeaponService.init()
 -- Blue floor speed cubes: 10s speed boost + blue trail, respawn elsewhere (Sprint 6).
 SpeedCubeService.init()
+-- Special weapon status effects: ShrinkRay (stompable) & BalloonGun (Sprint 7).
+StatusEffectService.init()
 
 -- 3) Player lifecycle: full magazines on join and on every spawn, cleanup on leave.
 local function onPlayerJoined(player: Player): ()
@@ -140,4 +149,5 @@ _G.BulletBounce = {
 	WeaponService = WeaponService,
 	GrenadeService = GrenadeService,
 	SpeedCubeService = SpeedCubeService,
+	StatusEffectService = StatusEffectService,
 }

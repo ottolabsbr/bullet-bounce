@@ -51,7 +51,10 @@ local WEAPON_SHORT_NAMES: { [string]: string } = {
 	BankShot = "Bank Shot",
 	Skipper = "Skipper",
 	Mirror = "Mirror",
+	ShrinkRay = "Encolhedor",
+	BalloonGun = "Balão",
 	Grenade = "Granada",
+	Stomp = "Pisoteio",
 }
 
 local player = Players.LocalPlayer
@@ -59,8 +62,8 @@ local camera = workspace.CurrentCamera
 
 local ammoLabel: TextLabel? = nil
 
--- Weapon selection bar (Sprint 5): four visible slots, click/tap to select.
-local WEAPON_BAR_ORDER = { "Corner", "BankShot", "Skipper", "Mirror" }
+-- Weapon selection bar (Sprint 7): six visible slots, click/tap to select.
+local WEAPON_BAR_ORDER = { "Corner", "BankShot", "Skipper", "Mirror", "ShrinkRay", "BalloonGun" }
 
 type WeaponBarSlot = {
 	weaponId: string,
@@ -739,7 +742,7 @@ local function buildWeaponBar(root: ScreenGui): ()
 
 		local slot = Instance.new("TextButton")
 		slot.Name = "Slot" .. weaponId
-		slot.Size = UDim2.fromOffset(120, 48)
+		slot.Size = UDim2.fromOffset(96, 48)
 		slot.BackgroundColor3 = COLOR_PANEL
 		slot.BackgroundTransparency = 0.45
 		slot.AutoButtonColor = false
@@ -759,15 +762,15 @@ local function buildWeaponBar(root: ScreenGui): ()
 		key.TextXAlignment = Enum.TextXAlignment.Left
 		key.TextColor3 = COLOR_MUTED
 
-		local name = makeLabel("Name", slot, UDim2.new(0.5, 0, 0.5, 2), UDim2.fromOffset(108, 20))
+		local name = makeLabel("Name", slot, UDim2.new(0.5, 0, 0.5, 2), UDim2.fromOffset(88, 20))
 		name.Text = WEAPON_SHORT_NAMES[weaponId] or weaponId
-		name.TextSize = 14
+		name.TextSize = 12
 
 		local underline = Instance.new("Frame")
 		underline.Name = "Accent"
 		underline.AnchorPoint = Vector2.new(0.5, 1)
 		underline.Position = UDim2.new(0.5, 0, 1, -4)
-		underline.Size = UDim2.fromOffset(84, 3)
+		underline.Size = UDim2.fromOffset(64, 3)
 		underline.BackgroundColor3 = config.tracerColor
 		underline.BorderSizePixel = 0
 		underline.BackgroundTransparency = 0.65
@@ -812,13 +815,20 @@ function HudService.init(): { fire: TextButton?, reload: TextButton? }
 	buildResultsPanel(gui)
 	buildScoreboard(gui)
 
-	ammoLabel = makeLabel("AmmoLabel", gui, UDim2.new(0.5, 0, 0.84, 0), UDim2.fromOffset(300, 30))
+	ammoLabel = makeLabel("AmmoLabel", gui, UDim2.new(0.5, 0, 0.80, 0), UDim2.fromOffset(300, 30))
 	-- TTK heritage: the magazine is hidden until inspected (R).
 	ammoLabel.Visible = false
 	buildWeaponBar(gui)
 
+	-- Special weapon hints (Sprint 7): keys 5 and 6 above the grenade hint.
+	local specialHint = makeLabel("SpecialHint", gui, UDim2.new(0.5, 0, 0.845, 0), UDim2.fromOffset(460, 20))
+	specialHint.Text = "5 · Raio Encolhedor   |   6 · Canhão Balão"
+	specialHint.TextSize = 13
+	specialHint.TextColor3 = COLOR_MUTED
+	specialHint.TextTransparency = 0.25
+
 	-- Grenade hint (Sprint 6): small, muted, above the weapon bar.
-	local grenadeHint = makeLabel("GrenadeHint", gui, UDim2.new(0.5, 0, 0.885, 0), UDim2.fromOffset(460, 20))
+	local grenadeHint = makeLabel("GrenadeHint", gui, UDim2.new(0.5, 0, 0.89, 0), UDim2.fromOffset(460, 20))
 	grenadeHint.Text = "G · Granada de chiclete arco-íris (recarga 4s)"
 	grenadeHint.TextSize = 13
 	grenadeHint.TextColor3 = COLOR_MUTED

@@ -1,5 +1,5 @@
 --!strict
--- WeaponVisuals — builds the four visual weapon Tools from parts (Sprint 5).
+-- WeaponVisuals — builds the six visual weapon Tools from parts (Sprint 5/7).
 --
 -- Shared module: the server creates one Tool per weapon in each player's
 -- Backpack (WeaponService); the client equips the selected one and reads the
@@ -21,7 +21,7 @@ local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("
 local WeaponVisuals = {}
 
 WeaponVisuals.MUZZLE_NAME = "Muzzle"
-WeaponVisuals.WEAPON_IDS = { "Corner", "BankShot", "Skipper", "Mirror" }
+WeaponVisuals.WEAPON_IDS = { "Corner", "BankShot", "Skipper", "Mirror", "ShrinkRay", "BalloonGun" }
 
 local COLOR_BODY = Color3.fromRGB(52, 56, 64)
 local COLOR_DARK = Color3.fromRGB(34, 36, 42)
@@ -105,6 +105,36 @@ local SPECS: { [string]: WeaponSpec } = {
 			{ name = "Stock", shape = "box", size = Vector3.new(0.4, 0.6, 1.4), cframe = CFrame.new(0, 0.1, -2.5), material = Enum.Material.SmoothPlastic, color = COLOR_DARK },
 		},
 		muzzle = CFrame.new(0, 0.25, 4.1),
+	},
+	ShrinkRay = {
+		-- Small sci-fi shrink ray: compact body + dish + glowing coil.
+		grip = CFrame.new(),
+		gripPos = Vector3.zero,
+		handleSize = Vector3.new(0.55, 1.3, 0.6),
+		handleCFrame = CFrame.new(0, -0.5, -0.4),
+		parts = {
+			{ name = "Body", shape = "box", size = Vector3.new(0.5, 0.6, 2.0), cframe = CFrame.new(0, 0.3, 0.1), material = Enum.Material.Metal, color = COLOR_BODY },
+			{ name = "Coil", shape = "cylinder", size = Vector3.new(0.32, 0.9, 0.32), cframe = barrel(0.16, 0.9, Vector3.new(0, 0.3, 0.8)), material = Enum.Material.Neon, color = COLOR_DARK },
+			{ name = "Dish", shape = "cylinder", size = Vector3.new(0.9, 0.12, 0.9), cframe = barrel(0.45, 0.12, Vector3.new(0, 0.3, 1.5)), material = Enum.Material.Metal, color = COLOR_METAL },
+			{ name = "Barrel", shape = "cylinder", size = Vector3.new(0.16, 0.8, 0.16), cframe = barrel(0.08, 0.8, Vector3.new(0, 0.3, 1.9)), material = Enum.Material.Metal, color = COLOR_METAL },
+			{ name = "Antenna", shape = "box", size = Vector3.new(0.06, 0.5, 0.06), cframe = CFrame.new(0.18, 0.8, 0.2), material = Enum.Material.Neon, color = COLOR_DARK },
+		},
+		muzzle = CFrame.new(0, 0.3, 2.35),
+	},
+	BalloonGun = {
+		-- Chunky balloon pump/blaster with a round tank.
+		grip = CFrame.new(),
+		gripPos = Vector3.zero,
+		handleSize = Vector3.new(0.6, 1.4, 0.7),
+		handleCFrame = CFrame.new(0, -0.5, -0.5),
+		parts = {
+			{ name = "Body", shape = "box", size = Vector3.new(0.7, 0.7, 2.0), cframe = CFrame.new(0, 0.25, 0.1), material = Enum.Material.SmoothPlastic, color = COLOR_BODY },
+			{ name = "Tank", shape = "cylinder", size = Vector3.new(0.9, 0.9, 0.9), cframe = CFrame.new(0, 0.55, -0.2), material = Enum.Material.Neon, color = COLOR_DARK },
+			{ name = "Barrel", shape = "cylinder", size = Vector3.new(0.38, 1.4, 0.38), cframe = barrel(0.19, 1.4, Vector3.new(0, 0.25, 1.6)), material = Enum.Material.Metal, color = COLOR_METAL },
+			{ name = "Nozzle", shape = "cylinder", size = Vector3.new(0.5, 0.2, 0.5), cframe = barrel(0.25, 0.2, Vector3.new(0, 0.25, 2.35)), material = Enum.Material.SmoothPlastic, color = COLOR_DARK },
+			{ name = "Pump", shape = "box", size = Vector3.new(0.5, 0.35, 0.9), cframe = CFrame.new(0, -0.1, 0.9), material = Enum.Material.SmoothPlastic, color = COLOR_DARK },
+		},
+		muzzle = CFrame.new(0, 0.25, 2.5),
 	},
 }
 

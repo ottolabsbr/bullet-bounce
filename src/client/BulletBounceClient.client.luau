@@ -38,8 +38,8 @@ local ammoSyncEvent = remotes:WaitForChild("AmmoSyncEvent")
 local damageEvent = remotes:WaitForChild("DamageEvent")
 local eliminationEvent = remotes:WaitForChild("EliminationEvent")
 
--- Weapon order matches HUD 1-4 keys.
-local WEAPON_ORDER = { "Corner", "BankShot", "Skipper", "Mirror" }
+-- Weapon order matches HUD 1-6 keys.
+local WEAPON_ORDER = { "Corner", "BankShot", "Skipper", "Mirror", "ShrinkRay", "BalloonGun" }
 local currentWeaponIndex = 1
 
 local function currentWeaponId(): string

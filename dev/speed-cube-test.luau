@@ -40,6 +40,17 @@ local function runSuite()
 	local serverFolder = ServerScriptService:WaitForChild("BulletBounce")
 	local SpeedCubeService = require(serverFolder:WaitForChild("SpeedCubeService"))
 	local LifecycleService = require(serverFolder:WaitForChild("LifecycleService"))
+	local MatchService = require(serverFolder:WaitForChild("MatchService"))
+
+	-- Keep Intermission -> Playing forceRespawnAll() out of timed boost checks.
+	local origScoreLimit = MatchService.getScoreLimit()
+	MatchService.setScoreLimit(999)
+	local phaseDeadline = os.clock() + 30
+	while MatchService.getPhase() ~= "Playing" and os.clock() < phaseDeadline do
+		MatchService.forceExpirePhase()
+		task.wait(0.5)
+	end
+	task.wait(1)
 
 	local results = {}
 	local passed = 0
@@ -293,6 +304,7 @@ local function runSuite()
 		check("living character ready for real 10s test", false)
 	end
 
+	MatchService.setScoreLimit(origScoreLimit)
 	return { passed = passed, failed = failed, results = results }
 end
 

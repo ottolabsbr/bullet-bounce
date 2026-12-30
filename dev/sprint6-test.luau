@@ -37,7 +37,18 @@ local function runSuite()
 	local WeaponConfig = require(bb.Modules:WaitForChild("WeaponConfig"))
 	local ArenaLayout = require(bb.Modules:WaitForChild("ArenaLayout"))
 	local GrenadeService = require(serverFolder:WaitForChild("GrenadeService"))
+	local MatchService = require(serverFolder:WaitForChild("MatchService"))
 	local TracerService = require(starterScripts.Modules:WaitForChild("TracerService"))
+
+	local origScoreLimit = MatchService.getScoreLimit()
+	-- Avoid Intermission -> Playing forceRespawnAll() swapping player.Character
+	-- in the middle of timed grenade/gum checks.
+	MatchService.setScoreLimit(999)
+	local phaseDeadline = os.clock() + 30
+	while MatchService.getPhase() ~= "Playing" and os.clock() < phaseDeadline do
+		MatchService.forceExpirePhase()
+		task.wait(0.5)
+	end
 
 	local results = {}
 	local passed = 0
@@ -127,9 +138,14 @@ local function runSuite()
 	-- =====================================================================
 	-- 3) GrenadeService.handleRequest — validation + real throw
 	-- =====================================================================
+	check("match phase is Playing before timed tests", MatchService.getPhase() == "Playing", {
+		phase = MatchService.getPhase(),
+	})
+
 	local player = Players:GetPlayers()[1]
 	if player ~= nil then
-		-- Wait for a living character.
+		-- Wait for enterPlaying's forceRespawnAll to settle into a living character.
+		task.wait(1)
 		local deadline = os.clock() + 10
 		while os.clock() < deadline do
 			local char = player.Character
@@ -250,6 +266,7 @@ local function runSuite()
 		TracerService.TRAIL_LENGTH > 0 and TracerService.BULLET_SIZE > 0 and TracerService.IMPACT_LIFE > 0
 	)
 
+	MatchService.setScoreLimit(origScoreLimit)
 	return { passed = passed, failed = failed, results = results }
 end
 

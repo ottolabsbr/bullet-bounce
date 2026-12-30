@@ -26,6 +26,12 @@ export type DamageHook = (attacker: Player, hit: Types.TargetHit, damage: number
 -- with the segment's bounce count so kills can be attributed to the last hit.
 ProjectileService.damageHook = nil :: DamageHook?
 
+export type StatusEffectHook = (attacker: Player, hit: Types.TargetHit, weaponId: string) -> ()
+
+-- Wired by ServerMain to StatusEffectService.onWeaponHit. Invoked AFTER
+-- TakeDamage only when the victim survived and is another player.
+ProjectileService.statusEffectHook = nil :: StatusEffectHook?
+
 -- Throttle rejection warnings per player so exploit spam cannot flood output.
 local WARN_THROTTLE_INTERVAL = 3
 local lastRejectionWarn: { [Player]: number } = {}
@@ -158,12 +164,22 @@ function ProjectileService.processShot(
 
 			hit.humanoid:TakeDamage(damage)
 
+			local victim = Players:GetPlayerFromCharacter(hit.character)
+			if hit.humanoid.Health > 0 and victim ~= nil and victim ~= player then
+				local statusHook = ProjectileService.statusEffectHook
+				if statusHook ~= nil then
+					local statusOk, statusErr = pcall(statusHook, player, hit, id)
+					if not statusOk then
+						warn("[BulletBounce] statusEffectHook failed:", statusErr)
+					end
+				end
+			end
+
 			if finalHit == nil then
 				finalHit = hit
 			end
 
 			-- Damage feedback to the victim's client (red edges + sound hook).
-			local victim = Players:GetPlayerFromCharacter(hit.character)
 			if victim ~= nil then
 				damageEvent:FireClient(victim, damage, player.Name)
 			end

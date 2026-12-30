@@ -1,6 +1,7 @@
 --!strict
--- WeaponConfig — the four launch weapons of Bullet Bounce.
--- Values come from .docs/documentacao-inicial.md (section 2.2).
+-- WeaponConfig — the six weapons of Bullet Bounce (four launch + two special).
+-- Launch values come from .docs/documentacao-inicial.md (section 2.2);
+-- ShrinkRay and BalloonGun are special effect weapons (Sprint 7).
 
 export type ConfigTable = {
 	name: string,
@@ -87,6 +88,34 @@ local WeaponConfig: { [string]: ConfigTable } = {
 		trailWidth0 = 0.04,
 		trailWidth1 = 0.18,
 		trailBrightness = 3,
+	},
+	ShrinkRay = {
+		name = "Raio Encolhedor",
+		baseDamage = 15,
+		fireRate = 1.4,
+		maxRicochets = 2,
+		magazineSize = 4,
+		projectileSpeed = 170,
+		range = 320,
+		tracerColor = Color3.fromRGB(120, 255, 120),
+		bulletSize = 0.14,
+		trailWidth0 = 0.03,
+		trailWidth1 = 0.14,
+		trailBrightness = 2,
+	},
+	BalloonGun = {
+		name = "Canhão Balão",
+		baseDamage = 10,
+		fireRate = 1.6,
+		maxRicochets = 1,
+		magazineSize = 3,
+		projectileSpeed = 130,
+		range = 260,
+		tracerColor = Color3.fromRGB(255, 150, 255),
+		bulletSize = 0.26,
+		trailWidth0 = 0.05,
+		trailWidth1 = 0.22,
+		trailBrightness = 2,
 	},
 }
 

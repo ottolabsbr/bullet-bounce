@@ -2,7 +2,7 @@
 -- Bullet Bounce — shared type definitions.
 -- This module is type-only: it returns an empty table at runtime.
 
-export type WeaponId = "Corner" | "BankShot" | "Skipper" | "Mirror"
+export type WeaponId = "Corner" | "BankShot" | "Skipper" | "Mirror" | "ShrinkRay" | "BalloonGun"
 
 export type WeaponConfigType = {
 	name: string,

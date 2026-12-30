@@ -7,7 +7,7 @@
 --   Fire         MouseLeftButton | ButtonR2   | on-screen button (touch)
 --   Reload       R               | DPadUp     | on-screen button (touch)
 --   Scoreboard   Tab (hold)      | ButtonSelect (hold)
---   Weapon1-4    One..Four       (keyboard direct select)
+--   Weapon1-6    One..Six        (keyboard direct select)
 --   PrevWeapon / NextWeapon      ButtonL1 / ButtonR1 (gamepad cycle)
 --
 -- Touch buttons are created by HudService and passed in via `touchButtons`
@@ -33,6 +33,8 @@ local WEAPON_KEYS = {
 	{ key = Enum.KeyCode.Two, index = 2 },
 	{ key = Enum.KeyCode.Three, index = 3 },
 	{ key = Enum.KeyCode.Four, index = 4 },
+	{ key = Enum.KeyCode.Five, index = 5 },
+	{ key = Enum.KeyCode.Six, index = 6 },
 }
 
 local function makeAction(context: Instance, name: string, actionType: Enum.InputActionType): InputAction

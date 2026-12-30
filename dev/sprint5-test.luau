@@ -146,7 +146,7 @@ local function runSuite()
 		builtCount += 1
 		tool:Destroy()
 	end
-	check("buildAll returns 4 tools", builtCount == 4, { count = builtCount })
+	check("buildAll returns 6 tools", builtCount == 6, { count = builtCount })
 
 	-- =====================================================================
 	-- 2) TracerService — polyline / pointAt / directionAt (trail math)
@@ -198,44 +198,80 @@ local function runSuite()
 	-- =====================================================================
 	local player = Players:GetPlayers()[1]
 	if player ~= nil then
-		WeaponService._ensureTools(player)
-		local backpack = player:FindFirstChildOfClass("Backpack")
+		-- WeaponVisualService may auto-equip one Tool into Character, so a
+		-- weapon Tool is owned whether it is in Backpack or equipped.
+		local function findOwnedTool(weaponId)
+			local backpack = player:FindFirstChildOfClass("Backpack")
+			local inBp = backpack ~= nil and backpack:FindFirstChild(weaponId) or nil
+			if inBp ~= nil and inBp:IsA("Tool") then
+				return inBp
+			end
+			local char = player.Character
+			local inChar = char ~= nil and char:FindFirstChild(weaponId) or nil
+			if inChar ~= nil and inChar:IsA("Tool") then
+				return inChar
+			end
+			return nil
+		end
 
-		local found = 0
-		local muzzlesOk = true
-		if backpack ~= nil then
+		local function countOwnedTools()
+			local total = 0
 			for weaponId in WeaponConfig do
-				local tool = backpack:FindFirstChild(weaponId :: string)
-				if tool ~= nil and tool:IsA("Tool") then
-					found += 1
-					if WeaponVisuals.getMuzzle(tool :: Tool) == nil then
-						muzzlesOk = false
+				if findOwnedTool(weaponId) ~= nil then
+					total += 1
+				end
+			end
+			return total
+		end
+
+		local function totalWeaponToolInstances()
+			local total = 0
+			local backpack = player:FindFirstChildOfClass("Backpack")
+			local char = player.Character
+			for _, container in { backpack, char } do
+				if container ~= nil then
+					for _, child in container:GetChildren() do
+						if child:IsA("Tool") and WeaponConfig[child.Name] ~= nil then
+							total += 1
+						end
 					end
 				end
 			end
+			return total
 		end
-		check("backpack receives 4 weapon tools", found == 4, { found = found })
+
+		local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+		if hum ~= nil then
+			hum:UnequipTools()
+		end
+		WeaponService._ensureTools(player)
+		local backpack = player:FindFirstChildOfClass("Backpack")
+
+		local found = countOwnedTools()
+		local muzzlesOk = true
+		for weaponId in WeaponConfig do
+			local tool = findOwnedTool(weaponId)
+			if tool ~= nil and WeaponVisuals.getMuzzle(tool :: Tool) == nil then
+				muzzlesOk = false
+			end
+		end
+		check("player owns all 6 weapon tools (Backpack or equipped)", found == 6 and backpack ~= nil, { found = found })
 		check("backpack tools have muzzles", muzzlesOk)
 
 		WeaponService._ensureTools(player)
-		local countAfterSecond = 0
-		if backpack ~= nil then
-			for weaponId in WeaponConfig do
-				if backpack:FindFirstChild(weaponId :: string) ~= nil then
-					countAfterSecond += 1
-				end
-			end
-		end
-		check("ensureTools is idempotent (no duplicates)", countAfterSecond == 4, { count = countAfterSecond })
+		check("ensureTools is idempotent (no duplicates)",
+			countOwnedTools() == 6 and totalWeaponToolInstances() == 6, {
+				owned = countOwnedTools(),
+				instances = totalWeaponToolInstances(),
+			})
 
-		if backpack ~= nil then
-			local victim = backpack:FindFirstChild("Corner")
-			if victim ~= nil then
-				victim:Destroy()
-			end
-			WeaponService._ensureTools(player)
-			check("ensureTools recreates a destroyed tool", backpack:FindFirstChild("Corner") ~= nil)
+		local victim = findOwnedTool("Corner")
+		if victim ~= nil then
+			victim:Destroy()
 		end
+		WeaponService._ensureTools(player)
+		check("ensureTools recreates a destroyed tool",
+			backpack ~= nil and backpack:FindFirstChild("Corner") ~= nil and countOwnedTools() == 6)
 	else
 		check("local player exists for backpack test", false, "no players in Play")
 	end
