@@ -93,7 +93,19 @@ local function fireCurrentWeapon(): ()
 	-- ~1-2 studs away). Falls back to the camera while the weapon Tool has
 	-- not replicated/equipped yet.
 	local origin = WeaponVisualService.getMuzzlePosition() or camera.CFrame.Position
-	local direction = camera.CFrame.LookVector
+	-- Converge on the reticle: raycast where the camera looks and aim the
+	-- muzzle at that point, so the bullet hits where the crosshair points
+	-- instead of travelling parallel to it (which landed shots right of it).
+	local rayParams = RaycastParams.new()
+	rayParams.FilterType = Enum.RaycastFilterType.Exclude
+	if player.Character ~= nil then
+		rayParams.FilterDescendantsInstances = { player.Character }
+	end
+	local camPos = camera.CFrame.Position
+	local camLook = camera.CFrame.LookVector
+	local aimHit = workspace:Raycast(camPos, camLook * 1000, rayParams)
+	local aimPoint = if aimHit ~= nil then aimHit.Position else camPos + camLook * 1000
+	local direction = (aimPoint - origin).Unit
 
 	TracerService.predict(currentWeaponId(), origin, direction)
 	WeaponVisualService.playMuzzleFlash()

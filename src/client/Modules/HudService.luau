@@ -283,7 +283,7 @@ local function buildTouchButtons(root: ScreenGui): ()
 	fire.Name = "TouchFire"
 	fire.AnchorPoint = Vector2.new(0.5, 0.5)
 	fire.Size = UDim2.fromOffset(110, 110)
-	fire.Position = UDim2.new(1, -90, 1, -110)
+	fire.Position = UDim2.new(1, -90, 1, -200)
 	fire.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
 	fire.BackgroundTransparency = 0.35
 	fire.Text = "FOGO"
@@ -299,7 +299,7 @@ local function buildTouchButtons(root: ScreenGui): ()
 	reload.Name = "TouchReload"
 	reload.AnchorPoint = Vector2.new(0.5, 0.5)
 	reload.Size = UDim2.fromOffset(70, 70)
-	reload.Position = UDim2.new(1, -90, 1, -220)
+	reload.Position = UDim2.new(1, -90, 1, -300)
 	reload.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
 	reload.BackgroundTransparency = 0.35
 	reload.Text = "PENTE"
@@ -315,7 +315,7 @@ local function buildTouchButtons(root: ScreenGui): ()
 	scoreboard.Name = "TouchScoreboard"
 	scoreboard.AnchorPoint = Vector2.new(0.5, 0.5)
 	scoreboard.Size = UDim2.fromOffset(70, 56)
-	scoreboard.Position = UDim2.new(1, -90, 1, -305)
+	scoreboard.Position = UDim2.new(1, -90, 1, -375)
 	scoreboard.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
 	scoreboard.BackgroundTransparency = 0.35
 	scoreboard.Text = "PLACAR"
