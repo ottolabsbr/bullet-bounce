@@ -61,6 +61,7 @@ local WeaponService = require(ServerScriptService.BulletBounce:WaitForChild("Wea
 local GrenadeService = require(ServerScriptService.BulletBounce:WaitForChild("GrenadeService"))
 local SpeedCubeService = require(ServerScriptService.BulletBounce:WaitForChild("SpeedCubeService"))
 local StatusEffectService = require(ServerScriptService.BulletBounce:WaitForChild("StatusEffectService"))
+local HealthCubeService = require(ServerScriptService.BulletBounce:WaitForChild("HealthCubeService"))
 
 -- Lifecycle first: disables CharacterAutoLoads before anyone joins/spawns.
 LifecycleService.init()
@@ -79,6 +80,8 @@ WeaponService.init()
 SpeedCubeService.init()
 -- Special weapon status effects: ShrinkRay (stompable) & BalloonGun (Sprint 7).
 StatusEffectService.init()
+-- Red floor health cubes: restore 25% health, respawn elsewhere (Sprint 8).
+HealthCubeService.init()
 
 -- 3) Player lifecycle: full magazines on join and on every spawn, cleanup on leave.
 local function onPlayerJoined(player: Player): ()
@@ -150,4 +153,5 @@ _G.BulletBounce = {
 	GrenadeService = GrenadeService,
 	SpeedCubeService = SpeedCubeService,
 	StatusEffectService = StatusEffectService,
+	HealthCubeService = HealthCubeService,
 }
