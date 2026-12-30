@@ -25,6 +25,7 @@ export type InputHandlers = {
 	onWeaponCycle: (delta: number) -> (),
 	onGrenade: (() -> ())?,
 	onScoreboard: ((pressed: boolean) -> ())?,
+	getFireRate: (() -> number)?,
 	touchButtons: { fire: TextButton?, reload: TextButton? }?,
 }
 
@@ -74,14 +75,45 @@ function InputService.init(handlers: InputHandlers): InputContext
 	context.Name = "PlayContext"
 	context.Priority = 1000
 
-	-- Fire ----------------------------------------------------------------
+	-- Fire (auto-fire while held) ----------------------------------------
 	local fire = makeAction(context, "Fire", Enum.InputActionType.Bool)
 	bindKeyCode(fire, Enum.KeyCode.MouseLeftButton) -- keyboard + mouse
 	bindKeyCode(fire, Enum.KeyCode.ButtonR2) -- gamepad trigger
 	if handlers.touchButtons then
 		bindUIButton(fire, handlers.touchButtons.fire)
 	end
-	fire.Pressed:Connect(handlers.onFire)
+
+	-- Holding fire keeps shooting at the weapon's cadence; releasing stops.
+	-- The server still validates and rate-limits every single shot.
+	local fireHeld = false
+	local fireLoopToken = 0
+	fire.Pressed:Connect(function()
+		handlers.onFire()
+		if fireHeld then
+			return
+		end
+		fireHeld = true
+		fireLoopToken += 1
+		local myToken = fireLoopToken
+		task.spawn(function()
+			while fireHeld and fireLoopToken == myToken do
+				local rate = 0.5
+				if handlers.getFireRate ~= nil then
+					local ok, r = pcall(handlers.getFireRate)
+					if ok and type(r) == "number" and r > 0.05 then
+						rate = r
+					end
+				end
+				task.wait(rate)
+				if fireHeld and fireLoopToken == myToken then
+					handlers.onFire()
+				end
+			end
+		end)
+	end)
+	fire.Released:Connect(function()
+		fireHeld = false
+	end)
 
 	-- Reload / magazine inspection ---------------------------------------
 	local reload = makeAction(context, "Reload", Enum.InputActionType.Bool)

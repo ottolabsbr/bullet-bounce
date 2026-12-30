@@ -152,6 +152,13 @@ InputService.init({
 	onWeaponSelected = selectWeapon,
 	onWeaponCycle = cycleWeapon,
 	onGrenade = throwGrenade,
+	getFireRate = function(): number
+		local config = WeaponConfig[currentWeaponId()]
+		if config ~= nil then
+			return config.fireRate
+		end
+		return 1
+	end,
 	onScoreboard = function(pressed: boolean)
 		HudService.setScoreboardHeld(pressed)
 	end,
@@ -267,6 +274,11 @@ ammoSyncEvent.OnClientEvent:Connect(function(weaponId: string, _ammo: number, is
 
 	if isInspect and type(_ammo) == "number" then
 		HudService.showAmmo(_ammo, weaponId, 2)
+	end
+
+	-- Reload warning: the current weapon's magazine is empty -> show; refilled -> hide.
+	if type(_ammo) == "number" and weaponId == currentWeaponId() then
+		HudService.setReloading(_ammo == 0)
 	end
 end)
 

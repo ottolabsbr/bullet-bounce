@@ -61,6 +61,7 @@ local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
 
 local ammoLabel: TextLabel? = nil
+local reloadLabel: TextLabel? = nil
 
 -- Weapon selection bar (Sprint 7): six visible slots, click/tap to select.
 local WEAPON_BAR_ORDER = { "Corner", "BankShot", "Skipper", "Mirror", "ShrinkRay", "BalloonGun" }
@@ -818,6 +819,15 @@ function HudService.init(): { fire: TextButton?, reload: TextButton? }
 	ammoLabel = makeLabel("AmmoLabel", gui, UDim2.new(0.5, 0, 0.80, 0), UDim2.fromOffset(300, 30))
 	-- TTK heritage: the magazine is hidden until inspected (R).
 	ammoLabel.Visible = false
+
+	-- Reload warning (Sprint 8): visible while the magazine is empty/reloading.
+	reloadLabel = makeLabel("ReloadLabel", gui, UDim2.new(0.5, 0, 0.62, 0), UDim2.fromOffset(360, 28))
+	reloadLabel.Text = "RECARREGANDO…"
+	reloadLabel.TextSize = 20
+	reloadLabel.Font = Enum.Font.GothamBold
+	reloadLabel.TextColor3 = Color3.fromRGB(255, 120, 90)
+	reloadLabel.Visible = false
+
 	buildWeaponBar(gui)
 
 	-- Special weapon hints (Sprint 7): keys 5 and 6 above the grenade hint.
@@ -861,6 +871,12 @@ end
 
 function HudService.getMatchState(): MatchState
 	return matchState
+end
+
+function HudService.setReloading(show: boolean): ()
+	if reloadLabel ~= nil then
+		reloadLabel.Visible = show
+	end
 end
 
 local function flashKillConfirm(text: string, color: Color3): ()
