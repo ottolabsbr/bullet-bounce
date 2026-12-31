@@ -1,6 +1,6 @@
 # Handoff de Sessão — Bullet Bounce
 
-**Data:** 31/12/2026 · **Branch:** `main` · **Último commit:** `350292a` (tudo pushado)
+**Data:** 31/12/2026 · **Branch:** `main` · **Último commit:** `bac3b49` (tudo pushado)
 
 > Onde paramos. Leia isto antes de continuar.
 
@@ -8,6 +8,7 @@
 
 | Commit | Entrega |
 |--------|---------|
+| `bac3b49` | **README no padrão do modelo `devtiagoabreu/pdmtextil`**: badges, Visão geral (tabela de sistemas), Funcionalidades (armas, granada, cubos, FFA, HUD/controles), Stack, Estrutura, Testes, Desenvolvimento, **Licença MIT — © 2026 Tiago de Abreu** e Créditos com badges GitHub/LinkedIn. |
 | `350292a` | **HUD limpo + botão de granada + Freeze**: removidos `SpecialHint`/`GrenadeHint` (textos atrás/acima da barra); barra com **7 botões** (1–6 armas + `G` Granada, `setGrenadeCallback` → `throwGrenade`), auto-scale para telas estreitas. `BalloonGun`/`Canhão Balão` → `FreezeGun`/**Freeze** (congela 5s: `WalkSpeed`/`JumpPower` 0, `LinearVelocity` Vector.zero em World, bloco de gelo + `Highlight`, vence sobre boost/goma; limpeza completa na expiração, troca e morte). Suite `dev/sprint7-weapons-test.luau` **45/45** + regressões **23/23** e **28/28**, console limpo. Place salvo no Team Create (v22). |
 
 ## Feito nas sessões anteriores (commitado + pushado)
@@ -24,7 +25,7 @@
 
 1. ~~Bug 2 — "arma em cima da outra"~~ — **resolvido em `350292a`**: era o texto de dicas do HUD (`SpecialHint`/`GrenadeHint`), não sobreposição de modelos. Não mexer em `WeaponVisualService.equipCurrent`.
 2. ~~Verificar os cubos vermelhos no Studio~~ — **concluído em `7870ac7`** (23/23 + regressão 28/28).
-3. **Tradução PT-BR** de TODOS os comentários (`src/`, `dev/`, `.docs/`) + crédito **"Tiago de Abreu"** como desenvolvedor no README. Passada grande e dedicada (`docs:`), após os bugs. Decisão: a partir daí, código novo já nasce com comentários em PT.
+3. **Tradução PT-BR** de TODOS os comentários (`src/`, `dev/`; `.docs/` já está em PT). O crédito **"Tiago de Abreu"** no README **já foi feito** (`bac3b49`, padrão do repo modelo `devtiagoabreu/pdmtextil`). Falta só a tradução dos ~913 comentários em inglês (fazer direto na sessão, sem subagentes — eles esbarraram no limite de uso). Decisão: a partir daí, código novo já nasce com comentários em PT.
 4. **Armas estilo Duke Nukem 3D** — overhaul visual (estética FPS anos 90: chunky/metálica; pistola, shotgun, chaingun, lança-granadas, lança-foguetes). Referência pesquisada: repo `GelimTH/roblox-studio-pro-skills` (skills de modelagem estilizada / `ProceduralModel` / `generate_mesh`).
 5. **Publicação ao vivo** das atualizações Sprint 6–8 (manual: Arquivo → Salvar na Roblox/Team Create) quando o usuário pedir.
 
