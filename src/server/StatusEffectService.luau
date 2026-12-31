@@ -5,9 +5,10 @@
 --     They take normal bullet damage (15), cannot be stomped by themselves,
 --     and DIE instantly when another living player stomps or bumps into them
 --     ("Stomp" pseudo-weapon, attributed to the stomper).
---   - BalloonGun ("Canhão Balão"): inflates the victim to 1.45x scale for 5s,
---     sets JumpPower = 0 and makes them float upward under a vertical-only
---     LinearVelocity, hovering below the ceiling with a balloon + highlight.
+--   - FreezeGun ("Freeze"): freezes the victim in place for 5s — WalkSpeed 0,
+--     JumpPower 0, zero-vector LinearVelocity + zeroed AssemblyLinearVelocity,
+--     wrapped in an inert ice block + icy highlight. Overrides speed boost and
+--     gum slow while active, then restores the previous movement state.
 --
 -- Coexistence with other WalkSpeed owners (never fights them):
 --   - SpeedCubeService boost (WalkSpeed = 72, attribute SpeedBoosted): wins
@@ -39,8 +40,8 @@ StatusEffectService.SHRINK_SCALE = 0.25
 StatusEffectService.SHRINK_DURATION = 6
 StatusEffectService.SHRINK_WALKSPEED_MULT = 0.8
 
-StatusEffectService.BALLOON_SCALE = 1.45
-StatusEffectService.BALLOON_DURATION = 5
+StatusEffectService.FREEZE_DURATION = 5
+StatusEffectService.FREEZE_WALKSPEED = 0
 
 export type DamageHook = (attacker: Player, hit: Types.TargetHit, damage: number, weaponId: string, bounces: number) -> ()
 StatusEffectService.damageHook = nil :: DamageHook?
@@ -58,7 +59,7 @@ type EffectRecord = {
 	character: Model,
 	humanoid: Humanoid,
 	root: BasePart,
-	kind: string, -- "shrink" | "balloon"
+	kind: string, -- "shrink" | "freeze"
 	weaponId: string,
 	scale: number,
 	baseWalkSpeed: number,
@@ -119,6 +120,10 @@ end
 
 local function desiredWalkSpeed(record: EffectRecord): number?
 	local humanoid = record.humanoid
+	-- Freeze always wins, even over a speed boost or gum slow.
+	if record.kind == "freeze" then
+		return StatusEffectService.FREEZE_WALKSPEED
+	end
 	if isBoostActive(record.player, record.character, humanoid) then
 		return nil -- boost owns WalkSpeed (72)
 	end
@@ -311,7 +316,7 @@ cleanupEffect = function(player: Player, record: EffectRecord)
 	-- Restore JumpPower, WalkSpeed and attributes only on the same living body.
 	if character.Parent ~= nil and humanoid.Parent ~= nil then
 		pcall(function()
-			if record.kind == "balloon" then
+			if record.kind == "freeze" then
 				humanoid.JumpPower = record.originalJumpPower
 			end
 		end)
@@ -324,99 +329,77 @@ cleanupEffect = function(player: Player, record: EffectRecord)
 		end)
 		pcall(function()
 			character:SetAttribute("Shrunk", false)
-			character:SetAttribute("Ballooned", false)
+			character:SetAttribute("Frozen", false)
 		end)
 	end
 end
 
-local function buildBalloonVisuals(record: EffectRecord)
+local function buildFreezeVisuals(record: EffectRecord)
 	local character = record.character
 	local root = record.root
+	local freezeColor = WeaponConfig.FreezeGun.tracerColor
 
-	local balloonColor = (WeaponConfig :: any).BalloonGun.tracerColor :: Color3
+	pcall(function()
+		root.AssemblyLinearVelocity = Vector3.zero
+	end)
 
 	local attachment = Instance.new("Attachment")
-	attachment.Name = "BalloonFloatAttachment"
+	attachment.Name = "FreezeAttachment"
 	attachment.Parent = root
 	record.instances[#record.instances + 1] = attachment
 
 	local velocity = Instance.new("LinearVelocity")
-	velocity.Name = "BalloonLinearVelocity"
+	velocity.Name = "FreezeLinearVelocity"
 	velocity.Attachment0 = attachment
 	velocity.RelativeTo = Enum.ActuatorRelativeTo.World
-	-- Line mode constrains ONLY the vertical axis so horizontal WASD movement
-	-- stays completely free and responsive.
-	velocity.VelocityConstraintMode = Enum.VelocityConstraintMode.Line
-	velocity.LineDirection = Vector3.new(0, 1, 0)
-	velocity.LineVelocity = 0
+	-- Vector mode with zero velocity pins the whole assembly in place, even
+	-- against knockback, without anchoring the root (Humanoid stays healthy).
+	velocity.VelocityConstraintMode = Enum.VelocityConstraintMode.Vector
+	velocity.VectorVelocity = Vector3.zero
 	velocity.MaxForce = math.max(50000, root.AssemblyMass * 8000)
 	velocity.Parent = root
 	record.instances[#record.instances + 1] = velocity
 
-	local head = character:FindFirstChild("Head")
-	if head ~= nil and head:IsA("BasePart") then
-		local bubble = Instance.new("Part")
-		bubble.Name = "BalloonBubble"
-		bubble.Shape = Enum.PartType.Ball
-		bubble.Size = Vector3.new(1.7, 1.7, 1.7)
-		bubble.Material = Enum.Material.Neon
-		bubble.Color = balloonColor
-		bubble.Transparency = 0.18
-		bubble.CanCollide = false
-		bubble.CanTouch = false
-		bubble.CanQuery = false
-		bubble.Massless = true
-		bubble.Anchored = false
-		bubble.Parent = character
+	local ice = Instance.new("Part")
+	ice.Name = "FreezeIceBlock"
+	ice.Size = Vector3.new(3.0, 5.2, 3.0)
+	ice.Material = Enum.Material.Ice
+	ice.Color = freezeColor
+	ice.Transparency = 0.55
+	ice.CanCollide = false
+	ice.CanTouch = false
+	ice.CanQuery = false
+	ice.Massless = true
+	ice.Anchored = false
+	ice.Parent = character
 
-		local weld = Instance.new("Weld")
-		weld.Name = "BalloonBubbleWeld"
-		weld.Part0 = head
-		weld.Part1 = bubble
-		weld.C0 = CFrame.new(1.45, 0.35, 0)
-		weld.Parent = bubble
+	local weld = Instance.new("WeldConstraint")
+	weld.Name = "FreezeIceWeld"
+	weld.Part0 = root
+	weld.Part1 = ice
+	weld.Parent = character
+	record.instances[#record.instances + 1] = weld
 
-		record.instances[#record.instances + 1] = bubble
-	end
+	record.instances[#record.instances + 1] = ice
 
 	local highlight = Instance.new("Highlight")
-	highlight.Name = "BalloonHighlight"
-	highlight.FillColor = balloonColor
+	highlight.Name = "FreezeHighlight"
+	highlight.FillColor = freezeColor
 	highlight.FillTransparency = 0.62
-	highlight.OutlineColor = Color3.fromRGB(255, 225, 250)
+	highlight.OutlineColor = Color3.fromRGB(225, 245, 255)
 	highlight.OutlineTransparency = 0.15
 	highlight.Parent = character
 	record.instances[#record.instances + 1] = highlight
-
-	-- Hover controller: raycasts ground and ceiling (only CanCollide geometry),
-	-- hovers ~5.8 studs above the floor, always below the ceiling, gentle bob.
-	local rayParams = RaycastParams.new()
-	rayParams.FilterType = Enum.RaycastFilterType.Exclude
-	rayParams.FilterDescendantsInstances = { character }
-	rayParams.RespectCanCollide = true
 
 	table.insert(record.connections, RunService.Heartbeat:Connect(function()
 		if record.cleaned or velocity.Parent == nil then
 			return
 		end
-		local now = os.clock()
-		local pos = root.Position
-		local groundResult = workspace:Raycast(pos, Vector3.new(0, -60, 0), rayParams)
-		local groundY = if groundResult ~= nil then groundResult.Position.Y else (pos.Y - 5.8)
-		local ceilingResult = workspace:Raycast(pos, Vector3.new(0, 40, 0), rayParams)
-		local ceilingY = if ceilingResult ~= nil then ceilingResult.Position.Y else (pos.Y + 20)
-
-		local bob = 0.22 * math.sin((now - record.startedAt) * 2.5)
-		local targetY = groundY + 5.5 + bob
-		local maxY = ceilingY - (root.Size.Y * 0.5 + 2.6)
-		if targetY > maxY then
-			targetY = math.max(groundY + 2.0, maxY)
-		end
-
-		local vy = math.clamp((targetY - pos.Y) * 2.5, -8, 8)
 		velocity.MaxForce = math.max(50000, root.AssemblyMass * 8000)
-		velocity.LineDirection = Vector3.new(0, 1, 0)
-		velocity.LineVelocity = vy
+		velocity.VectorVelocity = Vector3.zero
+		pcall(function()
+			root.AssemblyLinearVelocity = Vector3.zero
+		end)
 	end))
 end
 
@@ -477,10 +460,10 @@ applyEffect = function(player: Player, weaponId: string): boolean
 		kind = "shrink"
 		scale = StatusEffectService.SHRINK_SCALE
 		duration = StatusEffectService.SHRINK_DURATION
-	elseif weaponId == "BalloonGun" then
-		kind = "balloon"
-		scale = StatusEffectService.BALLOON_SCALE
-		duration = StatusEffectService.BALLOON_DURATION
+	elseif weaponId == "FreezeGun" then
+		kind = "freeze"
+		scale = 1 -- freeze encases the victim without changing their size
+		duration = StatusEffectService.FREEZE_DURATION
 	else
 		return false
 	end
@@ -527,9 +510,9 @@ applyEffect = function(player: Player, weaponId: string): boolean
 	activeEffects[player] = record
 
 	character:SetAttribute("Shrunk", kind == "shrink")
-	character:SetAttribute("Ballooned", kind == "balloon")
+	character:SetAttribute("Frozen", kind == "freeze")
 
-	if kind == "balloon" then
+	if kind == "freeze" then
 		humanoid.JumpPower = 0
 	end
 	applyEffectWalkSpeed(record)
@@ -569,7 +552,7 @@ applyEffect = function(player: Player, weaponId: string): boolean
 	if kind == "shrink" then
 		setupShrinkStomp(record)
 	else
-		buildBalloonVisuals(record)
+		buildFreezeVisuals(record)
 	end
 
 	task.delay(duration, function()
@@ -608,12 +591,12 @@ function StatusEffectService.init(): ()
 			cleanupEffect(player, record)
 		end
 		character:SetAttribute("Shrunk", false)
-		character:SetAttribute("Ballooned", false)
+		character:SetAttribute("Frozen", false)
 	end)
 end
 
 function StatusEffectService.onWeaponHit(attacker: any, hit: any, weaponId: any): boolean
-	if weaponId ~= "ShrinkRay" and weaponId ~= "BalloonGun" then
+	if weaponId ~= "ShrinkRay" and weaponId ~= "FreezeGun" then
 		return false
 	end
 	if typeof(attacker) ~= "Instance" or not attacker:IsA("Player") or attacker.Parent ~= Players then

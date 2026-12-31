@@ -4,8 +4,8 @@
 -- Elements:
 --   Crosshair      center; turns green when the aimed surface ricochets
 --   Ammo label     HIDDEN by default; magazine inspection (R) shows it 2s
---   Weapon label   weapon name + max ricochets, bottom center
 --   Damage edges   red screen edges flash when the local player is hit
+--   Weapon bar     6 weapon buttons + 1 grenade button, bottom center
 --   Touch buttons  FOGO / PENTE / PLACAR on-screen buttons (touch only)
 --   Match bar      phase + round timer (top center), winner in Results
 --   Kill feed      last 5 eliminations (top right), bounce tags included
@@ -52,7 +52,7 @@ local WEAPON_SHORT_NAMES: { [string]: string } = {
 	Skipper = "Skipper",
 	Mirror = "Mirror",
 	ShrinkRay = "Encolhedor",
-	BalloonGun = "Balão",
+	FreezeGun = "Freeze",
 	Grenade = "Granada",
 	Stomp = "Pisoteio",
 }
@@ -63,8 +63,11 @@ local camera = workspace.CurrentCamera
 local ammoLabel: TextLabel? = nil
 local reloadLabel: TextLabel? = nil
 
--- Weapon selection bar (Sprint 7): six visible slots, click/tap to select.
-local WEAPON_BAR_ORDER = { "Corner", "BankShot", "Skipper", "Mirror", "ShrinkRay", "BalloonGun" }
+-- Weapon bar (Sprint 9): 6 weapon slots + 1 grenade slot, click/tap to use.
+local WEAPON_BAR_ORDER = {
+	"Corner", "BankShot", "Skipper", "Mirror", "ShrinkRay", "FreezeGun", "Grenade",
+}
+local GRENADE_ACCENT = Color3.fromRGB(255, 120, 220)
 
 type WeaponBarSlot = {
 	weaponId: string,
@@ -77,6 +80,7 @@ type WeaponBarSlot = {
 
 local weaponBarSlots: { WeaponBarSlot } = {}
 local weaponSelectCallback: ((weaponId: string) -> ())? = nil
+local grenadeCallback: (() -> ())? = nil
 local currentBarWeapon = "Corner"
 
 local crosshairParts: { Frame }? = nil
@@ -708,7 +712,7 @@ local function refreshWeaponBar(): ()
 		slot.key.TextColor3 = if selected then COLOR_ACCENT else COLOR_MUTED
 		slot.name.Font = if selected then Enum.Font.GothamBold else Enum.Font.GothamMedium
 		slot.name.TextColor3 = if selected then COLOR_TEXT else COLOR_MUTED
-		slot.underline.BackgroundTransparency = if selected then 0 else 0.65
+		slot.underline.BackgroundTransparency = if selected or slot.weaponId == "Grenade" then 0 else 0.65
 
 		local target = if selected then 1.06 else 1
 		local tween = TweenService:Create(
@@ -730,20 +734,37 @@ local function buildWeaponBar(root: ScreenGui): ()
 	bar.BackgroundTransparency = 1
 	bar.Parent = root
 
+	-- Shrink the bar to fit narrow phone screens without wrapping or clipping.
+	local barScale = Instance.new("UIScale")
+	barScale.Parent = bar
+	local buttonWidth = 96
+	local buttonGap = 6
+	local fullWidth = #WEAPON_BAR_ORDER * buttonWidth + (#WEAPON_BAR_ORDER - 1) * buttonGap
+	local function updateBarScale(): ()
+		local viewportX = root.AbsoluteSize.X
+		if viewportX <= 0 then
+			return
+		end
+		barScale.Scale = math.min(1, (viewportX - 16) / fullWidth)
+	end
+	root:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateBarScale)
+	updateBarScale()
+
 	local layout = Instance.new("UIListLayout")
 	layout.FillDirection = Enum.FillDirection.Horizontal
 	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 	layout.VerticalAlignment = Enum.VerticalAlignment.Bottom
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
-	layout.Padding = UDim.new(0, 6)
+	layout.Padding = UDim.new(0, buttonGap)
 	layout.Parent = bar
 
 	for i, weaponId in WEAPON_BAR_ORDER do
 		local config = WeaponConfig[weaponId]
+		local isGrenade = weaponId == "Grenade"
 
 		local slot = Instance.new("TextButton")
 		slot.Name = "Slot" .. weaponId
-		slot.Size = UDim2.fromOffset(96, 48)
+		slot.Size = UDim2.fromOffset(buttonWidth, 48)
 		slot.BackgroundColor3 = COLOR_PANEL
 		slot.BackgroundTransparency = 0.45
 		slot.AutoButtonColor = false
@@ -757,7 +778,7 @@ local function buildWeaponBar(root: ScreenGui): ()
 
 		local key = makeLabel("Key", slot, UDim2.new(0, 14, 0, 12), UDim2.fromOffset(20, 18))
 		key.AnchorPoint = Vector2.new(0, 0)
-		key.Text = tostring(i)
+		key.Text = if isGrenade then "G" else tostring(i)
 		key.TextSize = 12
 		key.Font = Enum.Font.GothamBold
 		key.TextXAlignment = Enum.TextXAlignment.Left
@@ -772,14 +793,18 @@ local function buildWeaponBar(root: ScreenGui): ()
 		underline.AnchorPoint = Vector2.new(0.5, 1)
 		underline.Position = UDim2.new(0.5, 0, 1, -4)
 		underline.Size = UDim2.fromOffset(64, 3)
-		underline.BackgroundColor3 = config.tracerColor
+		underline.BackgroundColor3 = if isGrenade then GRENADE_ACCENT else config.tracerColor
 		underline.BorderSizePixel = 0
-		underline.BackgroundTransparency = 0.65
+		underline.BackgroundTransparency = if isGrenade then 0 else 0.65
 		underline.Parent = slot
 		addCorner(underline, 2)
 
 		slot.Activated:Connect(function()
-			if weaponSelectCallback ~= nil then
+			if isGrenade then
+				if grenadeCallback ~= nil then
+					grenadeCallback()
+				end
+			elseif weaponSelectCallback ~= nil then
 				weaponSelectCallback(weaponId)
 			end
 		end)
@@ -828,21 +853,8 @@ function HudService.init(): { fire: TextButton?, reload: TextButton? }
 	reloadLabel.TextColor3 = Color3.fromRGB(255, 120, 90)
 	reloadLabel.Visible = false
 
+	-- Only the clickable buttons (no extra weapon text behind the bar).
 	buildWeaponBar(gui)
-
-	-- Special weapon hints (Sprint 7): keys 5 and 6 above the grenade hint.
-	local specialHint = makeLabel("SpecialHint", gui, UDim2.new(0.5, 0, 0.845, 0), UDim2.fromOffset(460, 20))
-	specialHint.Text = "5 · Raio Encolhedor   |   6 · Canhão Balão"
-	specialHint.TextSize = 13
-	specialHint.TextColor3 = COLOR_MUTED
-	specialHint.TextTransparency = 0.25
-
-	-- Grenade hint (Sprint 6): small, muted, above the weapon bar.
-	local grenadeHint = makeLabel("GrenadeHint", gui, UDim2.new(0.5, 0, 0.89, 0), UDim2.fromOffset(460, 20))
-	grenadeHint.Text = "G · Granada de chiclete arco-íris (recarga 4s)"
-	grenadeHint.TextSize = 13
-	grenadeHint.TextColor3 = COLOR_MUTED
-	grenadeHint.TextTransparency = 0.3
 
 	startCrosshairTracker()
 	refreshMatchLoop()
@@ -1038,6 +1050,13 @@ end
 ]]
 function HudService.setWeaponSelectCallback(callback: (weaponId: string) -> ()): ()
 	weaponSelectCallback = callback
+end
+
+--[[
+	Wires the grenade slot in the bar to the same throw handler as G / ButtonX.
+]]
+function HudService.setGrenadeCallback(callback: () -> ()): ()
+	grenadeCallback = callback
 end
 
 function HudService.flashDamage(): ()

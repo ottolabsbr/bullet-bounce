@@ -21,7 +21,7 @@ local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("
 local WeaponVisuals = {}
 
 WeaponVisuals.MUZZLE_NAME = "Muzzle"
-WeaponVisuals.WEAPON_IDS = { "Corner", "BankShot", "Skipper", "Mirror", "ShrinkRay", "BalloonGun" }
+WeaponVisuals.WEAPON_IDS = { "Corner", "BankShot", "Skipper", "Mirror", "ShrinkRay", "FreezeGun" }
 
 local COLOR_BODY = Color3.fromRGB(52, 56, 64)
 local COLOR_DARK = Color3.fromRGB(34, 36, 42)
@@ -121,18 +121,18 @@ local SPECS: { [string]: WeaponSpec } = {
 		},
 		muzzle = CFrame.new(0, 0.3, 2.35),
 	},
-	BalloonGun = {
-		-- Chunky balloon pump/blaster with a round tank.
+	FreezeGun = {
+		-- Chunky cryo blaster with a glowing coolant canister and frost nozzle.
 		grip = CFrame.new(),
 		gripPos = Vector3.zero,
 		handleSize = Vector3.new(0.6, 1.4, 0.7),
 		handleCFrame = CFrame.new(0, -0.5, -0.5),
 		parts = {
 			{ name = "Body", shape = "box", size = Vector3.new(0.7, 0.7, 2.0), cframe = CFrame.new(0, 0.25, 0.1), material = Enum.Material.SmoothPlastic, color = COLOR_BODY },
-			{ name = "Tank", shape = "cylinder", size = Vector3.new(0.9, 0.9, 0.9), cframe = CFrame.new(0, 0.55, -0.2), material = Enum.Material.Neon, color = COLOR_DARK },
+			{ name = "CoolantTank", shape = "cylinder", size = Vector3.new(0.9, 0.9, 0.9), cframe = CFrame.new(0, 0.55, -0.2), material = Enum.Material.Neon, color = COLOR_DARK },
 			{ name = "Barrel", shape = "cylinder", size = Vector3.new(0.38, 1.4, 0.38), cframe = barrel(0.19, 1.4, Vector3.new(0, 0.25, 1.6)), material = Enum.Material.Metal, color = COLOR_METAL },
-			{ name = "Nozzle", shape = "cylinder", size = Vector3.new(0.5, 0.2, 0.5), cframe = barrel(0.25, 0.2, Vector3.new(0, 0.25, 2.35)), material = Enum.Material.SmoothPlastic, color = COLOR_DARK },
-			{ name = "Pump", shape = "box", size = Vector3.new(0.5, 0.35, 0.9), cframe = CFrame.new(0, -0.1, 0.9), material = Enum.Material.SmoothPlastic, color = COLOR_DARK },
+			{ name = "FrostNozzle", shape = "cylinder", size = Vector3.new(0.5, 0.2, 0.5), cframe = barrel(0.25, 0.2, Vector3.new(0, 0.25, 2.35)), material = Enum.Material.SmoothPlastic, color = COLOR_DARK },
+			{ name = "Valve", shape = "box", size = Vector3.new(0.5, 0.35, 0.9), cframe = CFrame.new(0, -0.1, 0.9), material = Enum.Material.SmoothPlastic, color = COLOR_DARK },
 		},
 		muzzle = CFrame.new(0, 0.25, 2.5),
 	},

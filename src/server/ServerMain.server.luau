@@ -67,7 +67,7 @@ local HealthCubeService = require(ServerScriptService.BulletBounce:WaitForChild(
 LifecycleService.init()
 ProjectileService.damageHook = MatchService.recordDamage
 ProjectileService.statusEffectHook = function(attacker: Player, hit: any, weaponId: string)
-	if weaponId == "ShrinkRay" or weaponId == "BalloonGun" then
+	if weaponId == "ShrinkRay" or weaponId == "FreezeGun" then
 		StatusEffectService.onWeaponHit(attacker, hit, weaponId)
 	end
 end
@@ -78,7 +78,7 @@ MatchService.init()
 WeaponService.init()
 -- Blue floor speed cubes: 10s speed boost + blue trail, respawn elsewhere (Sprint 6).
 SpeedCubeService.init()
--- Special weapon status effects: ShrinkRay (stompable) & BalloonGun (Sprint 7).
+-- Special weapon status effects: ShrinkRay (stompable) & FreezeGun (freeze).
 StatusEffectService.init()
 -- Red floor health cubes: restore 25% health, respawn elsewhere (Sprint 8).
 HealthCubeService.init()

@@ -38,8 +38,8 @@ local ammoSyncEvent = remotes:WaitForChild("AmmoSyncEvent")
 local damageEvent = remotes:WaitForChild("DamageEvent")
 local eliminationEvent = remotes:WaitForChild("EliminationEvent")
 
--- Weapon order matches HUD 1-6 keys.
-local WEAPON_ORDER = { "Corner", "BankShot", "Skipper", "Mirror", "ShrinkRay", "BalloonGun" }
+-- Weapon order matches HUD 1-6 keys (the grenade is a separate button).
+local WEAPON_ORDER = { "Corner", "BankShot", "Skipper", "Mirror", "ShrinkRay", "FreezeGun" }
 local currentWeaponIndex = 1
 
 local function currentWeaponId(): string
@@ -174,6 +174,7 @@ HudService.setWeaponSelectCallback(function(weaponId: string)
 		selectWeapon(index)
 	end
 end)
+HudService.setGrenadeCallback(throwGrenade)
 
 -- Match state replication via attributes on ReplicatedStorage.BulletBounce.
 local attrNames = MatchConfig.Attributes
@@ -287,4 +288,4 @@ damageEvent.OnClientEvent:Connect(function(_damage: number, _attacker: string)
 	HudService.flashDamage()
 end)
 
-print("[BulletBounce] client ready — M1 fire, R magazine, G grenade, 1-4/RMB/bar weapons, Tab placar")
+print("[BulletBounce] client ready — M1 fire, R magazine, G/bar grenade, 1-6/RMB/bar weapons, Tab placar")

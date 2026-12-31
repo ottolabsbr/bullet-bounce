@@ -1,4 +1,4 @@
--- Sprint 7 solo test: ShrinkRay (Raio Encolhedor) + BalloonGun (Canhão Balão).
+-- Sprint 7 solo test: ShrinkRay (Raio Encolhedor) + FreezeGun (Freeze).
 -- Must run as a real server Script (shares the server Luau VM and module cache
 -- with ServerMain — execute_luau's Server context is an isolated command VM).
 --
@@ -199,7 +199,7 @@ local function runSuite()
 			configCount += 1
 		end
 		local srCfg = WeaponConfig.ShrinkRay
-		local bgCfg = WeaponConfig.BalloonGun
+		local bgCfg = WeaponConfig.FreezeGun
 		check("WeaponConfig has 6 weapons (4 originals + 2 new)", configCount == 6
 			and WeaponConfig.Corner ~= nil and WeaponConfig.BankShot ~= nil
 			and WeaponConfig.Skipper ~= nil and WeaponConfig.Mirror ~= nil
@@ -211,15 +211,15 @@ local function runSuite()
 				and srCfg.bulletSize ~= nil and srCfg.trailWidth1 > srCfg.trailWidth0,
 			srCfg and { name = srCfg.name, dmg = srCfg.baseDamage, mag = srCfg.magazineSize })
 
-		check("BalloonGun config values and UTF-8 name",
-			bgCfg ~= nil and bgCfg.name == "Canhão Balão" and bgCfg.baseDamage == 10
+		check("FreezeGun config values and UTF-8 name",
+			bgCfg ~= nil and bgCfg.name == "Freeze" and bgCfg.baseDamage == 10
 				and bgCfg.fireRate == 1.6 and bgCfg.maxRicochets == 1 and bgCfg.magazineSize == 3
 				and bgCfg.bulletSize ~= nil and bgCfg.trailWidth1 > bgCfg.trailWidth0,
 			bgCfg and { name = bgCfg.name, dmg = bgCfg.baseDamage, mag = bgCfg.magazineSize })
 
 		check("WeaponVisuals.WEAPON_IDS lists the 6 weapons",
 			#WeaponVisuals.WEAPON_IDS == 6 and table.find(WeaponVisuals.WEAPON_IDS, "ShrinkRay") ~= nil
-				and table.find(WeaponVisuals.WEAPON_IDS, "BalloonGun") ~= nil,
+				and table.find(WeaponVisuals.WEAPON_IDS, "FreezeGun") ~= nil,
 			WeaponVisuals.WEAPON_IDS)
 
 		local built = WeaponVisuals.buildAll()
@@ -240,7 +240,7 @@ local function runSuite()
 				end
 			end
 		end
-		for _, id in { "ShrinkRay", "BalloonGun" } do
+		for _, id in { "ShrinkRay", "FreezeGun" } do
 			local tool = built[id]
 			local hasAccentNeon = false
 			if tool ~= nil then
@@ -266,7 +266,7 @@ local function runSuite()
 		end
 		check("buildAll returns 6 inert Tools with Handle and Muzzle",
 			builtCount == 6 and toolsStructOk, { count = builtCount })
-		check("ShrinkRay and BalloonGun have neon accents in tracerColor", neonAccentOk)
+		check("ShrinkRay and FreezeGun have neon accents in tracerColor", neonAccentOk)
 
 		hum:UnequipTools()
 		WeaponService._ensureTools(player)
@@ -280,13 +280,13 @@ local function runSuite()
 					bpTools += 1
 				end
 			end
-			bpHasBoth = backpack:FindFirstChild("ShrinkRay") ~= nil and backpack:FindFirstChild("BalloonGun") ~= nil
+			bpHasBoth = backpack:FindFirstChild("ShrinkRay") ~= nil and backpack:FindFirstChild("FreezeGun") ~= nil
 		end
 		AntiCheat.resetMagazines(player)
 		check("WeaponService._ensureTools puts all 6 weapon Tools in Backpack",
 			bpTools == 6 and bpHasBoth, { backpackTools = bpTools })
-		check("initial magazines are 4 (ShrinkRay) and 3 (BalloonGun)",
-			AntiCheat.getAmmo(player, "ShrinkRay") == 4 and AntiCheat.getAmmo(player, "BalloonGun") == 3)
+		check("initial magazines are 4 (ShrinkRay) and 3 (FreezeGun)",
+			AntiCheat.getAmmo(player, "ShrinkRay") == 4 and AntiCheat.getAmmo(player, "FreezeGun") == 3)
 
 		-- An equipped Tool lives in Character, not Backpack: ensureTools must
 		-- not build a second copy of it.
@@ -322,7 +322,7 @@ local function runSuite()
 		local rejectedWeapons = not StatusEffectService.onWeaponHit(player, selfHit, "Corner")
 			and not StatusEffectService.onWeaponHit(player, selfHit, "HackGun")
 			and not StatusEffectService.onWeaponHit(player, selfHit, "ShrinkRay") -- self-hit rejected
-			and not StatusEffectService.onWeaponHit(nil, selfHit, "BalloonGun")
+			and not StatusEffectService.onWeaponHit(nil, selfHit, "FreezeGun")
 			and not StatusEffectService.onWeaponHit(player, { character = char }, "ShrinkRay")
 		check("onWeaponHit rejects non-special weapons, invalid targets and self-hits",
 			rejectedWeapons and StatusEffectService._getEffectState(player) == nil
@@ -366,14 +366,14 @@ local function runSuite()
 
 		local origin2 = root.Position + Vector3.new(0, 0.4, 0)
 		local dir2 = (dummyPart.Position - origin2).Unit
-		local shotOk2 = ProjectileService.processShot(player, "BalloonGun", origin2, dir2)
+		local shotOk2 = ProjectileService.processShot(player, "FreezeGun", origin2, dir2)
 		local hpAfterBg = dummyHum.Health
-		local ammoAfterBg = AntiCheat.getAmmo(player, "BalloonGun")
+		local ammoAfterBg = AntiCheat.getAmmo(player, "FreezeGun")
 
 		check("ShrinkRay processShot hits dummy non-lethally (15 dmg) and consumes 1 ammo",
 			shotOk1 == true and ammoAfterSr == 3 and hpAfterSr < 200 and hpAfterSr >= 175,
 			{ ok = shotOk1, info = shotInfo1, hp = hpAfterSr, ammo = ammoAfterSr })
-		check("BalloonGun processShot hits dummy non-lethally (10 dmg) and consumes 1 ammo",
+		check("FreezeGun processShot hits dummy non-lethally (10 dmg) and consumes 1 ammo",
 			shotOk2 == true and ammoAfterBg == 2 and hpAfterBg < hpAfterSr and hpAfterBg >= 165,
 			{ ok = shotOk2, hpAfterSr = hpAfterSr, hpAfterBg = hpAfterBg, ammo = ammoAfterBg })
 		check("dummy (non-player) never receives status effect state",
@@ -395,7 +395,7 @@ local function runSuite()
 		local stShrink = StatusEffectService._getEffectState(player)
 		check("ShrinkRay applies: Shrunk attribute and shrink state",
 			appliedShrink == true and char:GetAttribute("Shrunk") == true
-				and char:GetAttribute("Ballooned") == false and stShrink ~= nil and stShrink.kind == "shrink"
+				and char:GetAttribute("Frozen") == false and stShrink ~= nil and stShrink.kind == "shrink"
 				and near(stShrink.remaining, 6, 0.5),
 			stShrink)
 		check("ShrinkRay sets all 4 scale NumberValues to 0.25 immediately",
@@ -549,7 +549,7 @@ local function runSuite()
 			near(hum.WalkSpeed, 16, 0.1) and allScalesAre(hum, 1), { ws = hum.WalkSpeed })
 
 		-- =================================================================
-		-- 8) BalloonGun effect: scale 1.45, float/hover under ceiling, expire
+		-- 8) FreezeGun effect: frozen in place, ice visuals, expire cleanly
 		-- =================================================================
 		StatusEffectService._clearForTest(player)
 		char, hum, root = ensureAliveAt(player, HOME_POS, 10)
@@ -557,92 +557,73 @@ local function runSuite()
 		hum.JumpPower = 50
 		hum.Health = hum.MaxHealth
 		task.wait(0.2)
-		local groundRootY = root.Position.Y
+		local frozenStart = root.Position
 
-		local appliedBalloon = StatusEffectService._applyForTest(player, "BalloonGun")
-		local balloonVisOk = true
-		local bubble = char:FindFirstChild("BalloonBubble")
-		if bubble == nil or not bubble:IsA("BasePart") or bubble.CanCollide or bubble.CanQuery or bubble.CanTouch then
-			balloonVisOk = false
-		end
-		if char:FindFirstChild("BalloonHighlight") == nil then
-			balloonVisOk = false
-		end
-		local att = root:FindFirstChild("BalloonFloatAttachment")
-		local lv = root:FindFirstChild("BalloonLinearVelocity")
+		local appliedFreeze = StatusEffectService._applyForTest(player, "FreezeGun")
+		local ice = char:FindFirstChild("FreezeIceBlock")
+		local iceVisOk = ice ~= nil and ice:IsA("BasePart")
+			and not ice.CanCollide and not ice.CanQuery and not ice.CanTouch
+			and char:FindFirstChild("FreezeHighlight") ~= nil
+			and char:FindFirstChild("FreezeIceWeld") ~= nil
+		local att = root:FindFirstChild("FreezeAttachment")
+		local lv = root:FindFirstChild("FreezeLinearVelocity")
 		local lvModeOk = att ~= nil and att:IsA("Attachment") and lv ~= nil and lv:IsA("LinearVelocity")
-			and lv.VelocityConstraintMode == Enum.VelocityConstraintMode.Line
+			and lv.VelocityConstraintMode == Enum.VelocityConstraintMode.Vector
+			and lv.VectorVelocity == Vector3.zero
 			and lv.RelativeTo == Enum.ActuatorRelativeTo.World
 
-		check("BalloonGun applies: Ballooned=true, scale 1.45, JumpPower=0, visuals inert",
-			appliedBalloon == true and char:GetAttribute("Ballooned") == true
-				and char:GetAttribute("Shrunk") == false and allScalesAre(hum, 1.45)
-				and hum.JumpPower == 0 and balloonVisOk,
-			{ jumpPower = hum.JumpPower, scale = getScale(hum, "BodyHeightScale"), visOk = balloonVisOk })
-		check("Balloon uses vertical-only Line LinearVelocity in World space", lvModeOk)
+		check("FreezeGun applies: Frozen=true, scale 1, WalkSpeed=0, JumpPower=0, inert ice visuals",
+			appliedFreeze == true and char:GetAttribute("Frozen") == true
+				and char:GetAttribute("Shrunk") == false and allScalesAre(hum, 1)
+				and hum.WalkSpeed == 0 and hum.JumpPower == 0 and iceVisOk,
+			{ ws = hum.WalkSpeed, jumpPower = hum.JumpPower, scale = getScale(hum, "BodyHeightScale"), visOk = iceVisOk })
+		check("Freeze uses zero-vector LinearVelocity in World space", lvModeOk)
 
-		local samples = {}
-		local maxHeadTopY = 0
-		for i = 1, 10 do
+		local maxDrift = 0
+		for _ = 1, 10 do
 			task.wait(0.25)
-			local y = root.Position.Y
-			samples[#samples + 1] = math.floor(y * 100) / 100
-			local head = char:FindFirstChild("Head")
-			if head ~= nil and head:IsA("BasePart") then
-				local headTop = head.Position.Y + head.Size.Y * 0.5
-				if headTop > maxHeadTopY then
-					maxHeadTopY = headTop
-				end
+			local drift = (root.Position - frozenStart).Magnitude
+			if drift > maxDrift then
+				maxDrift = drift
 			end
 		end
-		-- Last 6 samples (t = 1.25s..2.5s) should hover steadily off the ground.
-		local hoverMin = math.huge
-		local hoverMax = -math.huge
-		for i = 5, #samples do
-			hoverMin = math.min(hoverMin, samples[i])
-			hoverMax = math.max(hoverMax, samples[i])
-		end
-		check("Balloon floats upward off the ground and hovers (root Y > ground+1.2)",
-			hoverMin > groundRootY + 1.2 and hoverMax < 7.2,
-			{ groundRootY = groundRootY, hoverMin = hoverMin, hoverMax = hoverMax, samples = samples })
-		check("Balloon hover keeps head safely below ceiling (ceiling bottom Y=10)",
-			maxHeadTopY < 9.95, { maxHeadTopY = maxHeadTopY })
-		check("Balloon JumpPower stays 0 while floating", hum.JumpPower == 0)
+		check("Frozen victim stays pinned in place over 2.5s (drift < 0.4 studs)",
+			maxDrift < 0.4, { maxDrift = maxDrift })
+		check("Freeze WalkSpeed/JumpPower stay 0 while frozen", hum.WalkSpeed == 0 and hum.JumpPower == 0)
 
-		local balExpireDeadline = os.clock() + 6
-		while StatusEffectService._getEffectState(player) ~= nil and os.clock() < balExpireDeadline do
+		local frzExpireDeadline = os.clock() + 6
+		while StatusEffectService._getEffectState(player) ~= nil and os.clock() < frzExpireDeadline do
 			task.wait(0.2)
 		end
 		task.wait(0.15)
-		local cleanedBalloonInsts = countByName(char, "BalloonBubble") == 0
-			and countByName(char, "BalloonHighlight") == 0
-			and countByName(root, "BalloonFloatAttachment") == 0
-			and countByName(root, "BalloonLinearVelocity") == 0
-		check("Balloon expires after ~5s: state off, scale 1, JumpPower=50, no orphan instances",
-			StatusEffectService._getEffectState(player) == nil and char:GetAttribute("Ballooned") == false
-				and allScalesAre(hum, 1) and hum.JumpPower == 50 and cleanedBalloonInsts,
-			{ scale = getScale(hum, "BodyHeightScale"), jp = hum.JumpPower, clean = cleanedBalloonInsts })
-
-		task.wait(2.2)
-		check("after Balloon expires, player falls back to floor (root Y near 3.1)",
-			root.Position.Y < groundRootY + 0.8 and root.Position.Y > groundRootY - 0.8,
-			{ y = root.Position.Y, groundY = groundRootY })
+		local cleanedFreezeInsts = countByName(char, "FreezeIceBlock") == 0
+			and countByName(char, "FreezeHighlight") == 0
+			and countByName(char, "FreezeIceWeld") == 0
+			and countByName(root, "FreezeAttachment") == 0
+			and countByName(root, "FreezeLinearVelocity") == 0
+		check("Freeze expires after ~5s: state off, scale 1, WalkSpeed 16, JumpPower 50, no orphans",
+			StatusEffectService._getEffectState(player) == nil and char:GetAttribute("Frozen") == false
+				and allScalesAre(hum, 1) and near(hum.WalkSpeed, 16, 0.1) and hum.JumpPower == 50
+				and cleanedFreezeInsts,
+			{ ws = hum.WalkSpeed, jp = hum.JumpPower, clean = cleanedFreezeInsts })
 
 		-- =================================================================
 		-- 9) Swaps and re-application: no compounding, no leaks, exclusive attrs
 		-- =================================================================
-		StatusEffectService._applyForTest(player, "BalloonGun")
+		StatusEffectService._applyForTest(player, "FreezeGun")
 		task.wait(0.5)
 		StatusEffectService._applyForTest(player, "ShrinkRay")
 		task.wait(0.2)
-		local balloonLeftovers = countByName(char, "BalloonBubble") + countByName(char, "BalloonHighlight")
-			+ countByName(root, "BalloonLinearVelocity")
-		check("swap Balloon -> Shrink: balloon fully cleaned, scale 0.25, JumpPower restored",
+		local freezeLeftovers = countByName(char, "FreezeIceBlock") + countByName(char, "FreezeHighlight")
+			+ countByName(char, "FreezeIceWeld")
+			+ countByName(root, "FreezeAttachment") + countByName(root, "FreezeLinearVelocity")
+		check("swap Freeze -> Shrink: freeze fully cleaned, scale 0.25, JumpPower restored",
 			StatusEffectService._getEffectState(player) ~= nil
 				and StatusEffectService._getEffectState(player).kind == "shrink"
-				and char:GetAttribute("Shrunk") == true and char:GetAttribute("Ballooned") == false
-				and allScalesAre(hum, 0.25) and hum.JumpPower == 50 and balloonLeftovers == 0,
-			{ leftovers = balloonLeftovers, jp = hum.JumpPower, scale = getScale(hum, "BodyHeightScale") })
+				and char:GetAttribute("Shrunk") == true and char:GetAttribute("Frozen") == false
+				and allScalesAre(hum, 0.25) and hum.JumpPower == 50 and near(hum.WalkSpeed, 12.8, 0.15)
+				and freezeLeftovers == 0,
+			{ leftovers = freezeLeftovers, jp = hum.JumpPower, scale = getScale(hum, "BodyHeightScale"), ws = hum.WalkSpeed })
 
 		StatusEffectService._applyForTest(player, "ShrinkRay")
 		task.wait(0.15)
@@ -650,46 +631,47 @@ local function runSuite()
 			allScalesAre(hum, 0.25) and char:GetAttribute("Shrunk") == true
 				and StatusEffectService._getEffectState(player).kind == "shrink")
 
-		StatusEffectService._applyForTest(player, "BalloonGun")
+		StatusEffectService._applyForTest(player, "FreezeGun")
 		task.wait(0.25)
-		check("swap Shrink -> Balloon: exact 1.45 scale, 1 bubble/highlight/LV, Shrunk=false",
-			allScalesAre(hum, 1.45) and char:GetAttribute("Ballooned") == true
-				and char:GetAttribute("Shrunk") == false and hum.JumpPower == 0
-				and countByName(char, "BalloonBubble") == 1
-				and countByName(char, "BalloonHighlight") == 1
-				and countByName(root, "BalloonLinearVelocity") == 1,
-			{ scale = getScale(hum, "BodyHeightScale"), bubbles = countByName(char, "BalloonBubble") })
+		check("swap Shrink -> Freeze: scale 1, Frozen=true, WalkSpeed 0, 1 ice/highlight/weld/LV, Shrunk=false",
+			allScalesAre(hum, 1) and char:GetAttribute("Frozen") == true
+				and char:GetAttribute("Shrunk") == false and hum.JumpPower == 0 and hum.WalkSpeed == 0
+				and countByName(char, "FreezeIceBlock") == 1
+				and countByName(char, "FreezeHighlight") == 1
+				and countByName(char, "FreezeIceWeld") == 1
+				and countByName(root, "FreezeLinearVelocity") == 1,
+			{ ws = hum.WalkSpeed, scale = getScale(hum, "BodyHeightScale"), ice = countByName(char, "FreezeIceBlock") })
 
 		StatusEffectService._clearForTest(player)
 		task.wait(0.15)
-		check("_clearForTest on Balloon restores scale 1, JumpPower 50, WalkSpeed 16, attributes",
+		check("_clearForTest on Freeze restores scale 1, JumpPower 50, WalkSpeed 16, attributes",
 			StatusEffectService._getEffectState(player) == nil and allScalesAre(hum, 1)
 				and hum.JumpPower == 50 and near(hum.WalkSpeed, 16, 0.1)
-				and char:GetAttribute("Ballooned") == false and char:GetAttribute("Shrunk") == false
-				and countByName(char, "BalloonBubble") == 0)
+				and char:GetAttribute("Frozen") == false and char:GetAttribute("Shrunk") == false
+				and countByName(char, "FreezeIceBlock") == 0)
 
 		-- =================================================================
-		-- 10) Death cleanup (Balloon and Shrink) and clean respawn
+		-- 10) Death cleanup (Freeze and Shrink) and clean respawn
 		-- =================================================================
-		StatusEffectService._applyForTest(player, "BalloonGun")
+		StatusEffectService._applyForTest(player, "FreezeGun")
 		task.wait(0.4)
-		local oldCharBalloon = player.Character
+		local oldCharFreeze = player.Character
 		hum:TakeDamage(999)
 		task.wait(0.35)
-		local balloonCleanOnDeath = StatusEffectService._getEffectState(player) == nil
-		if oldCharBalloon ~= nil and oldCharBalloon.Parent ~= nil then
-			balloonCleanOnDeath = balloonCleanOnDeath
-				and countByName(oldCharBalloon, "BalloonBubble") == 0
-				and countByName(oldCharBalloon, "BalloonHighlight") == 0
+		local freezeCleanOnDeath = StatusEffectService._getEffectState(player) == nil
+		if oldCharFreeze ~= nil and oldCharFreeze.Parent ~= nil then
+			freezeCleanOnDeath = freezeCleanOnDeath
+				and countByName(oldCharFreeze, "FreezeIceBlock") == 0
+				and countByName(oldCharFreeze, "FreezeHighlight") == 0
 		end
-		check("death while Ballooned cleans effect and destroys all balloon instances", balloonCleanOnDeath)
+		check("death while Frozen cleans effect and destroys all ice instances", freezeCleanOnDeath)
 
 		char, hum, root = ensureAliveAt(player, HOME_POS, 15)
-		assert(hum ~= nil and root ~= nil and char ~= nil, "respawn after balloon death failed")
+		assert(hum ~= nil and root ~= nil and char ~= nil, "respawn after freeze death failed")
 		task.wait(0.2)
-		check("fresh spawn after Balloon death has scale 1, Shrunk/Ballooned false, WS 16, JP 50",
+		check("fresh spawn after Freeze death has scale 1, Shrunk/Frozen false, WS 16, JP 50",
 			allScalesAre(hum, 1) and char:GetAttribute("Shrunk") ~= true
-				and char:GetAttribute("Ballooned") ~= true and near(hum.WalkSpeed, 16, 0.1)
+				and char:GetAttribute("Frozen") ~= true and near(hum.WalkSpeed, 16, 0.1)
 				and hum.JumpPower == 50 and hum.Health > 0,
 			{ ws = hum.WalkSpeed, jp = hum.JumpPower, hip = hum.HipHeight })
 

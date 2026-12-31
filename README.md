@@ -10,15 +10,16 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 
 ## Status
 
-**Sprint 8 — Cubos vermelhos de vida (implementado e verificado no Studio: 23/23 + regressão 28/28)**
+**Sprint 8 — Cubos vermelhos de vida + HUD limpo e Freeze (verificado no Studio: 45/45 + 23/23 + 28/28)**
 
+- [x] **HUD e Freeze**: barra de armas com **só os 7 botões** (sem textos de dica atrás/acima), incluindo **Granada** clicável (`G`); `Canhão Balão` renomeado para **Freeze** (congela o alvo no lugar por 5s com bloco de gelo, `WalkSpeed`/`JumpPower` zerados e `LinearVelocity` travada, restaurando tudo ao expirar). Suite `dev/sprint7-weapons-test.luau` **45/45**, regressões **23/23** e **28/28**, console limpo.
 - [x] Sprint 8 (`HealthCubeService` + `LifecycleService.authorizeHeal`):
   - **4 cubos vermelhos neon** menores que os azuis, inertes (`CanCollide/CanQuery/CanTouch = false` — balística intacta), espalhados pelo chão das três pistas sem sobrepor os cubos azuis.
   - Encostar num cubo **cura 25% do `MaxHealth`** (teto no máximo); quem já está com vida cheia **não consome** o cubo. Efeito visual de cura (flash + faíscas).
   - Após consumido, o cubo **reaparece em outro lugar** após 10s. Tudo autoritativo no servidor.
   - **Correção do anti-regen**: `LifecycleService` revertia qualquer aumento de `Health`, incluindo a cura; agora `authorizeHeal` autoriza exatamente a cura dos cubos e o clamp continua bloqueando aumentos não autorizados.
   - Testes em Solo Play: **23/23** (`dev/health-cube-test.luau`) e **28/28** (`dev/speed-cube-test.luau`, regressão dos cubos azuis), console limpo.
-- [x] Sprint 7 — ShrinkRay (Raio Encolhedor) + BalloonGun (Canhão Balão) + `StatusEffectService`, 6 armas (teclas `1`–`6`), suite focada 17/17.
+- [x] Sprint 7 — ShrinkRay (Raio Encolhedor) + FreezeGun (Freeze) + `StatusEffectService`, 6 armas (teclas `1`–`6`), suite focada 45/45.
 
 **Sprint 6 — Atmosfera, granada de chiclete e cubos de velocidade (implementado e testado: 32/32 + 28/28)**
 
@@ -52,7 +53,7 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 | Fases | Intermission 10s → Playing 6 min → Results 12s |
 | Vida / escudo | 100 HP, **sem regen**, sem `ForceField` / escudo de spawn |
 | Respawn | 3s após a morte, em `SpawnLocation` seguro distante de inimigos vivos |
-| Armas | `Corner`, `BankShot`, `Skipper`, `Mirror` — todas desbloqueadas (teclas `1`–`4`) |
+| Armas | `Corner`, `BankShot`, `Skipper`, `Mirror`, `Encolhedor`, `Freeze` — todas desbloqueadas (teclas `1`–`6`) |
 | Vitória | 25 abates (`SCORE_LIMIT`) na hora, ou maior `Kills` ao fim dos 6 min (`Empate` / `Sem vencedor` se ≤ 0) |
 | Crédito de abate | último atacante nos últimos 8s (exceto auto-dano); K/D só pontua em `Playing` |
 
@@ -61,11 +62,11 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 | Ação | Teclado / Mouse | Gamepad / Touch |
 |------|-----------------|-----------------|
 | Atirar | Botão esquerdo (a bala sai do cano da arma) | `RT` / botão na tela |
-| Granada de chiclete arco-íris | `G` | `ButtonX` |
+| Granada de chiclete arco-íris | `G` ou botão **Granada** na barra | `ButtonX` |
 | Cubo de velocidade azul | passar por cima (automático, 10s de boost) | passar por cima |
 | Cubo de vida vermelho | passar por cima (cura 25% do máx, só se ferido) | passar por cima |
 | Inspecionar munição (mostra por 2s) | `R` | `DPadUp` / botão de recarga |
-| Selecionar arma | `1` `2` `3` `4` ou clicar na barra do HUD | `LB` / `RB` ciclam |
+| Selecionar arma | `1`–`6` ou clicar na barra do HUD | `LB` / `RB` ciclam |
 | Trocar arma (cliclo) | **Botão direito** | `LB` / `RB` |
 | Placar K/D (segurar) | `Tab` | `ButtonSelect` |
 
@@ -87,6 +88,7 @@ src/
 │   ├── ProjectileService.luau    simulação autoritativa de tiros
 │   ├── WeaponService.luau        arma visual no Backpack a cada spawn
 │   ├── GrenadeService.luau       granadas de chiclete arco-íris (física, slow/coating, dano)
+│   ├── StatusEffectService.luau  Raio Encolhedor e Freeze (autoritativo, limpeza na morte)
 │   ├── SpeedCubeService.luau     cubos azuis de velocidade no chão (10s, rastro, respawn)
 │   ├── HealthCubeService.luau    cubos vermelhos de vida (cura 25%, teto, respawn)
 │   └── AntiCheat.luau            validação server-side (cadência por arma, vivo)
