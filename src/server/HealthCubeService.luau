@@ -1,24 +1,27 @@
 --!strict
--- HealthCubeService — red floor health cubes (Sprint 8).
+-- HealthCubeService — os cubos VERMELHOS de vida no chão (Sprint 8).
+-- São os "curativos", como os cogumelos de vida de um jogo de plataforma:
+-- encostar recupera vida.
 --
--- Direct companion to SpeedCubeService (the blue speed cubes): same pickup
--- model, but smaller, red, and instead of a speed boost it RESTORES health.
+-- 🎓 Irmão direto do SpeedCubeService (os cubos azuis de velocidade): mesmo
+-- modelo de coleta, mas menor, vermelho, e em vez de boost de velocidade ele
+-- RESTAURA a vida.
 --
--- Rules:
---   - Several small red cubes sit on the arena floor (CUBE_COUNT).
---   - A player who touches/picks up an active cube recovers
---     HEAL_FRACTION (25%) of their MaxHealth, capped at MaxHealth. The heal
---     goes through LifecycleService.authorizeHeal: the server's anti-regen
---     clamp would otherwise revert any upward Health change.
---   - A player already at full health does NOT consume the cube, so cubes are
---     always left on the ground for whoever still needs healing.
---   - After being collected, the cube is hidden and REAPPEARS at a DIFFERENT
---     floor spot after RESPAWN_DELAY seconds.
+-- Regras:
+--   - Vários cubos vermelhos pequenos ficam no chão da arena (CUBE_COUNT).
+--   - Um jogador que encosta/pega um cubo ativo recupera HEAL_FRACTION (25%)
+--     do seu MaxHealth, limitado ao MaxHealth. A cura passa por
+--     LifecycleService.authorizeHeal: o clamp anti-regen do servidor reverteria
+--     qualquer mudança de Health para cima sem essa autorização.
+--   - Um jogador já com a vida cheia NÃO consome o cubo, então os cubos sempre
+--     ficam no chão para quem ainda precisa de cura.
+--   - Após ser coletado, o cubo fica escondido e REAPARECE em um lugar DIFERENTE
+--     do chão após RESPAWN_DELAY segundos.
 --
--- Ballistics & physics safety (identical to the blue cubes):
---   Cubes are Anchored and CanCollide=false, CanQuery=false, CanTouch=false.
---   They never block movement, never change raycasts/ricochets and never fire
---   physics touch events; pickup uses server-side overlap queries.
+-- 🎓 Segurança da balística e da física (idêntica aos cubos azuis):
+--   Os cubos são Anchored e têm CanCollide=false, CanQuery=false, CanTouch=false.
+--   Nunca bloqueiam o movimento, nunca mudam raycasts/ricochetes e nunca disparam
+--   eventos de toque de física; a coleta usa consultas de sobreposição no servidor.
 
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
@@ -28,21 +31,22 @@ local LifecycleService = require(script.Parent:WaitForChild("LifecycleService"))
 local HealthCubeService = {}
 
 HealthCubeService.CUBE_COUNT = 4
-HealthCubeService.CUBE_SIZE = Vector3.new(1.4, 1.4, 1.4) -- smaller than the 2-stud blue cubes
+HealthCubeService.CUBE_SIZE = Vector3.new(1.4, 1.4, 1.4) -- menor que os cubos azuis de 2 studs
 HealthCubeService.CUBE_Y = 0.9
-HealthCubeService.HEAL_FRACTION = 0.25 -- restores 25% of MaxHealth
-HealthCubeService.RESPAWN_DELAY = 10 -- seconds until a collected cube reappears elsewhere
+HealthCubeService.HEAL_FRACTION = 0.25 -- restaura 25% do MaxHealth
+HealthCubeService.RESPAWN_DELAY = 10 -- segundos até um cubo coletado reaparecer em outro lugar
 HealthCubeService.FOLDER_NAME = "HealthCubes"
 
 local CUBE_COLOR = Color3.fromRGB(255, 55, 55)
 local SPARK_COLOR = Color3.fromRGB(255, 170, 170)
 
--- Hand-picked floor positions in the 3 lanes (floor top is y = 0), clear of
--- dividers (x = +-16), absorb traps, ricochet panels, corner panels and spawns.
--- Shared safe-spot list with the blue cubes; isSpotClear additionally avoids
--- spots currently occupied by a blue cube so the two sets never stack.
+-- Posições de chão escolhidas à mão nas 3 pistas (o topo do chão é y = 0),
+-- longe de divisórias (x = +-16), armadilhas de absorb, painéis de ricochete,
+-- painéis de canto e spawns. Lista de lugares seguros compartilhada com os cubos
+-- azuis; isSpotClear adicionalmente evita lugares atualmente ocupados por um cubo
+-- azul, para que os dois conjuntos nunca se empilhem.
 local SPAWN_SPOTS: { Vector2 } = {
-	-- Interior lane (x in [-46, -20])
+	-- Pista interna (x em [-46, -20])
 	Vector2.new(-26, -24),
 	Vector2.new(-26, 0),
 	Vector2.new(-26, 24),
@@ -54,7 +58,7 @@ local SPAWN_SPOTS: { Vector2 } = {
 	Vector2.new(-42, 8),
 	Vector2.new(-38, 30),
 	Vector2.new(-28, -32),
-	-- Middle lane (x in [-12, 12])
+	-- Pista do meio (x em [-12, 12])
 	Vector2.new(-11, -12),
 	Vector2.new(11, -12),
 	Vector2.new(-11, 26),
@@ -63,7 +67,7 @@ local SPAWN_SPOTS: { Vector2 } = {
 	Vector2.new(11, -26),
 	Vector2.new(0, -16),
 	Vector2.new(-11, 38),
-	-- Exterior lane (x in [20, 46])
+	-- Pista externa (x em [20, 46])
 	Vector2.new(26, -24),
 	Vector2.new(26, 0),
 	Vector2.new(26, 14),
@@ -102,8 +106,9 @@ local function isSpotTaken(spotIndex: number, ignoreCubeIndex: number): boolean
 	return false
 end
 
--- True when the spot is inside a wall/crate/panel/spawn pad OR already used by
--- a blue speed cube (so red and blue cubes never stack on the same tile).
+-- Verdadeiro quando o lugar está dentro de uma parede/caixote/painel/pad de
+-- spawn OU já está sendo usado por um cubo azul de velocidade (para que os cubos
+-- vermelho e azul nunca se empilhem na mesma peça).
 local function isSpotClear(spotIndex: number): boolean
 	local pos = positionForSpot(spotIndex)
 	local boxSize = Vector3.new(
@@ -130,13 +135,13 @@ local function isSpotClear(spotIndex: number): boolean
 		if p:IsA("SpawnLocation") then
 			return false
 		end
-		-- Floor top is y = 0; any solid geometry above ankle height blocks the spot.
+		-- O topo do chão é y = 0; qualquer geometria sólida acima da altura do tornozelo bloqueia o lugar.
 		if p.CanCollide and (p.Position.Y + p.Size.Y / 2) > 0.2 then
 			return false
 		end
 	end
 
-	-- Avoid stacking on a blue speed cube (separate service/folder).
+	-- Evite empilhar em cima de um cubo azul de velocidade (serviço/pasta separada).
 	local speedFolder = Workspace:FindFirstChild("SpeedCubes")
 	if speedFolder ~= nil then
 		for _, sc in speedFolder:GetChildren() do
@@ -144,7 +149,7 @@ local function isSpotClear(spotIndex: number): boolean
 				local dx = sc.Position.X - pos.X
 				local dy = sc.Position.Y - pos.Y
 				local dz = sc.Position.Z - pos.Z
-				if (dx * dx + dy * dy + dz * dz) < 6.25 then -- within 2.5 studs
+				if (dx * dx + dy * dy + dz * dz) < 6.25 then -- dentro de 2.5 studs
 					return false
 				end
 			end
@@ -154,7 +159,7 @@ local function isSpotClear(spotIndex: number): boolean
 	return true
 end
 
--- Picks a random spot different from excludeSpotIndex and not used by another active cube.
+-- Escolhe um lugar aleatório diferente de excludeSpotIndex e não usado por outro cubo ativo.
 local function pickFreeSpot(excludeSpotIndex: number, cubeIndex: number): number
 	local candidates: { number } = {}
 	for i = 1, #SPAWN_SPOTS do
@@ -163,7 +168,7 @@ local function pickFreeSpot(excludeSpotIndex: number, cubeIndex: number): number
 		end
 	end
 	if #candidates == 0 then
-		-- Fallback: allow any spot that is not the previous one.
+		-- Reserva: aceite qualquer lugar que não seja o anterior.
 		for i = 1, #SPAWN_SPOTS do
 			if i ~= excludeSpotIndex then
 				candidates[#candidates + 1] = i
@@ -184,7 +189,7 @@ local function setCubeActive(entry: CubeEntry, active: boolean, newSpotIndex: nu
 	entry.sparkles.Enabled = active
 end
 
--- Brief red flash + sparkles on the healed player as pickup feedback.
+-- Um flash vermelho breve + faíscas no jogador curado, como feedback da coleta.
 local function spawnHealFeedback(character: Model): ()
 	local objects: { Instance } = {}
 
@@ -223,8 +228,8 @@ local function spawnHealFeedback(character: Model): ()
 	end)
 end
 
--- Heals the player, hides the cube and schedules its reappearance elsewhere.
--- Returns false (and leaves the cube untouched) when the player is at full health.
+-- Cura o jogador, esconde o cubo e agenda seu reaparecimento em outro lugar.
+-- Devolve false (e deixa o cubo intacto) quando o jogador está com a vida cheia.
 local function healFromCube(player: Player, entry: CubeEntry): boolean
 	local character = player.Character
 	if character == nil or character.Parent == nil then
@@ -234,7 +239,7 @@ local function healFromCube(player: Player, entry: CubeEntry): boolean
 	if humanoid == nil or humanoid.Health <= 0 then
 		return false
 	end
-	-- Full-health players leave the cube on the ground for others.
+	-- Jogadores com a vida cheia deixam o cubo no chão para os outros.
 	if humanoid.Health >= humanoid.MaxHealth then
 		return false
 	end
@@ -243,8 +248,8 @@ local function healFromCube(player: Player, entry: CubeEntry): boolean
 
 	local healAmount = humanoid.MaxHealth * HealthCubeService.HEAL_FRACTION
 	local newHealth = math.min(humanoid.MaxHealth, humanoid.Health + healAmount)
-	-- LifecycleService clamps upward Health changes (no-regen rule): authorize
-	-- this exact heal so the cube actually restores health (Sprint 8 bug).
+	-- O LifecycleService trava mudanças de Health para cima (regra do sem-regen):
+	-- autorize ESTA cura exata para que o cubo realmente restaure a vida (bug do Sprint 8).
 	LifecycleService.authorizeHeal(humanoid, newHealth)
 	humanoid.Health = newHealth
 
@@ -274,7 +279,7 @@ local function tryCollectAtPosition(entry: CubeEntry): ()
 	overlap.FilterDescendantsInstances = { entry.part }
 	overlap.MaxParts = 32
 
-	-- Slightly generous pickup box around the (smaller) cube on the floor.
+	-- Caixa de coleta levemente generosa em volta do cubo (menor) no chão.
 	local boxSize = Vector3.new(
 		HealthCubeService.CUBE_SIZE.X + 1,
 		HealthCubeService.CUBE_SIZE.Y + 2,
@@ -293,7 +298,7 @@ local function tryCollectAtPosition(entry: CubeEntry): ()
 			local player = Players:GetPlayerFromCharacter(character)
 			if player ~= nil and humanoid ~= nil and humanoid.Health > 0 and not seen[player] then
 				seen[player] = true
-				-- Full-health players leave cubes on the ground for others.
+				-- Jogadores com a vida cheia deixam os cubos no chão para os outros.
 				if humanoid.Health < humanoid.MaxHealth then
 					if healFromCube(player, entry) then
 						return
@@ -313,7 +318,7 @@ local function buildCube(parent: Instance, index: number, spotIndex: number): Cu
 	part.Color = CUBE_COLOR
 	part.TopSurface = Enum.SurfaceType.Smooth
 	part.BottomSurface = Enum.SurfaceType.Smooth
-	-- Never affect movement or bullet trajectories.
+	-- Nunca afete o movimento nem as trajetórias das balas.
 	part.CanCollide = false
 	part.CanQuery = false
 	part.CanTouch = false
@@ -375,7 +380,7 @@ function HealthCubeService.init(): ()
 	local usedSpots: { [number]: boolean } = {}
 	local count = math.min(HealthCubeService.CUBE_COUNT, #SPAWN_SPOTS)
 	for i = 1, count do
-		-- Randomize initial layout without duplicates.
+		-- Aleatorize o layout inicial sem duplicatas.
 		local candidates: { number } = {}
 		for s = 1, #SPAWN_SPOTS do
 			if not usedSpots[s] and isSpotClear(s) then
@@ -394,7 +399,7 @@ function HealthCubeService.init(): ()
 		cubes[i] = buildCube(folder :: Folder, i, spotIndex)
 	end
 
-	-- Server-side pickup loop (reliable even at very high WalkSpeed).
+	-- Loop de coleta no servidor (confiável mesmo com WalkSpeed muito alto).
 	task.spawn(function()
 		while initialized do
 			for _, entry in cubes do
@@ -407,7 +412,7 @@ function HealthCubeService.init(): ()
 	end)
 end
 
--- ======================== TEST HELPERS ========================
+-- ======================== AJUDANTES DE TESTE ========================
 
 function HealthCubeService._getActiveCubeCount(): number
 	local n = 0
@@ -435,8 +440,8 @@ function HealthCubeService._getCubePart(index: number): Part?
 	return entry.part
 end
 
--- Collects the cube at cubeIndex for the player (heals if not at full health).
--- Returns true when the cube was consumed.
+-- Coleta o cubo em cubeIndex para o jogador (cura se não estiver com a vida cheia).
+-- Devolve true quando o cubo foi consumido.
 function HealthCubeService._collectForTest(player: Player, cubeIndex: number): boolean
 	local entry = cubes[cubeIndex]
 	if entry == nil or not entry.active then

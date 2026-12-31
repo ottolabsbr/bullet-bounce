@@ -1,25 +1,29 @@
 --!strict
--- StatusEffectService — server-authoritative status effects for the two
--- special weapons (Sprint 7):
---   - ShrinkRay ("Raio Encolhedor"): shrinks the victim to 0.25x scale for 6s.
---     They take normal bullet damage (15), cannot be stomped by themselves,
---     and DIE instantly when another living player stomps or bumps into them
---     ("Stomp" pseudo-weapon, attributed to the stomper).
---   - FreezeGun ("Freeze"): freezes the victim in place for 5s — WalkSpeed 0,
---     JumpPower 0, zero-vector LinearVelocity + zeroed AssemblyLinearVelocity,
---     wrapped in an inert ice block + icy highlight. Overrides speed boost and
---     gum slow while active, then restores the previous movement state.
+-- StatusEffectService — os "feitiços" autoritativos no servidor das duas armas
+-- especiais (Sprint 7). É quem aplica e desmancha efeitos que mudam o corpo.
 --
--- Coexistence with other WalkSpeed owners (never fights them):
---   - SpeedCubeService boost (WalkSpeed = 72, attribute SpeedBoosted): wins
---     while active; when the boost ends, shrink reasserts its speed.
---   - GrenadeService gum slow: wins while gumSlow is active; when gum expires
---     (restoreWalkSpeed clears gumSlow BEFORE writing WalkSpeed), our
---     WalkSpeed listener reasserts the shrink speed immediately.
+-- 🎓 Dois efeitos:
+--   - ShrinkRay ("Raio Encolhedor"): encolhe a vítima para escala 0.25x por 6s.
+--     Ela leva dano de bala normal (15), não pode ser pisada por si mesma, e
+--     MORRE na hora quando outro jogador vivo a pisa ou encosta nela (pseudo-
+--     arma "Stomp", creditada a quem pisou).
+--   - FreezeGun ("Freeze"): congela a vítima no lugar por 5s — WalkSpeed 0,
+--     JumpPower 0, LinearVelocity de vetor zero + AssemblyLinearVelocity zerado,
+--     envolvida num bloco de gelo inerte + brilho gelado. Sobrepõe o boost de
+--     velocidade e o lentidão do chiclete enquanto ativo, e depois devolve o
+--     estado de movimento anterior.
 --
--- Mutual exclusion: one effect per player in `activeEffects`. Re-applying or
--- swapping cleans the previous effect first, so scales never compound and
--- visual/constraint instances never leak or duplicate.
+-- 🎓 Convivência com os outros "donos" do WalkSpeed (nunca briga com eles):
+--   - Boost do SpeedCubeService (WalkSpeed = 72, atributo SpeedBoosted): vence
+--     enquanto ativo; quando o boost acaba, o encolhimento reassume a velocidade.
+--   - Lentidão do chiclete do GrenadeService: vence enquanto gumSlow estiver
+--     ativo; quando o chiclete expira (restoreWalkSpeed limpa o gumSlow ANTES de
+--     escrever o WalkSpeed), nosso ouvinte de WalkSpeed reassome a velocidade do
+--     encolhimento na hora.
+--
+-- 🎓 Exclusão mútua: UM efeito por jogador em `activeEffects`. Reaplicar ou
+-- trocar limpa o efeito anterior primeiro, para que as escalas nunca se
+-- multipliquem e as instâncias visuais/restrições nunca vazem nem dupliquem.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -100,8 +104,8 @@ local function isBoostActive(player: Player, character: Model, humanoid: Humanoi
 	if SpeedCubeService.isBoosted(player) then
 		return true
 	end
-	-- SpeedCubeService sets WalkSpeed = 72 BEFORE setting the attribute and
-	-- BEFORE populating activeBoosts; never overwrite that handoff frame.
+	-- O SpeedCubeService define WalkSpeed = 72 ANTES de definir o atributo e
+	-- ANTES de preencher activeBoosts; nunca sobrescreva esse frame de passagem.
 	if humanoid.WalkSpeed >= SpeedCubeService.BOOST_WALKSPEED then
 		return true
 	end
@@ -120,15 +124,15 @@ end
 
 local function desiredWalkSpeed(record: EffectRecord): number?
 	local humanoid = record.humanoid
-	-- Freeze always wins, even over a speed boost or gum slow.
+	-- O Freeze sempre vence, até sobre um boost de velocidade ou lentidão do chiclete.
 	if record.kind == "freeze" then
 		return StatusEffectService.FREEZE_WALKSPEED
 	end
 	if isBoostActive(record.player, record.character, humanoid) then
-		return nil -- boost owns WalkSpeed (72)
+		return nil -- o boost é o dono do WalkSpeed (72)
 	end
 	if GrenadeService._getGumState(record.player).slowed then
-		return nil -- gum slow owns WalkSpeed until it expires
+		return nil -- a lentidão do chiclete é a dona do WalkSpeed até expirar
 	end
 	if record.kind == "shrink" then
 		return record.baseWalkSpeed * StatusEffectService.SHRINK_WALKSPEED_MULT
@@ -224,9 +228,9 @@ local function canStomp(
 	local victimFeetY = vRoot.Position.Y - vRoot.Size.Y * 0.5 - vHum.HipHeight
 	local victimTopY = vRoot.Position.Y + vRoot.Size.Y * 0.5 + vHum.HipHeight
 
-	-- Feet-based vertical window: stomper's feet cannot be deep below the
-	-- victim's feet nor way above their head. Covers stomping from above
-	-- (feet on victim's head) and bumping on the same floor ("encostar").
+	-- Janela vertical baseada nos PÉS: os pés de quem pisa não podem estar bem
+	-- abaixo dos pés da vítima nem muito acima da cabeça dela. Cobre pisar de
+	-- cima (pés na cabeça da vítima) e encostar no mesmo chão ("encostar").
 	return stomperFeetY >= victimFeetY - 0.4 and stomperFeetY <= victimTopY + 2.5
 end
 
@@ -239,7 +243,7 @@ tryStomp = function(victimPlayer: Player, victimChar: Model, stomperPlayer: Play
 	if record == nil then
 		return false
 	end
-	record.stomped = true -- guard against double Touched/Heartbeat in same frame
+	record.stomped = true -- protection against double Touched/Heartbeat in the same frame
 
 	local victimHum = victimChar:FindFirstChildOfClass("Humanoid")
 	local victimRoot = getRoot(victimChar)
@@ -255,8 +259,8 @@ tryStomp = function(victimPlayer: Player, victimChar: Model, stomperPlayer: Play
 		instance = victimRoot,
 	}
 
-	-- Record attribution BEFORE dealing lethal damage so MatchService.onPlayerDied
-	-- sees "Stomp" by stomperPlayer in lastDamage.
+	-- Registre a atribuição ANTES de causar o dano letal, para que o
+	-- MatchService.onPlayerDied veja "Stomp" por stomperPlayer em lastDamage.
 	if stomperPlayer ~= nil then
 		local hook = StatusEffectService.damageHook
 		if hook ~= nil then
@@ -280,7 +284,7 @@ cleanupEffect = function(player: Player, record: EffectRecord)
 		activeEffects[player] = nil
 	end
 
-	-- Disconnect BEFORE restoring properties so our own listeners do not run.
+	-- Desconecte ANTES de restaurar as propriedades, para que nossos próprios ouvintes não rodem.
 	for _, conn in record.connections do
 		pcall(function()
 			conn:Disconnect()
@@ -300,7 +304,7 @@ cleanupEffect = function(player: Player, record: EffectRecord)
 	local character = record.character
 	local humanoid = record.humanoid
 
-	-- Restore scales (NumberValues).
+	-- Restaure as escalas (NumberValues).
 	for _, entry in record.scaleEntries do
 		pcall(function()
 			if entry.created then
@@ -313,7 +317,7 @@ cleanupEffect = function(player: Player, record: EffectRecord)
 		end)
 	end
 
-	-- Restore JumpPower, WalkSpeed and attributes only on the same living body.
+	-- Restaure JumpPower, WalkSpeed e atributos apenas no mesmo corpo vivo.
 	if character.Parent ~= nil and humanoid.Parent ~= nil then
 		pcall(function()
 			if record.kind == "freeze" then
@@ -352,8 +356,8 @@ local function buildFreezeVisuals(record: EffectRecord)
 	velocity.Name = "FreezeLinearVelocity"
 	velocity.Attachment0 = attachment
 	velocity.RelativeTo = Enum.ActuatorRelativeTo.World
-	-- Vector mode with zero velocity pins the whole assembly in place, even
-	-- against knockback, without anchoring the root (Humanoid stays healthy).
+	-- O modo Vector com velocidade zero prega o assembly inteiro no lugar, até
+	-- contra knockback, sem ancorar a raiz (o Humanoid continua saudável).
 	velocity.VelocityConstraintMode = Enum.VelocityConstraintMode.Vector
 	velocity.VectorVelocity = Vector3.zero
 	velocity.MaxForce = math.max(50000, root.AssemblyMass * 8000)
@@ -407,7 +411,7 @@ local function setupShrinkStomp(record: EffectRecord)
 	local player = record.player
 	local character = record.character
 
-	-- Touched on body parts (geometry is re-validated by canStomp).
+	-- Touched nas partes do corpo (a geometria é revalidada por canStomp).
 	local function connectPart(inst: Instance)
 		if inst:IsA("BasePart") and inst.CanTouch then
 			table.insert(record.connections, inst.Touched:Connect(function(otherPart: BasePart)
@@ -430,8 +434,8 @@ local function setupShrinkStomp(record: EffectRecord)
 		connectPart(inst)
 	end
 
-	-- Proximity check on Heartbeat catches stomps from above even when tiny
-	-- parts do not register a collision Touched event.
+	-- A checagem de proximidade no Heartbeat captura pisões de cima mesmo quando
+	-- partes miúdas não registram um evento Touched de colisão.
 	local lastScan = 0
 	table.insert(record.connections, RunService.Heartbeat:Connect(function()
 		if record.cleaned or record.stomped then
@@ -462,7 +466,7 @@ applyEffect = function(player: Player, weaponId: string): boolean
 		duration = StatusEffectService.SHRINK_DURATION
 	elseif weaponId == "FreezeGun" then
 		kind = "freeze"
-		scale = 1 -- freeze encases the victim without changing their size
+		scale = 1 -- o freeze envolve a vítima sem mudar o tamanho dela
 		duration = StatusEffectService.FREEZE_DURATION
 	else
 		return false
@@ -478,8 +482,8 @@ applyEffect = function(player: Player, weaponId: string): boolean
 		return false
 	end
 
-	-- Clean any previous effect first: restores original scales before the new
-	-- snapshot so re-applying never compounds scale or WalkSpeed.
+	-- Limpe qualquer efeito anterior primeiro: restaure as escalas originais
+	-- antes do novo snapshot, para que reaplicar nunca multiplique escala nem WalkSpeed.
 	local existing = activeEffects[player]
 	if existing ~= nil then
 		cleanupEffect(player, existing)
@@ -517,7 +521,7 @@ applyEffect = function(player: Player, weaponId: string): boolean
 	end
 	applyEffectWalkSpeed(record)
 
-	-- External WalkSpeed changes (boost end, gum expire/apply, round resets).
+	-- Mudanças externas de WalkSpeed (fim do boost, chiclete expira/aplica, reset de rodada).
 	table.insert(record.connections, humanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
 		if record.cleaned or record.updatingWalkSpeed then
 			return
@@ -532,7 +536,7 @@ applyEffect = function(player: Player, weaponId: string): boolean
 		applyEffectWalkSpeed(record)
 	end))
 
-	-- Periodic safety net (e.g. spawn scripts resetting WalkSpeed silently).
+	-- Rede de segurança periódica (ex.: scripts de spawn resetando o WalkSpeed em silêncio).
 	table.insert(record.connections, RunService.Heartbeat:Connect(function()
 		if record.cleaned then
 			return
@@ -540,8 +544,8 @@ applyEffect = function(player: Player, weaponId: string): boolean
 		applyEffectWalkSpeed(record)
 	end))
 
-	-- Lifecycle cleanup: death (Humanoid.Died + LifecycleService), character
-	-- destruction, player leaving.
+	-- Limpeza do ciclo de vida: morte (Humanoid.Died + LifecycleService),
+	-- destruição do personagem, jogador saindo.
 	table.insert(record.connections, humanoid.Died:Connect(function()
 		cleanupEffect(player, record)
 	end))
@@ -585,7 +589,7 @@ function StatusEffectService.init(): ()
 	end)
 
 	LifecycleService.addCharacterSpawnedListener(function(player: Player, character: Model)
-		-- New body: clear stale state and make sure default attributes are clean.
+		-- Corpo novo: limpe o estado velho e garanta que os atributos padrão estão limpos.
 		local record = activeEffects[player]
 		if record ~= nil then
 			cleanupEffect(player, record)
@@ -634,7 +638,7 @@ function StatusEffectService.onWeaponHit(attacker: any, hit: any, weaponId: any)
 	return applyEffect(victim, weaponId)
 end
 
--- ======================== TEST HELPERS ========================
+-- ======================== AJUDANTES DE TESTE ========================
 
 function StatusEffectService._applyForTest(player: Player, weaponId: string): boolean
 	return applyEffect(player, weaponId)

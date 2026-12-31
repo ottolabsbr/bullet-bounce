@@ -1,21 +1,24 @@
 --!strict
--- SpeedCubeService — blue floor speed cubes (Sprint 6.3).
+-- SpeedCubeService — os cubos AZUIS de velocidade no chão (Sprint 6.3).
+-- São os "power-ups de velocidade", como os cogumelos de aceleração de um jogo
+-- de corrida: encostar dá um turbo temporário.
 --
--- Rules:
---   - Several blue cubes sit on the arena floor (CUBE_COUNT).
---   - A player who touches/picks up an active cube gets VERY fast
---     (WalkSpeed = BOOST_WALKSPEED) for BOOST_DURATION (10s) and leaves a
---     bright blue trail behind them.
---   - While a cube's effect is active on its collector, that cube stays
---     hidden. When the effect ends (after 10s, or early if the player dies
---     or leaves), the cube REAPPEARS at a DIFFERENT floor spot.
---   - A player who already has an active boost cannot consume another cube
---     (1 cube <-> 1 active boost), so cubes always come back.
+-- 🎓 Regras:
+--   - Vários cubos azuis ficam no chão da arena (CUBE_COUNT).
+--   - Um jogador que encosta/pega um cubo ativo fica MUITO rápido
+--     (WalkSpeed = BOOST_WALKSPEED) por BOOST_DURATION (10s) e deixa um rastro
+--     azul brillante para trás.
+--   - Enquanto o efeito de um cubo está ativo em quem o pegou, o cubo fica
+--     escondido. Quando o efeito acaba (após 10s, ou antes se o jogador morre
+--     ou sai), o cubo REAPARECE em um lugar DIFERENTE do chão.
+--   - Um jogador que já tem boost ativo não pode consumir outro cubo
+--     (1 cubo <-> 1 boost ativo), então os cubos sempre voltam.
 --
--- Ballistics & physics safety:
---   Cubes are Anchored and CanCollide=false, CanQuery=false, CanTouch=false.
---   They never block movement, never change raycasts/ricochets and never
---   fire physics touch events; pickup uses server-side overlap queries.
+-- 🎓 Segurança da balística e da física:
+--   Os cubos são Anchored e têm CanCollide=false, CanQuery=false, CanTouch=false.
+--   Eles nunca bloqueiam o movimento, nunca mudam raycasts/ricochetes e nunca
+--   disparam eventos de toque de física; a coleta usa consultas de sobreposição
+--   (overlap) no servidor.
 
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
@@ -29,7 +32,7 @@ SpeedCubeService.CUBE_SIZE = Vector3.new(2, 2, 2)
 SpeedCubeService.CUBE_Y = 1.2
 SpeedCubeService.BOOST_DURATION = 10
 SpeedCubeService.BASE_WALKSPEED = 16
-SpeedCubeService.BOOST_WALKSPEED = 72 -- 4.5x default WalkSpeed
+SpeedCubeService.BOOST_WALKSPEED = 72 -- 4.5x o WalkSpeed padrão
 SpeedCubeService.TRAIL_LIFETIME = 0.7
 SpeedCubeService.FOLDER_NAME = "SpeedCubes"
 
@@ -39,10 +42,11 @@ local TRAIL_COLOR = ColorSequence.new({
 	ColorSequenceKeypoint.new(1, Color3.fromRGB(20, 100, 255)),
 })
 
--- Hand-picked floor positions in the 3 lanes (floor top is y = 0), clear of
--- dividers (x = +-16), absorb traps, ricochet panels, corner panels and spawns.
+-- Posições de chão escolhidas à mão nas 3 pistas (o topo do chão é y = 0),
+-- longe de divisórias (x = +-16), armadilhas de absorb, painéis de ricochete,
+-- painéis de canto e spawns.
 local SPAWN_SPOTS: { Vector2 } = {
-	-- Interior lane (x in [-46, -20])
+	-- Pista interna (x em [-46, -20])
 	Vector2.new(-26, -24),
 	Vector2.new(-26, 0),
 	Vector2.new(-26, 24),
@@ -54,7 +58,7 @@ local SPAWN_SPOTS: { Vector2 } = {
 	Vector2.new(-42, 8),
 	Vector2.new(-38, 30),
 	Vector2.new(-28, -32),
-	-- Middle lane (x in [-12, 12])
+	-- Pista do meio (x em [-12, 12])
 	Vector2.new(-11, -12),
 	Vector2.new(11, -12),
 	Vector2.new(-11, 26),
@@ -63,7 +67,7 @@ local SPAWN_SPOTS: { Vector2 } = {
 	Vector2.new(11, -26),
 	Vector2.new(0, -16),
 	Vector2.new(-11, 38),
-	-- Exterior lane (x in [20, 46])
+	-- Pista externa (x em [20, 46])
 	Vector2.new(26, -24),
 	Vector2.new(26, 0),
 	Vector2.new(26, 14),
@@ -113,7 +117,8 @@ local function isSpotTaken(spotIndex: number, ignoreCubeIndex: number): boolean
 	return false
 end
 
--- Ensures a spot is not inside a wall, crate, ricochet panel or spawn pad.
+-- Garante que um lugar não está dentro de uma parede, caixote, painel de
+-- ricochete ou pad de spawn.
 local function isSpotClear(spotIndex: number): boolean
 	local pos = positionForSpot(spotIndex)
 	local boxSize = Vector3.new(
@@ -140,7 +145,7 @@ local function isSpotClear(spotIndex: number): boolean
 		if p:IsA("SpawnLocation") then
 			return false
 		end
-		-- Floor top is y = 0; any solid geometry above ankle height blocks the spot.
+		-- O topo do chão é y = 0; qualquer geometria sólida acima da altura do tornozelo bloqueia o lugar.
 		if p.CanCollide and (p.Position.Y + p.Size.Y / 2) > 0.2 then
 			return false
 		end
@@ -148,7 +153,7 @@ local function isSpotClear(spotIndex: number): boolean
 	return true
 end
 
--- Picks a random spot different from excludeSpotIndex and not used by another active cube.
+-- Escolhe um lugar aleatório diferente de excludeSpotIndex e não usado por outro cubo ativo.
 local function pickFreeSpot(excludeSpotIndex: number, cubeIndex: number): number
 	local candidates: { number } = {}
 	for i = 1, #SPAWN_SPOTS do
@@ -157,7 +162,7 @@ local function pickFreeSpot(excludeSpotIndex: number, cubeIndex: number): number
 		end
 	end
 	if #candidates == 0 then
-		-- Fallback: allow any spot that is not the previous one.
+		-- Reserva: aceite qualquer lugar que não seja o anterior.
 		for i = 1, #SPAWN_SPOTS do
 			if i ~= excludeSpotIndex then
 				candidates[#candidates + 1] = i
@@ -194,7 +199,7 @@ local function clearBoost(player: Player): ()
 		end
 	end
 
-	-- Restore speed on the SAME humanoid instance (never on a new life).
+	-- Restaure a velocidade na MESMA instância de humanoid (nunca numa vida nova).
 	if state.character.Parent ~= nil then
 		local hum = state.character:FindFirstChildOfClass("Humanoid")
 		if hum ~= nil and hum == state.humanoid then
@@ -202,7 +207,7 @@ local function clearBoost(player: Player): ()
 		end
 	end
 
-	-- Reappear the cube that fed this boost at a DIFFERENT place.
+	-- Faça o cubo que alimentou este boost reaparecer em um lugar DIFERENTE.
 	local entry = cubes[state.cubeIndex]
 	if entry ~= nil and not entry.active then
 		local nextSpot = pickFreeSpot(entry.spotIndex, entry.index)
@@ -223,7 +228,7 @@ local function grantBoost(player: Player, entry: CubeEntry, duration: number): b
 		return false
 	end
 
-	-- Hide the collected cube; it reappears when this boost ends.
+	-- Esconda o cubo coletado; ele reaparece quando este boost terminar.
 	setCubeActive(entry, false, nil)
 
 	local root = character:FindFirstChild("HumanoidRootPart")
@@ -323,7 +328,7 @@ local function tryCollectAtPosition(entry: CubeEntry): ()
 	overlap.FilterDescendantsInstances = { entry.part }
 	overlap.MaxParts = 32
 
-	-- Slightly generous pickup box around the cube on the floor.
+	-- Caixa de coleta levemente generosa em volta do cubo no chão.
 	local boxSize = Vector3.new(SpeedCubeService.CUBE_SIZE.X + 1, SpeedCubeService.CUBE_SIZE.Y + 2, SpeedCubeService.CUBE_SIZE.Z + 1)
 	local parts = Workspace:GetPartBoundsInBox(entry.part.CFrame, boxSize, overlap)
 
@@ -338,7 +343,7 @@ local function tryCollectAtPosition(entry: CubeEntry): ()
 			local player = Players:GetPlayerFromCharacter(character)
 			if player ~= nil and humanoid ~= nil and humanoid.Health > 0 and not seen[player] then
 				seen[player] = true
-				-- Already boosted players leave cubes on the ground for others.
+				-- Jogadores já com boost deixam os cubos no chão para os outros.
 				if activeBoosts[player] == nil then
 					if grantBoost(player, entry, SpeedCubeService.BOOST_DURATION) then
 						return
@@ -358,7 +363,7 @@ local function buildCube(parent: Instance, index: number, spotIndex: number): Cu
 	part.Color = CUBE_COLOR
 	part.TopSurface = Enum.SurfaceType.Smooth
 	part.BottomSurface = Enum.SurfaceType.Smooth
-	-- Never affect movement or bullet trajectories.
+	-- Nunca afete o movimento nem as trajetórias das balas.
 	part.CanCollide = false
 	part.CanQuery = false
 	part.CanTouch = false
@@ -420,7 +425,7 @@ function SpeedCubeService.init(): ()
 	local usedSpots: { [number]: boolean } = {}
 	local count = math.min(SpeedCubeService.CUBE_COUNT, #SPAWN_SPOTS)
 	for i = 1, count do
-		-- Randomize initial layout without duplicates.
+		-- Aleatorize o layout inicial sem duplicatas.
 		local candidates: { number } = {}
 		for s = 1, #SPAWN_SPOTS do
 			if not usedSpots[s] and isSpotClear(s) then
@@ -439,7 +444,7 @@ function SpeedCubeService.init(): ()
 		cubes[i] = buildCube(folder :: Folder, i, spotIndex)
 	end
 
-	-- Server-side pickup loop (reliable even at very high WalkSpeed).
+	-- Loop de coleta no servidor (confiável mesmo com WalkSpeed muito alto).
 	task.spawn(function()
 		while initialized do
 			for _, entry in cubes do
@@ -451,7 +456,7 @@ function SpeedCubeService.init(): ()
 		end
 	end)
 
-	-- Cleanup on death / respawn / leave so cubes never get stuck missing.
+	-- Limpeza na morte / respawn / saída, para que os cubos nunca fiquem presos faltando.
 	LifecycleService.addDiedListener(function(player: Player, character: Model)
 		local state = activeBoosts[player]
 		if state ~= nil and state.character == character then
@@ -468,7 +473,7 @@ function SpeedCubeService.isBoosted(player: Player): boolean
 	return activeBoosts[player] ~= nil
 end
 
--- ======================== TEST HELPERS ========================
+-- ======================== AJUDANTES DE TESTE ========================
 
 function SpeedCubeService._getActiveCubeCount(): number
 	local n = 0
@@ -496,7 +501,7 @@ function SpeedCubeService._getCubePart(index: number): Part?
 	return entry.part
 end
 
--- Grants boost directly with an optional custom duration (for fast tests).
+-- Concede boost diretamente com duração personalizada opcional (para testes rápidos).
 function SpeedCubeService._grantBoostForTest(player: Player, cubeIndex: number, duration: number?): boolean
 	local entry = cubes[cubeIndex]
 	if entry == nil or not entry.active or activeBoosts[player] ~= nil then
