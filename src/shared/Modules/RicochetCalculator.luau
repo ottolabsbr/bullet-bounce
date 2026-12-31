@@ -1,13 +1,23 @@
 --!strict
--- RicochetCalculator — vector reflection and iterative raycast for ballistic
--- trajectories with ricochets.
+-- RicochetCalculator — o CORAÇÃO MATEMÁTICO do jogo: reflexão de vetores e
+-- raycast iterativo para simular a bala quicando (ricocheteando).
 --
--- Server-side only in practice (uses workspace:Raycast), but lives in
--- ReplicatedStorage so the client can reuse the math for tracer prediction.
+-- 🎓 A grande ideia: um ricochete obedece à MESMA regra da luz batendo no
+-- espelho — o ângulo de chegada é igual ao ângulo de saída. Quando a bolinha de
+-- gude bate de lado na parede, ela "reflete" num ângulo espelhado. Esta função
+-- faz essa conta vetorial.
 --
--- Event order per segment (from the design doc, section 2.1):
---   move (raycast) -> surface collision -> target collision ->
---   increment bounce counter -> terminate if counter exceeds max.
+-- 🎓 "Raycast" = atirar um raio invisível e perguntar ao mundo: "o que eu toco
+-- primeiro?". É como acender uma lanterna num quarto escuro e ver onde o feixe
+-- para. Usamos isso para saber onde a bala bate.
+--
+-- Na prática só o servidor usa (pois mexe no workspace com workspace:Raycast),
+-- mas ele mora em ReplicatedStorage para que o CLIENTE possa refazer a MESMA
+-- conta e prever o rastro da bala (deixando o jogo fluido).
+--
+-- Ordem dos eventos em cada trecho (do doc de design, seção 2.1):
+--   andar (raycast) -> colidiu com superfície? -> colidiu com alvo? ->
+--   soma +1 no contador de quiques -> para se estourar o limite máximo.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -21,17 +31,20 @@ RicochetCalculator.MAX_RICOCHETS_DEFAULT = 3
 RicochetCalculator.SPEED_LOSS_PER_BOUNCE = 0.25
 RicochetCalculator.DAMAGE_LOSS_PER_BOUNCE = 0.20
 RicochetCalculator.DEFAULT_RANGE = 500
--- Offset applied after a bounce so the next raycast does not re-hit the
--- same surface. Small enough to stay visually precise.
+-- Um passinho curto dado após cada quique, para o próximo raycast NÃO bater de
+-- novo na MESMA superfície (senão ela ficaria quicando infinite loop no mesmo
+-- lugar). É pequeno o bastante para continuar visualmente preciso.
 RicochetCalculator.BOUNCE_EPSILON = 0.05
 
 export type Trajectory = Types.Trajectory
 export type TrajectorySegment = Types.TrajectorySegment
 export type ComputeBounceOptions = Types.ComputeBounceOptions
 
--- Never trust Vector3.Unit or Vector3.Magnitude on hostile input: in Luau
--- Vector3.zero.Unit is (NaN, NaN, NaN) and tiny components underflow float32
--- ((inf, nan, inf)), and NaN comparisons (< 1e-6) are always false.
+-- 🎓 NUNCA confie no Vector3.Unit nem no Vector3.Magnitude com entrada "hostil":
+-- no Luau, Vector3.zero.Unit vira (NaN, NaN, NaN) — "NaN" = "Not a Number", um
+-- valor inválido que quebra comparações. Componentes minúsculos também podem "vazar"
+-- (underflow) do float32 e virar (inf, nan, inf). E comparações com NaN
+-- (< 1e-6) são SEMPRE falsas. Por isso validamos o vetor antes de usá-lo.
 local function isFiniteVector(v: any): boolean
 	if typeof(v) ~= "Vector3" then
 		return false
@@ -47,8 +60,8 @@ local function safeUnitWithMinLen(v: any, minLen: number): Vector3?
 	if not isFiniteVector(v) then
 		return nil
 	end
-	-- Compute length in float64 via math.sqrt so float32 subnormal squares do
-	-- not underflow to zero.
+	-- Calcula o comprimento em float64 via math.sqrt para que quadrados
+	-- minúsculos (subnormais) do float32 não vazem para zero.
 	local len = math.sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z)
 	if len ~= len or len == math.huge or len < minLen then
 		return nil
@@ -58,11 +71,17 @@ local function safeUnitWithMinLen(v: any, minLen: number): Vector3?
 end
 
 --[[
-	Reflects `direction` off a surface with normal `normal`.
-	R = D - 2 * (D · N) * N
+	Reflete `direction` (a direção em que a bala ia) numa superfície cuja "normal"
+	é `normal` (a direção para FORA da superfície, como uma seta apontando para o
+	céu a partir do chão).
 
-	Returns nil for non-finite/degenerate inputs (zero vectors, NaN/Inf, or
-	grazing angles that produce a near-zero reflection).
+	🎓 A fórmula R = D - 2 * (D · N) * N é a regra do espelho: "D · N" (produto
+	escalar) mede quão de frente a bala ia para a parede; essa medida é usada para
+	inverter a componente do movimento que aponta para dentro da parede. O resultado
+	`R` é a direção para onde a bala quica — exatamente como a luz rebate no espelho.
+
+	Devolve nil para entradas não finitas/degeneradas (vetores zero, NaN/Inf, ou
+	ângulos raspantes que gerariam um reflexo quase zero).
 ]]
 function RicochetCalculator.reflect(direction: Vector3, normal: Vector3): Vector3?
 	local unitDirection = safeUnitWithMinLen(direction, 1e-6)
@@ -87,16 +106,19 @@ local function findCharacterFromInstance(instance: Instance): Model?
 end
 
 --[[
-	Simulates a bullet trajectory with iterative raycasts.
+	Simula a trajetória de uma bala com raycasts iterativos (um após o outro).
 
-	`origin`/`direction` describe the shot. The bullet travels up to
-	`options.range` studs in total and may ricochet at most `maxBounces`
-	times off surfaces tagged "RicochetSurface". Surfaces tagged
-	"AbsorbSurface" (and untagged surfaces) stop the bullet. Hitting a
-	living character stops the bullet and is reported in `trajectory.hit`.
+	🎓 Pense num besouro andando numa sala: ele vai em frente até bater na parede,
+	reflete, segue até a próxima parede... Este laço faz isso pela bala. A cada
+	"passo", atiramos um raio (raycast) para ver onde a bala bate.
 
-	Returns a full trajectory: one segment per straight-line flight, in
-	order, ready for tracer rendering and hit processing.
+	`origin`/`direction` descrevem o tiro. A bala viaja até `options.range` studs
+	no total e pode quicar no máximo `maxBounces` vezes em superfícies etiquetadas
+	"RicochetSurface". Superfícies "AbsorbSurface" (e as sem etiqueta) param a
+	bala. Acertar um personagem vivo para a bala e é reportado em `trajectory.hit`.
+
+	Devolve a trajetória completa: um trecho por voo em linha reta, em ordem,
+	pronta para desenhar o traçante e processar o acerto.
 ]]
 function RicochetCalculator.computeBounce(
 	origin: Vector3,
@@ -149,7 +171,7 @@ function RicochetCalculator.computeBounce(
 		local result = workspace:Raycast(cursor, travelDirection * remainingRange, params)
 
 		if result == nil then
-			-- Flew the whole remaining range without hitting anything.
+			-- Voou até o fim do alcance sem bater em nada.
 			segments[#segments + 1] = {
 				start = cursor,
 				finish = cursor + travelDirection * remainingRange,
@@ -171,7 +193,7 @@ function RicochetCalculator.computeBounce(
 
 		remainingRange -= segmentLength
 
-		-- 1) Target collision takes priority over surface bounce.
+		-- 1) Colidir com um ALVO tem prioridade sobre quicar na superfície.
 		local character = findCharacterFromInstance(result.Instance)
 		if character ~= nil then
 			local humanoid = character:FindFirstChildOfClass("Humanoid")
@@ -187,19 +209,19 @@ function RicochetCalculator.computeBounce(
 			end
 		end
 
-		-- 2) Soft surfaces absorb the bullet.
+		-- 2) Superfícies macias ABSORVEM a bala (ela morre aqui).
 		if SurfaceTags.isAbsorb(result.Instance) then
 			terminatedBy = "absorb"
 			break
 		end
 
-		-- 3) No bounces left: the bullet dies on this hard surface.
+		-- 3) Sem quiques restantes: a bala morre nesta superfície dura.
 		if bounces >= safeMaxBounces then
 			terminatedBy = "max-bounces"
 			break
 		end
 
-		-- 4) Ricochete.
+		-- 4) Ricochete: calcula a nova direção (reflexão no espelho) e segue.
 		local reflected = RicochetCalculator.reflect(travelDirection, result.Normal)
 		if reflected == nil then
 			terminatedBy = "degenerate"
@@ -221,12 +243,17 @@ function RicochetCalculator.computeBounce(
 end
 
 --[[
-	Applies the per-ricochet penalties:
-	  -20% damage per bounce (cumulative, multiplicative)
-	  -25% speed per bounce (cumulative, multiplicative)
+	Aplica as "taxas" cobradas a cada quique — a bala cansa e enfraquece:
+	  -20% de DANO por quique (acumulativo, multiplicativo)
+	  -25% de VELOCIDADE por quique (acumulativo, multiplicativo)
 
-	Mirror rifles pass `noSpeedLossOnFirstBounce = true`: the first surface
-	does not slow the bullet down.
+	🎓 "Multiplicativo" quer dizer: cada quique multiplica o valor restante por
+	0,8 (dano) ou 0,75 (velocidade). Então 2 quiques NÃO são -40%, são menos:
+	100 → 80 → 64 de dano. Quanto mais quica, mais fraca fica — por isso miros
+	diretos são mais fortes que tiro cheio de quique.
+
+	Os rifles Mirror passam `noSpeedLossOnFirstBounce = true`: a PRIMEIRA
+	superfície não deixa a bala mais lenta (o trunfo do Mirror).
 ]]
 function RicochetCalculator.applyBouncePenalties(
 	baseDamage: number,

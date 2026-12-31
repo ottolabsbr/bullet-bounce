@@ -1,27 +1,36 @@
 --!strict
--- MatchConfig — Quick Play (FFA) rules shared by server and client.
+-- MatchConfig — as REGRAS do Quick Play (FFA), compartilhadas por servidor e cliente.
+--
+-- 🎓 "FFA" = Free-For-All = "todos contra todos". São as regras da partida, como
+-- a folha de regras de um jogo de tabuleiro: quantos jogadores, quanto tempo,
+-- como vence. Ficam aqui (e não espalhadas) para servidor e cliente jogarem
+-- segundo o MESMO caderno de regras — senão um acha que venceu e o outro não.
 --
 -- Design (.docs/documentacao-inicial.md):
---   FFA with up to 12 players, rounds of 5-8 minutes, every weapon unlocked,
---   no health regeneration and no shields. A round ends when someone reaches
---   SCORE_LIMIT eliminations or when the timer runs out (top score wins).
+--   FFA até 12 jogadores, rodadas de 5 a 8 minutos, todas as armas liberadas,
+--   SEM regeneração de vida e SEM escudo. A rodada acaba quando alguém chega a
+--   SCORE_LIMIT abates ou quando o tempo acaba (quem tem mais pontos vence).
 
+-- As três fases da rodada, nesta ordem (como os tempos de uma partida):
+-- Intermission (espera) -> Playing (valendo) -> Results (resultado).
 export type MatchPhase = "Intermission" | "Playing" | "Results"
 
 local MatchConfig = {
 	MAX_PLAYERS = 12,
-	MIN_PLAYERS_TO_START = 1, -- 1 keeps solo Studio playtests playable
+	MIN_PLAYERS_TO_START = 1, -- 1 mantém o playtest solo no Studio jogável
 	INTERMISSION_DURATION = 10,
-	ROUND_DURATION = 360, -- 6 minutes (inside the 5-8 min design window)
+	ROUND_DURATION = 360, -- 6 minutos (dentro da janela de design de 5-8 min)
 	RESULTS_DURATION = 12,
 	RESPAWN_DELAY = 3,
 	SCORE_LIMIT = 25,
-	KILL_ATTRIBUTION_WINDOW = 8, -- seconds between last hit and death
-	SPAWN_SAFE_RADIUS = 22, -- preferred minimum distance from living enemies
-	SPAWN_CLAIM_WINDOW = 2, -- avoid spawning two players on the exact same pad
+	KILL_ATTRIBUTION_WINDOW = 8, -- segundos entre o último tiro e a morte (para creditar o abate)
+	SPAWN_SAFE_RADIUS = 22, -- distância mínima preferida de inimigos vivos ao nascer
+	SPAWN_CLAIM_WINDOW = 2, -- evita nascerem dois jogadores na MESMA plataforma
 }
 
--- Replicated attribute names on ReplicatedStorage.BulletBounce.
+-- Nomes dos atributos replicados em ReplicatedStorage.BulletBounce.
+-- 🎓 "Atributo replicado" = uma etiqueta que o servidor grava e que chega
+-- sozinha ao cliente, como um placar na parede que todos podem ler.
 MatchConfig.Attributes = {
 	Phase = "Phase",
 	RoundNumber = "RoundNumber",
@@ -32,12 +41,17 @@ MatchConfig.Attributes = {
 }
 
 --[[
-	Pure spawn selector: given candidate SpawnLocations, positions of living
-	enemies and recent pad claims, returns the safest spawn (furthest from
-	enemies, ideally >= safeRadius, not just claimed by another spawn).
+	Seletor de spawn "puro": dadas as plataformas de spawn candidatas, as posições
+	dos inimigos vivos e quais plataformas foram reclamadas recentemente, devolve
+	o spawn MAIS SEGURO (o mais distante dos inimigos, de preferência >= safeRadius,
+	e que não foi acabado de reclamado por outro spawn).
 
-	`randomIndex` (optional) returns a 1..n index among tied best candidates;
-	injectable so unit tests can be deterministic.
+	🎓 "Puro" significa: a mesma entrada sempre gera a mesma saída, sem efeitos
+	colaterais — fácil de testar. É como uma calculadora: 2+2 sempre dá 4.
+
+	`randomIndex` (opcional) devolve um índice 1..n entre os melhores candidatos
+	empatados; é injetável para que os testes unitários fiquem determinísticos
+	(sempre escolhem o mesmo, em vez de sortear).
 ]]
 function MatchConfig.chooseSpawn(
 	spawns: { SpawnLocation },

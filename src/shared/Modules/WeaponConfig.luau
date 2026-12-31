@@ -1,27 +1,33 @@
 --!strict
--- WeaponConfig — the six weapons of Bullet Bounce (four launch + two special).
--- Launch values come from .docs/documentacao-inicial.md (section 2.2);
--- ShrinkRay (shrink) and FreezeGun (freeze) are special effect weapons.
+-- WeaponConfig — as SEIS armas do Bullet Bounce (quatro de disparo + duas especiais).
+--
+-- 🎓 Esta é a "ficha técnica" de cada arma, num só lugar. Em vez de espalhar os
+-- números pelo código, guardamos tudo aqui — como a tabela de um jogo de RPG que
+-- diz o ataque e a defesa de cada personagem. Quer ajustar o dano de uma arma?
+-- Muda UM número aqui, e o jogo inteiro obedece.
+--
+-- Os valores de lançamento vêm de .docs/documentacao-inicial.md (seção 2.2);
+-- ShrinkRay (encolher) e FreezeGun (congelar) são armas de efeito especial.
 
 export type ConfigTable = {
 	name: string,
 	baseDamage: number,
-	fireRate: number, -- seconds between shots
-	maxRicochets: number,
-	magazineSize: number,
-	projectileSpeed: number, -- studs per second (tracer pacing / future ballistics)
-	range: number, -- max studs a bullet can travel in total
-	tracerColor: Color3,
-	pellets: number?, -- default 1
-	spreadDegrees: number?, -- default 0
-	noSpeedLossOnFirstBounce: boolean?, -- default false
-	-- Visual projectile (Sprint 6): each weapon's bullet has its own size and
-	-- trail. ball (default) or bolt (elongated cylinder) shape.
-	bulletSize: number?, -- projectile diameter in studs (default 0.16)
-	bulletBolt: boolean?, -- elongated "bolt" instead of a ball (sniper)
-	trailWidth0: number?, -- trail width at the tail/weapon side (default 0.03)
-	trailWidth1: number?, -- trail width at the head/bullet side (default 0.13)
-	trailBrightness: number?, -- beam brightness (default 2)
+	fireRate: number, -- segundos entre um tiro e o próximo
+	maxRicochets: number, -- quantas vezes a bala quica no total
+	magazineSize: number, -- balas no pente
+	projectileSpeed: number, -- studs por segundo (ritmo do traçante / balística futura)
+	range: number, -- distância máxima (studs) que a bala percorre
+	tracerColor: Color3, -- cor do rastro da bala
+	pellets: number?, -- projéteis por tiro (padrão 1)
+	spreadDegrees: number?, -- abertura do leque de dispersão (padrão 0)
+	noSpeedLossOnFirstBounce: boolean?, -- Mirror: não perde velocidade no 1º quique
+	-- Visual do projétil (Sprint 6): cada arma tem bala e rastro próprios.
+	-- Forma "ball" (bolinha, padrão) ou "bolt" (cilindro alongado, estilo sniper).
+	bulletSize: number?, -- diâmetro da bala em studs (padrão 0.16)
+	bulletBolt: boolean?, -- "bolt" alongado em vez de bolinha (sniper)
+	trailWidth0: number?, -- largura do rastro na CAUDA (lado da arma, padrão 0.03)
+	trailWidth1: number?, -- largura do rastro na CABEÇA (lado da bala, padrão 0.13)
+	trailBrightness: number?, -- brilho do feixe (padrão 2)
 }
 
 local WeaponConfig: { [string]: ConfigTable } = {
@@ -34,7 +40,7 @@ local WeaponConfig: { [string]: ConfigTable } = {
 		projectileSpeed = 200,
 		range = 300,
 		tracerColor = Color3.fromRGB(255, 200, 100),
-		-- Small fast round with a thin trail (pistol feel).
+		-- Bala pequena e rápida com rastro fino (sensação de pistola).
 		bulletSize = 0.12,
 		trailWidth0 = 0.02,
 		trailWidth1 = 0.10,
@@ -49,7 +55,7 @@ local WeaponConfig: { [string]: ConfigTable } = {
 		projectileSpeed = 180,
 		range = 400,
 		tracerColor = Color3.fromRGB(100, 255, 150),
-		-- Standard round.
+		-- Bala padrão.
 		bulletSize = 0.18,
 		trailWidth0 = 0.03,
 		trailWidth1 = 0.14,
@@ -66,7 +72,7 @@ local WeaponConfig: { [string]: ConfigTable } = {
 		projectileSpeed = 150,
 		range = 150,
 		tracerColor = Color3.fromRGB(255, 100, 100),
-		-- Five tiny pellets with short wide trails.
+		-- Cinco pelotas miúdas com rastros curtos e largos.
 		bulletSize = 0.09,
 		trailWidth0 = 0.025,
 		trailWidth1 = 0.10,
@@ -82,7 +88,7 @@ local WeaponConfig: { [string]: ConfigTable } = {
 		projectileSpeed = 250,
 		range = 600,
 		tracerColor = Color3.fromRGB(200, 200, 255),
-		-- Elongated bright bolt with a long trail (sniper feel).
+		-- Bolt alongado e brilhante com rastro longo (sensação de sniper).
 		bulletSize = 0.14,
 		bulletBolt = true,
 		trailWidth0 = 0.04,
