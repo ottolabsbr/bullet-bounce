@@ -1,9 +1,14 @@
 --!strict
--- AntiCheat — server-side shot validation.
+-- AntiCheat — a validação de tiros no SERVIDOR (o "guarda de trânsito").
 --
--- The client only ever ASKS to shoot; every decision (cadence, ammo,
--- geometry sanity, alive state, weapon validity) lives here. Checks from
--- the design doc section 3.5, plus NaN/Inf sanitization from roblox-security.
+-- 🎓 A regra de ouro da segurança em jogos: o cliente SÓ PIDE atirar; todas as
+-- decisões (cadência, munição, sanidade da geometria, estado de vivo, validade
+-- da arma) moram AQUI, no servidor. Um trapaceiro pode mandar o que quiser pelo
+-- "interfone", mas o servidor confere tudo antes de deixar passar — como um
+-- guarda que não deixa carro entrar sem documento.
+--
+-- Checagens da seção 3.5 do doc de design, mais a sanitização de NaN/Inf vinda
+-- das práticas de segurança do Roblox (roblox-security).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -12,8 +17,8 @@ local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("
 
 local AntiCheat = {}
 
--- Per-weapon last shot timestamp: switching weapons never bypasses the
--- cadence of the weapon you fired (and never inherits another weapon's cooldown).
+-- Carimbo de hora do último tiro POR ARMA: trocar de arma nunca dribla a
+-- cadência da arma que você atirou (nem herda o cooldown de outra arma).
 local lastShotTime: { [Player]: { [string]: number } } = {}
 local ammoRemaining: { [Player]: { [string]: number } } = {}
 
@@ -31,7 +36,7 @@ local function isFiniteVector(v: any): boolean
 		return false
 	end
 	local vec = v :: Vector3
-	return vec.X == vec.X -- NaN check (NaN ~= NaN)
+	return vec.X == vec.X -- truque de detecção de NaN (NaN ~= NaN)
 		and vec.Y == vec.Y
 		and vec.Z == vec.Z
 		and vec.Magnitude < math.huge
@@ -42,8 +47,8 @@ function AntiCheat.resetMagazines(player: Player): ()
 	local lastByWeapon: { [string]: number } = {}
 	for weaponId, config in WeaponConfig do
 		magazines[weaponId] = config.magazineSize
-		-- -inf lets a freshly spawned player shoot immediately regardless of
-		-- how long ago the server started (os.clock() is uptime-based).
+		-- -inf permite que um jogador que acabou de nascer atire imediatamente,
+		-- não importa há quanto tempo o servidor está ligado (os.clock() mede o tempo de funcionamento).
 		lastByWeapon[weaponId] = -math.huge
 	end
 	ammoRemaining[player] = magazines
@@ -76,12 +81,13 @@ function AntiCheat.reload(player: Player, weaponId: string): ()
 end
 
 --[[
-	Validates a shot request. Returns (true) when the shot may proceed,
-	or (false, reason) when it must be rejected.
+	Valida um pedido de tiro. Devolve (true) quando o tiro pode seguir, ou
+	(false, motivo) quando deve ser rejeitado.
 
-	The server NEVER trusts client-supplied geometry: `origin` must be close
-	to the player's HumanoidRootPart and `direction` must be a sane, finite,
-	(normalized) vector. The player must be alive with a living Humanoid.
+	O servidor NUNCA confia na geometria que vem do cliente: `origin` (a origem
+	do tiro) precisa estar perto do HumanoidRootPart do jogador, e `direction`
+	(a direção) precisa ser um vetor sensato, finito e normalizado. O jogador
+	precisa estar vivo, com um Humanoid vivo.
 ]]
 function AntiCheat.validateShot(
 	player: Player,
@@ -106,13 +112,13 @@ function AntiCheat.validateShot(
 	local originVec = origin :: Vector3
 	local directionVec = direction :: Vector3
 
-	-- Direction must arrive normalized (allow small float slack).
+	-- A direção precisa chegar normalizada (com folga pequena para o float).
 	local directionMagnitude = directionVec.Magnitude
 	if directionMagnitude < 0.9 or directionMagnitude > 1.1 then
 		return false, "invalid-direction"
 	end
 
-	-- Origin must be near the player's torso: nobody else's gun.
+	-- A origem precisa estar perto do tronco do jogador: nada de arma dos outros.
 	local rootPart = character:FindFirstChild("HumanoidRootPart")
 	if rootPart == nil or not rootPart:IsA("BasePart") then
 		return false, "origin-far-from-player"
@@ -123,7 +129,7 @@ function AntiCheat.validateShot(
 		return false, "origin-far-from-player"
 	end
 
-	-- Cadence is tracked per weapon id.
+	-- A cadência é controlada por id de arma.
 	local config = WeaponConfig[weaponId :: string]
 	local now = os.clock()
 	local lastByWeapon = lastShotTime[player]
@@ -132,7 +138,7 @@ function AntiCheat.validateShot(
 		return false, "cadence"
 	end
 
-	-- Ammo: server-side counter is the only source of truth.
+	-- Munição: o contador no servidor é a única fonte da verdade.
 	local magazines = ammoRemaining[player]
 	if magazines == nil or (magazines[weaponId :: string] or 0) <= 0 then
 		return false, "no-ammo"
@@ -142,8 +148,8 @@ function AntiCheat.validateShot(
 end
 
 --[[
-	Consumes one round and stamps the cadence of THIS weapon.
-	Call AFTER the shot was validated and simulated.
+	Consome uma bala e carimba a cadência DESTA arma.
+	Chame DEPOIS de o tiro ter sido validado e simulado.
 ]]
 function AntiCheat.consumeShot(player: Player, weaponId: string): ()
 	local lastByWeapon = lastShotTime[player]

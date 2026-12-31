@@ -1,15 +1,18 @@
 --!strict
--- WeaponService — grants the six visual weapon Tools to each player's
--- Backpack on every spawn (Sprint 5).
+-- WeaponService — entrega as seis Tools visuais de arma no Backpack de cada
+-- jogador a cada spawn (Sprint 5).
 --
--- Purely visual: these Tools never fire by themselves (no Activated handler);
--- combat stays server-authoritative in ProjectileService + AntiCheat via the
--- RequestFire remote. Equipping is a client decision (WeaponVisualService),
--- and equipping replicates, so every player sees each other's weapons.
+-- 🎓 Pense numa arma de jogo: ela é só um "adorno na mão". Este serviço só
+-- garante que a arma VISUAL exista na mochila do jogador. Ela NUNCA atira sozinha
+-- (não tem manipulador de Activated); o combate de verdade continua sendo
+-- autoritativo no servidor (ProjectileService + AntiCheat via remoto RequestFire).
 --
--- Idempotent per spawn: a Tool already in the Backpack OR currently equipped
--- on the character is kept (equipping moves it out of the Backpack, so checking
--- only the Backpack would create duplicate Tools); only missing ones are built.
+-- Equipar é decisão do cliente (WeaponVisualService), e equipar replica — então
+-- todo mundo vê a arma na mão dos outros.
+--
+-- Idempotente por spawn: uma Tool que já está no Backpack OU já está equipada no
+-- personagem é mantida (equipar tira a Tool do Backpack, então checar só o
+-- Backpack criaria Tools duplicadas); só as que faltam são construídas.
 
 local Players = game:GetService("Players")
 
@@ -64,13 +67,13 @@ function WeaponService.init(): ()
 		task.spawn(ensureTools, player)
 	end)
 
-	-- Players who joined before this service initialized.
+	-- Jogadores que entraram antes deste serviço ter sido inicializado.
 	for _, player in Players:GetPlayers() do
 		task.spawn(ensureTools, player)
 	end
 end
 
--- Exposed for the Sprint 5 test suite (dev/sprint5-test.luau).
+-- Exposto para a suíte de testes do Sprint 5 (dev/sprint5-test.luau).
 WeaponService._ensureTools = ensureTools
 
 return WeaponService

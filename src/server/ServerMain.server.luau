@@ -1,18 +1,23 @@
 --!strict
--- ServerMain — bootstrap for the Bullet Bounce server side.
+-- ServerMain — o "tabuleiro de ligados" (bootstrap) do lado SERVIDOR do Bullet Bounce.
 --
--- Creates the remote contract, wires player lifecycle to AntiCheat and
--- LifecycleService, runs the FFA MatchService loop and exposes the trusted
--- entry points: RequestFire, InspectRequest.
+-- 🎓 "Bootstrap" = o script que liga tudo na ordem certa quando o jogo sobe,
+-- como o painel de energia de uma casa: primeiro os disjuntores, depois as luzes.
+-- Este é o PAINEL do servidor: ele cria os "interfones" (remotes), conecta a
+-- vida do jogador ao AntiCheat/LifecycleService, faz o loop da partida FFA e
+-- expõe as ÚNICAS portas de entrada confiáveis: RequestFire, InspectRequest.
 --
--- Remote contract:
---   RequestFire      client -> server   shot request (weaponId, origin, direction)
---   InspectRequest   client -> server   magazine inspection (weaponId)
---   RequestGrenade   client -> server   rainbow grenade throw (direction)
---   FireEvent        server -> clients  replicated trajectory (tracers)
---   AmmoSyncEvent    server -> shooter  authoritative ammo (weaponId, ammo, isInspect)
---   DamageEvent      server -> victim   damage feedback (damage, attackerName)
---   EliminationEvent server -> clients  kill feed payload (Types.EliminationPayload)
+-- 🎓 Lembrete de ouro: o servidor é o ÁRBITRO. O cliente (o jogador) só PIDE;
+-- quem valida e decide é tudo aqui. Nunca confie no que o cliente manda.
+--
+-- Contrato dos remotes (os "interfones" cliente↔servidor):
+--   RequestFire      cliente -> servidor   pedido de tiro (weaponId, origem, direção)
+--   InspectRequest   cliente -> servidor   inspeção do pente (weaponId)
+--   RequestGrenade   cliente -> servidor   arremesso da granada arco-íris (direção)
+--   FireEvent        servidor -> clientes  trajetória replicada (traçantes)
+--   AmmoSyncEvent    servidor -> atirador  munição autoritativa (weaponId, munição, isInspect)
+--   DamageEvent      servidor -> vítima    feedback de dano (dano, nome do atacante)
+--   EliminationEvent servidor -> clientes  pacote do kill feed (Types.EliminationPayload)
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -21,7 +26,7 @@ local Players = game:GetService("Players")
 local bulletBounce = ReplicatedStorage:WaitForChild("BulletBounce")
 local WeaponConfig = require(bulletBounce:WaitForChild("Modules"):WaitForChild("WeaponConfig"))
 
--- 1) Remote contract (created before anything else requires it).
+-- 1) Contrato de remotes (criado antes de qualquer outro script depender dele).
 local remotes = bulletBounce:FindFirstChild("Remotes")
 if remotes == nil then
 	remotes = Instance.new("Folder")
@@ -52,7 +57,7 @@ local ammoSyncEvent = ensureRemote("AmmoSyncEvent", "RemoteEvent")
 local damageEvent = ensureRemote("DamageEvent", "RemoteEvent")
 local eliminationEvent = ensureRemote("EliminationEvent", "RemoteEvent")
 
--- 2) Services.
+-- 2) Serviços (os "departamentos" do servidor, cada um num módulo).
 local ProjectileService = require(ServerScriptService.BulletBounce:WaitForChild("ProjectileService"))
 local AntiCheat = require(ServerScriptService.BulletBounce:WaitForChild("AntiCheat"))
 local LifecycleService = require(ServerScriptService.BulletBounce:WaitForChild("LifecycleService"))
@@ -63,7 +68,7 @@ local SpeedCubeService = require(ServerScriptService.BulletBounce:WaitForChild("
 local StatusEffectService = require(ServerScriptService.BulletBounce:WaitForChild("StatusEffectService"))
 local HealthCubeService = require(ServerScriptService.BulletBounce:WaitForChild("HealthCubeService"))
 
--- Lifecycle first: disables CharacterAutoLoads before anyone joins/spawns.
+-- Ciclo de vida PRIMEIRO: desliga o CharacterAutoLoads antes de alguém entrar/nascer.
 LifecycleService.init()
 ProjectileService.damageHook = MatchService.recordDamage
 ProjectileService.statusEffectHook = function(attacker: Player, hit: any, weaponId: string)
@@ -74,16 +79,16 @@ end
 GrenadeService.damageHook = MatchService.recordDamage
 StatusEffectService.damageHook = MatchService.recordDamage
 MatchService.init()
--- Visual weapon Tools in the Backpack on every spawn (Sprint 5).
+-- Tools visuais de arma no Backpack a cada spawn (Sprint 5).
 WeaponService.init()
--- Blue floor speed cubes: 10s speed boost + blue trail, respawn elsewhere (Sprint 6).
+-- Cubos azuis de velocidade no chão: boost de 10s + rastro azul, reaparecem em outro lugar (Sprint 6).
 SpeedCubeService.init()
--- Special weapon status effects: ShrinkRay (stompable) & FreezeGun (freeze).
+-- Efeitos de status das armas especiais: ShrinkRay (encolhe, pode ser pisado) e FreezeGun (congela).
 StatusEffectService.init()
--- Red floor health cubes: restore 25% health, respawn elsewhere (Sprint 8).
+-- Cubos vermelhos de vida no chão: restauram 25% de vida, reaparecem em outro lugar (Sprint 8).
 HealthCubeService.init()
 
--- 3) Player lifecycle: full magazines on join and on every spawn, cleanup on leave.
+-- 3) Ciclo de vida do jogador: pente cheio ao entrar e a cada spawn, limpeza ao sair.
 local function onPlayerJoined(player: Player): ()
 	AntiCheat.onPlayerAdded(player)
 
@@ -97,7 +102,7 @@ Players.PlayerRemoving:Connect(function(player: Player)
 	AntiCheat.onPlayerRemoving(player)
 end)
 
--- Handle players that joined before this script ran.
+-- Trata jogadores que entraram ANTES deste script ter rodado.
 for _, player in Players:GetPlayers() do
 	onPlayerJoined(player)
 end
@@ -108,19 +113,19 @@ LifecycleService.addCharacterSpawnedListener(function(player: Player, _character
 	end
 end)
 
--- 4) The only shooting entry point. Everything is validated server-side;
---    the client merely asks.
+-- 4) A ÚNICA porta de entrada de tiro. Tudo é validado no servidor; o cliente
+--    apenas pede.
 requestFire.OnServerEvent:Connect(function(player: Player, weaponId: any, origin: any, direction: any)
 	ProjectileService.processShot(player, weaponId, origin, direction)
 end)
 
--- 4b) Rainbow grenades (Sprint 6): cooldown/alive/geometry all validated
---    server-side in GrenadeService.handleRequest.
+-- 4b) Granadas arco-íris (Sprint 6): cooldown/vivo/geometria tudo validado no
+--    servidor dentro de GrenadeService.handleRequest.
 requestGrenade.OnServerEvent:Connect(function(player: Player, direction: any)
 	GrenadeService.handleRequest(player, direction)
 end)
 
--- 5) Magazine inspection (R): the server is the source of truth for ammo.
+-- 5) Inspeção do pente (R): o servidor é a fonte da verdade da munição.
 inspectRequest.OnServerEvent:Connect(function(player: Player, weaponId: any)
 	if typeof(weaponId) ~= "string" or WeaponConfig[weaponId :: string] == nil then
 		return
@@ -134,8 +139,9 @@ end)
 
 print("[BulletBounce] server ready (FFA Sprint 4)")
 
--- Exported for server Scripts in the main game VM (note: Studio MCP
--- execute_luau runs in an isolated command VM with its own _G/module cache).
+-- Exportado para Scripts do servidor na VM principal do jogo (nota: o
+-- execute_luau do Studio MCP roda numa VM de comando isolada, com seu próprio
+-- _G/cache de módulos).
 _G.BulletBounce = {
 	remotes = remotes,
 	fireEvent = fireEvent,

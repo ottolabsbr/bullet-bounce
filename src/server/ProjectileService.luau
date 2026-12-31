@@ -1,12 +1,16 @@
 --!strict
--- ProjectileService — server-authoritative shot processing.
+-- ProjectileService — o processamento de tiros com autoridade no SERVIDOR.
 --
--- Flow per shot:
---   validate (AntiCheat) -> simulate trajectory (RicochetCalculator) ->
---   damageHook (kill attribution) -> apply damage -> consume ammo ->
---   replicate trajectory to all clients for tracer rendering.
+-- 🎓 Este é o "caixa registradora" dos tiros: cada tiro que um jogador pede
+-- passa por aqui e o servidor decide se é válido, para onde a bala vai e quanto
+-- dano ela dá. O cliente nunca decide nada — só pede.
 --
--- All raycasts happen on the server: clients never decide hits.
+-- Fluxo de cada tiro:
+--   validar (AntiCheat) -> simular a trajetória (RicochetCalculator) ->
+--   damageHook (creditar o abate) -> aplicar dano -> gastar munição ->
+--   replicar a trajetória a todos os clientes para desenhar os traçantes.
+--
+-- Todos os raycasts acontecem no servidor: os clientes NUNCA decidem acertos.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
@@ -22,17 +26,19 @@ local ProjectileService = {}
 
 export type DamageHook = (attacker: Player, hit: Types.TargetHit, damage: number, weaponId: string, bounces: number) -> ()
 
--- Wired by ServerMain to MatchService.recordDamage. Invoked BEFORE TakeDamage
--- with the segment's bounce count so kills can be attributed to the last hit.
+-- Conectado pelo ServerMain ao MatchService.recordDamage. Chamado ANTES do
+-- TakeDamage, com a contagem de quiques do trecho, para que abates possam ser
+-- creditados ao último impacto.
 ProjectileService.damageHook = nil :: DamageHook?
 
 export type StatusEffectHook = (attacker: Player, hit: Types.TargetHit, weaponId: string) -> ()
 
--- Wired by ServerMain to StatusEffectService.onWeaponHit. Invoked AFTER
--- TakeDamage only when the victim survived and is another player.
+-- Conectado pelo ServerMain ao StatusEffectService.onWeaponHit. Chamado DEPOIS
+-- do TakeDamage apenas quando a vítima sobreviveu e é outro jogador.
 ProjectileService.statusEffectHook = nil :: StatusEffectHook?
 
--- Throttle rejection warnings per player so exploit spam cannot flood output.
+-- Limita (throttle) os avisos de rejeição por jogador, para que spam de exploit
+-- não inunde o console.
 local WARN_THROTTLE_INTERVAL = 3
 local lastRejectionWarn: { [Player]: number } = {}
 
@@ -41,8 +47,8 @@ Players.PlayerRemoving:Connect(function(player: Player)
 end)
 
 local function warnRejectionThrottled(player: Player, failure: string?)
-	-- Cadence/no-ammo/dead happen in normal play (spam click, dead player);
-	-- never log them to console, and throttle geometry/weapon rejections.
+	-- Cadência/sem-munição/morto acontecem no jogo normal (clicar sem parar,
+	-- jogador morto); nunca os registre no console, e limite os de geometria/arma.
 	if failure == "cadence" or failure == "no-ammo" or failure == "dead" then
 		return
 	end
@@ -60,13 +66,13 @@ local fireEvent = remotes:WaitForChild("FireEvent")
 local damageEvent = remotes:WaitForChild("DamageEvent")
 local ammoSyncEvent = remotes:WaitForChild("AmmoSyncEvent")
 
--- Automatic reload when the magazine runs dry: slow enough to keep the
--- TTK tension (docs: scarce ammo), no manual reload spam.
+-- Recarga automática quando o pente seca: lenta o bastante para manter a
+-- tensão do TTK (docs: munição escassa), sem spam de recarga manual.
 local AUTO_RELOAD_TIME = 1.5
 
 --[[
-	Returns the bounce count that applied to the segment where a hit happened
-	(the bullet loses damage per previous bounce).
+	Devolve a contagem de quiques que valia para o trecho onde o acerto
+	aconteceu (a bala perde dano a cada quique anterior).
 ]]
 local function segmentBounceCount(hit: Types.TargetHit, trajectory: Types.Trajectory): number
 	for _, segment in trajectory.segments do
@@ -78,7 +84,8 @@ local function segmentBounceCount(hit: Types.TargetHit, trajectory: Types.Trajec
 end
 
 --[[
-	Applies a small random cone around `direction` for shotgun pellets.
+	Aplica um pequeno cone aleatório em volta de `direction` para as pelotas
+	de escopeta (cada pellet sai num ângulo levemente diferente).
 ]]
 local function applySpread(direction: Vector3, spreadDegrees: number): Vector3
 	if spreadDegrees <= 0 then
@@ -94,10 +101,10 @@ local function applySpread(direction: Vector3, spreadDegrees: number): Vector3
 end
 
 --[[
-	Processes one shot request from `player`.
+	Processa um pedido de tiro de `player`.
 
-	Returns (true, payload) on success or (false, reason) when rejected.
-	The payload is also replicated to all clients via FireEvent.
+	Devolve (true, payload) em caso de sucesso, ou (false, motivo) quando
+	rejeitado. O payload também é replicado a todos os clientes via FireEvent.
 ]]
 function ProjectileService.processShot(
 	player: Player,
@@ -142,8 +149,8 @@ function ProjectileService.processShot(
 			finalBounces = trajectory.bounces
 		end
 
-		-- Every pellet that hits a living target lands damage (reduced by
-		-- the bounces it already took); further pellets can hit others.
+		-- Cada pellet que acerta um alvo vivo causa dano (reduzido pelos quiques
+		-- que já levou); pellets seguintes podem acertar outros alvos.
 		local hit = trajectory.hit
 		if hit ~= nil and hit.humanoid.Health > 0 and hit.character ~= player.Character then
 			local bounces = segmentBounceCount(hit, trajectory)
@@ -179,7 +186,7 @@ function ProjectileService.processShot(
 				finalHit = hit
 			end
 
-			-- Damage feedback to the victim's client (red edges + sound hook).
+			-- Feedback de dano para o cliente da vítima (bordas vermelhas + som).
 			if victim ~= nil then
 				damageEvent:FireClient(victim, damage, player.Name)
 			end
@@ -188,7 +195,7 @@ function ProjectileService.processShot(
 
 	AntiCheat.consumeShot(player, id)
 
-	-- Authoritative ammo sync to the shooter + automatic reload when dry.
+	-- Sync de munição autoritativa para o atirador + recarga automática quando seca.
 	local ammoNow = AntiCheat.getAmmo(player, id)
 	if ammoNow ~= nil then
 		ammoSyncEvent:FireClient(player, id, ammoNow, false)
@@ -199,8 +206,8 @@ function ProjectileService.processShot(
 					return
 				end
 
-				-- Only refill if still empty: avoids overwriting a fresh
-				-- magazine granted by respawn/round reset.
+				-- Só reabastece se ainda estiver vazio: evita sobrescrever um
+				-- pente novo concedido por respawn/reinício de rodada.
 				local current = AntiCheat.getAmmo(player, id)
 				if current == 0 then
 					AntiCheat.reload(player, id)
