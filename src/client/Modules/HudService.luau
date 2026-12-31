@@ -1,17 +1,17 @@
 --!strict
--- HudService — minimalist combat HUD + Sprint 4 FFA scoreboard/round UI.
+-- HudService — HUD de combate minimalista + placar FFA/UI de rodada (Sprint 4).
 --
--- Elements:
---   Crosshair      center; turns green when the aimed surface ricochets
---   Ammo label     HIDDEN by default; magazine inspection (R) shows it 2s
---   Damage edges   red screen edges flash when the local player is hit
---   Weapon bar     6 weapon buttons + 1 grenade button, bottom center
---   Touch buttons  FOGO / PENTE / PLACAR on-screen buttons (touch only)
---   Match bar      phase + round timer (top center), winner in Results
---   Kill feed      last 5 eliminations (top right), bounce tags included
---   Kill confirm   local feedback on kill / death (below crosshair)
---   Scoreboard     hold Tab (or ButtonSelect), or toggle PLACAR on touch:
---                  Kills / Deaths / K-D for up to 12 players
+-- Elementos:
+--   Crosshair      centro; fica verde quando a superfície mirada ricocheteia
+--   Ammo label     OCULTA por padrão; inspeção do carregador (R) a exibe por 2s
+--   Damage edges   bordas vermelhas da tela piscam quando o jogador local é atingido
+--   Weapon bar     6 botões de armas + 1 botão de granada, centro inferior
+--   Touch buttons  botões na tela FOGO / PENTE / PLACAR (somente toque)
+--   Match bar      fase + cronômetro da rodada (centro superior), vencedor nos Resultados
+--   Kill feed      últimas 5 eliminações (superior direito), inclui tags de quique
+--   Kill confirm   feedback local de abate / morte (abaixo da mira)
+--   Scoreboard     segure Tab (ou ButtonSelect), ou alterne PLACAR no toque:
+--                  Abates / Mortes / K-D para até 12 jogadores
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

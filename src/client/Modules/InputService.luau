@@ -1,17 +1,17 @@
 --!strict
--- InputService — gameplay controls via the Input Action System
--- (InputContext -> InputAction -> InputBinding), the recommended
--- cross-device replacement for UserInputService.InputBegan.
+-- InputService — controles de jogo via Input Action System
+-- (InputContext -> InputAction -> InputBinding), a substituição recomendada
+-- multiplataforma para UserInputService.InputBegan.
 --
--- One handler per action covers keyboard, gamepad and touch:
---   Fire         MouseLeftButton | ButtonR2   | on-screen button (touch)
---   Reload       R               | DPadUp     | on-screen button (touch)
---   Scoreboard   Tab (hold)      | ButtonSelect (hold)
---   Weapon1-6    One..Six        (keyboard direct select)
---   PrevWeapon / NextWeapon      ButtonL1 / ButtonR1 (gamepad cycle)
+-- Um manipulador por ação cobre teclado, gamepad e toque:
+--   Fire         MouseLeftButton | ButtonR2   | botão na tela (toque)
+--   Reload       R               | DPadUp     | botão na tela (toque)
+--   Scoreboard   Tab (segurar)    | ButtonSelect (segurar)
+--   Weapon1-6    One..Six        (seleção direta no teclado)
+--   PrevWeapon / NextWeapon      ButtonL1 / ButtonR1 (ciclo no gamepad)
 --
--- Touch buttons are created by HudService and passed in via `touchButtons`
--- so the InputBindings can drive them with UIButton.
+-- Os botões de toque são criados pelo HudService e passados via `touchButtons`
+-- para que os InputBindings possam controlá-los com UIButton.
 
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")

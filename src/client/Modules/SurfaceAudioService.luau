@@ -1,13 +1,14 @@
 --!strict
--- SurfaceAudioService — distinct 3D impact timbres and gunshot feedback.
+-- SurfaceAudioService — timbres de impacto 3D distintos e feedback de tiro.
 --
--- Uses the classic `Sound` API with a shared SoundGroup: Creator Store free
--- "Audio" assets are legacy Sound assets (Asset type does not match AudioPlayer
--- when fed to AudioPlayer.Asset). 2D for the local trigger pull, 3D positioned
--- on a temporary anchor Part for surface impacts and other players' shots.
+-- Usa a API clássica `Sound` com um SoundGroup compartilhado: os assets gratuitos
+-- "Audio" do Creator Store são assets Sound legados (o tipo Asset não corresponde
+-- ao de AudioPlayer quando passado a AudioPlayer.Asset). 2D para o gatilho local,
+-- 3D posicionado numa Part âncora temporária para impactos de superfície e tiros
+-- de outros jogadores.
 --
--- Sounds are started locally on the client (RespectFilteringEnabled keeps them
--- from replicating), giving low-latency feedback and per-client volume.
+-- Os sons são iniciados localmente no cliente (RespectFilteringEnabled impede a
+-- replicação), garantindo feedback de baixa latência e volume por cliente.
 
 local ContentProvider = game:GetService("ContentProvider")
 local SoundService = game:GetService("SoundService")

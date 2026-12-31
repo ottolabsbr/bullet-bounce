@@ -1,21 +1,21 @@
 --!strict
--- GrenadeService — rainbow gum grenades (Sprint 6.1).
+-- GrenadeService — granadas de chiclete arco-íris (Sprint 6.1).
 --
--- The client asks (RequestGrenade: direction); the server spawns a physical
--- grenade that BOUNCES (elasticity), DRIPS rainbow droplets while flying
--- (gravity-accelerated sparkle trail), and after FUSE_TIME — or on direct
--- contact with a player — explodes: rainbow burst + flash + floor splat +
--- area damage with linear falloff + knockback.
+-- O cliente solicita (RequestGrenade: direction); o servidor cria uma
+-- granada física que QUICA (elasticidade), PINGA gotas arco-íris enquanto
+-- voa (rastro de brilho acelerado pela gravidade) e, após FUSE_TIME — ou em
+-- contato direto com um jogador — explode: rajada arco-íris + flash +
+-- mancha no chão + dano em área com queda linear + recuo.
 --
--- Gum effect ("chiclete"): victims get SLOWED (WalkSpeed multiplier) and
--- their body parts turn into cycling rainbow Foil for a few seconds. Direct
--- contact gets the strongest gum; blast-radius victims get a lighter dose.
--- Kill credit flows through damageHook (MatchService.recordDamage —
--- "Grenade" is an allowed pseudo-weapon there).
+-- Efeito de chiclete: as vítimas ficam LENTAS (multiplicador de WalkSpeed) e
+-- suas partes do corpo viram Foil arco-íris ciclante por alguns segundos.
+-- Contato direto recebe o chiclete mais forte; vítimas no raio da explosão
+-- recebem uma dose mais leve. A atribuição de abates passa pelo damageHook
+-- (MatchService.recordDamage — "Grenade" é uma pseudo-arma permitida lá).
 --
--- Safety: server-side cooldown per thrower, cap on simultaneous grenades,
--- strict direction validation, thrower is immune to their own grenade
--- (damage and gum), grenades are server-network-owned.
+-- Segurança: recarga no servidor por arremessador, limite de granadas
+-- simultâneas, validação rigorosa da direção, o arremessador é imune à
+-- própria granada (dano e chiclete) e as granadas pertencem à rede do servidor.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")

@@ -1,15 +1,15 @@
 --!strict
--- BulletBounceClient — combat + FFA client (Sprint 4).
+-- BulletBounceClient — combate + cliente FFA (Sprint 4).
 --
--- Wiring:
---   HudService      combat HUD + round timer, kill feed, scoreboard, results
---   InputService    Input Action System controls (fire/reload/weapons/Tab)
---   TracerService   local prediction + server-confirmed tracers
---   SurfaceAudioService distinct surface timbres + gunshot feedback
+-- Conexões:
+--   HudService      HUD de combate + cronômetro de rodada, feed de abates, placar, resultados
+--   InputService    controles do Input Action System (atirar/recarregar/armas/Tab)
+--   TracerService   predição local + traçadores confirmados pelo servidor
+--   SurfaceAudioService timbres distintos por superfície + feedback de tiro
 --   Remotes         RequestFire / InspectRequest / FireEvent / AmmoSyncEvent /
 --                   DamageEvent / EliminationEvent
 --
--- Default Roblox PlayerList is replaced by our FFA K/D scoreboard (Tab).
+-- A PlayerList padrão do Roblox é substituída pelo nosso placar FFA K/D (Tab).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

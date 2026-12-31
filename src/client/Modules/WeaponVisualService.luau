@@ -1,17 +1,17 @@
 --!strict
--- WeaponVisualService — first-person weapon handling (Sprint 5).
+-- WeaponVisualService — manuseio de arma em primeira pessoa (Sprint 5).
 --
--- Responsibilities:
---   - Equip the currently selected weapon Tool (keys 1-6, right mouse,
---     gamepad LB/RB, or clicking the HUD weapon bar) and re-equip it on
---     every respawn.
---   - Expose the equipped weapon's Muzzle world position so shots render
---     from the gun instead of the camera ("a bala sai da arma").
---   - Play a short muzzle flash (neon ball + point light) on fire.
+-- Responsabilidades:
+--   - Equipar a Tool da arma selecionada (teclas 1-6, botão direito do mouse,
+--     LB/RB do gamepad ou clique na barra de armas do HUD) e reequipá-la
+--     a cada renascimento.
+--   - Expor a posição mundial da boca do cano da arma equipada para que os
+--     tiros saiam da arma em vez da câmera ("a bala sai da arma").
+--   - Tocar um breve clarão de boca (esfera neon + PointLight) ao atirar.
 --
--- The Tools themselves are granted server-side (WeaponService, Backpack);
--- this module only equips and reads them. Equipping replicates, so other
--- players see the weapon in the shooter's hand.
+-- As Tools são concedidas no servidor (WeaponService, Backpack);
+-- este módulo apenas as equipa e lê. Equipar replica, então outros
+-- jogadores veem a arma na mão do atirador.
 
 local Players = game:GetService("Players")
 

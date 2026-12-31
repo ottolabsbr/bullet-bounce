@@ -1,23 +1,23 @@
 --!strict
--- TracerService — moving bullet with a short trail (Sprint 5).
+-- TracerService — bala em movimento com rastro curto (Sprint 5).
 --
--- Design (.docs + playtest feedback): the bullet leaves the WEAPON: shots
--- originate at the muzzle (WeaponVisualService.getMuzzlePosition, forwarded
--- to the server as the shot origin), and the tracer is a small
--- neon projectile travelling the trajectory at the weapon's projectileSpeed,
--- leaving a SHORT trail behind it whose tail (weapon side) is nearly
--- invisible and fades toward the bullet. An impact spark marks the end of
--- the path; smaller sparks mark ricochet corners.
+-- Projeto (.docs + feedback de playtest): a bala sai da ARMA: os disparos
+-- originam na boca do cano (WeaponVisualService.getMuzzlePosition, repassada
+-- ao servidor como origem do tiro), e o traçador é um pequeno projétil neon
+-- que percorre a trajetória à projectileSpeed da arma, deixando um rastro
+-- CURTO atrás de si cuja cauda (lado da arma) é quase invisível e se intensifica
+-- até a bala. Uma faísca de impacto marca o fim do caminho; faíscas menores
+-- marcam os cantos de ricochete.
 --
--- Two sources of truth (unchanged from Sprint 1-4):
---   1. Prediction (local): the client raycasts the SAME shared
---      RicochetCalculator the server uses.
---   2. Server confirmation via FireEvent for OTHER players' shots. Our own
---      shots are not re-rendered from the server (prediction already showed
---      them).
+-- Duas fontes de verdade (inalterado desde Sprint 1-4):
+--   1. Predição (local): o cliente usa o MESMO RicochetCalculator compartilhado
+--      que o servidor usa.
+--   2. Confirmação do servidor via FireEvent para tiros de OUTROS jogadores.
+--      Nossos próprios tiros não são renderizados novamente pelo servidor
+--      (a predição já os mostrou).
 --
--- All tracer parts are CanQuery/CanCollide/CanTouch = false: visuals never
--- interfere with ballistics, movement or hit detection.
+-- Todas as partes do traçador têm CanQuery/CanCollide/CanTouch = false: os efeitos
+-- visuais nunca interferem na balística, movimentação ou detecção de acertos.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Players = game:GetService("Players")
