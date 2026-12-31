@@ -1,17 +1,22 @@
 --!strict
--- WeaponVisuals — builds the six visual weapon Tools from parts (Sprint 5/7).
+-- WeaponVisuals — MONTA as seis armas visuais (Tools) a partir de peças (Sprint 5/7).
 --
--- Shared module: the server creates one Tool per weapon in each player's
--- Backpack (WeaponService); the client equips the selected one and reads the
--- Muzzle attachment for tracer/flash origins.
+-- 🎓 Aqui a arma é como um LEGO: em vez de baixar um modelo 3D pronto, a gente
+-- constrói a pistola/rifle/escopeta juntando caixas e cilindros coloridos, em
+-- código. Vantagem: nada de asset externo, e cada arma tem cara própria.
 --
--- Ballistics are NEVER affected: every weapon part is CanQuery=false /
--- CanCollide=false / CanTouch=false, so raycasts and movement ignore the gun
--- entirely. Combat stays in ProjectileService + AntiCheat (RequestFire).
+-- Módulo compartilhado: o SERVIDOR cria uma Tool por arma no Backpack de cada
+-- jogador (WeaponService); o CLIENTE equipa a escolhida e lê a Attachment "Muzzle"
+-- (a pontinha do cano) para saber de onde sairão o traçante e o clarão do tiro.
 --
--- Models are stylized color-blocked guns along the +Z axis (muzzle at +Z),
--- grip (Handle) at the origin. Per-weapon Grip/GripPos tune the first-person
--- hold.
+-- ⚠️ A balística NUNCA é afetada: toda peça da arma tem CanQuery=false /
+-- CanCollide=false / CanTouch=false, então raycasts e movimento IGNORAM a arma
+-- por completo. O combate de verdade mora no ProjectileService + AntiCheat.
+-- (A arma é só um adorno na mão — como a skin de uma arma em jogo.)
+--
+-- Os modelos são armas estilizadas em blocos de cor ao longo do eixo +Z (cano em
+-- +Z), com a empunhadura (Handle) na origem. Grip/GripPos por arma ajustam o
+-- jeito que a mão segura em primeira pessoa.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -30,8 +35,8 @@ local COLOR_METAL = Color3.fromRGB(128, 138, 150)
 type PartSpec = {
 	name: string,
 	shape: "box" | "cylinder",
-	size: Vector3, -- box: full size; cylinder: (diameter, length, diameter)
-	cframe: CFrame, -- relative to the Handle
+	size: Vector3, -- box: tamanho total; cylinder: (diâmetro, comprimento, diâmetro)
+	cframe: CFrame, -- posição/rotação relativa ao Handle
 	material: Enum.Material,
 	color: Color3,
 }
@@ -42,11 +47,11 @@ type WeaponSpec = {
 	handleSize: Vector3,
 	handleCFrame: CFrame,
 	parts: { PartSpec },
-	muzzle: CFrame, -- relative to the Handle
+	muzzle: CFrame, -- posição do cano relativa ao Handle
 }
 
--- Barrel cylinders lie along +Z: rotate the default Y-axis cylinder 90 deg
--- around X.
+-- Os cilindros do cano deitam ao longo de +Z: giramos o cilindro padrão (cujo
+-- eixo é Y) 90 graus em torno de X para ele "apontar para frente".
 local function barrel(radius: number, length: number, position: Vector3): CFrame
 	return CFrame.new(position) * CFrame.Angles(math.rad(90), 0, 0)
 end
@@ -107,7 +112,7 @@ local SPECS: { [string]: WeaponSpec } = {
 		muzzle = CFrame.new(0, 0.25, 4.1),
 	},
 	ShrinkRay = {
-		-- Small sci-fi shrink ray: compact body + dish + glowing coil.
+		-- Raio encolhedor sci-fi pequeno: corpo compacto + prato + bobina brilhante.
 		grip = CFrame.new(),
 		gripPos = Vector3.zero,
 		handleSize = Vector3.new(0.55, 1.3, 0.6),
@@ -122,7 +127,7 @@ local SPECS: { [string]: WeaponSpec } = {
 		muzzle = CFrame.new(0, 0.3, 2.35),
 	},
 	FreezeGun = {
-		-- Chunky cryo blaster with a glowing coolant canister and frost nozzle.
+		-- Blaster criogênico robusto com tanque de refrigerante brilhante e bico de gelo.
 		grip = CFrame.new(),
 		gripPos = Vector3.zero,
 		handleSize = Vector3.new(0.6, 1.4, 0.7),
@@ -147,7 +152,7 @@ local function makePart(parent: Instance, spec: PartSpec, color: Color3): BasePa
 	part.Color = color
 	part.TopSurface = Enum.SurfaceType.Smooth
 	part.BottomSurface = Enum.SurfaceType.Smooth
-	-- The gun must never interfere with raycasts, bullets or movement.
+	-- A arma NUNCA pode atrapalhar raycasts, balas ou movimento (por isso tudo desligado).
 	part.CanCollide = false
 	part.CanQuery = false
 	part.CanTouch = false
@@ -157,11 +162,11 @@ local function makePart(parent: Instance, spec: PartSpec, color: Color3): BasePa
 end
 
 --[[
-	Builds one weapon Tool. Returns the Tool with:
-	  - Handle (the grip; the hand holds this)
-	  - welded decorative parts
-	  - a Muzzle Attachment at the barrel tip
-	Throws when weaponId is unknown.
+	Monta uma Tool de arma. Devolve a Tool com:
+	  - Handle (a empunhadura; é nela que a mão segura)
+	  - peças decorativas soldadas (WeldConstraint)
+	  - uma Attachment "Muzzle" na ponteira do cano
+	erro (error) quando o weaponId é desconhecido.
 ]]
 function WeaponVisuals.build(weaponId: string): Tool
 	local spec = SPECS[weaponId]
@@ -210,7 +215,7 @@ function WeaponVisuals.build(weaponId: string): Tool
 	muzzle.CFrame = spec.muzzle
 	muzzle.Parent = handlePart
 
-	tool.Parent = workspace -- temporary; caller reparents (Backpack/StarterPack)
+	tool.Parent = workspace -- temporário; quem chama move para o lugar certo (Backpack/StarterPack)
 	return tool
 end
 
@@ -223,7 +228,7 @@ function WeaponVisuals.buildAll(): { [string]: Tool }
 end
 
 --[[
-	Returns the Muzzle attachment of a weapon Tool, or nil when missing.
+	Devolve a Attachment "Muzzle" de uma Tool de arma, ou nil se não existir.
 ]]
 function WeaponVisuals.getMuzzle(tool: Tool): Attachment?
 	local handle = tool:FindFirstChild("Handle")

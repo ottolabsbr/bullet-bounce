@@ -1,16 +1,17 @@
 --!strict
--- SurfaceAudioConfig — free Creator Store audio assets and timbre mapping.
+-- SurfaceAudioConfig — sons gratuitos do Creator Store e o "mapa de timbres".
 --
--- Design doc section 5.2: each surface has a distinct sound so experienced
--- players can identify what a bullet hit by ear:
---   metal    = sharp ping / ricochet
---   concrete = dry mid-frequency thwack
---   wood     = muffled low thud
---   body     = flesh impact
---   gunshot  = heavy tactical report
+-- 🎓 A ideia (doc de design, seção 5.2): cada superfície tem um SOM próprio,
+-- para que um jogador experiente reconheça de ONDE a bala bateu só de ESCUTAR —
+-- igual você identifica o material batendo nele com os dedos:
+--   metal    = "tin" agudo / ricochete
+--   concreto = "tac" seco de média frequência
+--   madeira  = "tuc" abafado e grave
+--   corpo    = impacto de carne
+--   tiro     = estouro tático pesado
 --
--- Assets are free-to-use Creator Store Audio (legacy Sound class IDs;
--- verified via Studio insert_asset — no paid/licensed uploads).
+-- Os assets são áudio gratuito do Creator Store (IDs da classe Sound legada;
+-- verificados via insert_asset do Studio — nada pago ou com licença).
 
 export type SoundProfile = {
 	assetId: string,
@@ -75,9 +76,9 @@ local SOFT_MATERIALS = {
 }
 
 --[[
-	Maps a hit BasePart to one of the four impact timbres. Character hits take
-	priority over material; otherwise material decides the timbre, with a
-	concrete fallback for unknown surfaces.
+	Converte uma BasePart atingida em um dos quatro timbres de impacto. Acertos
+	em PERSONAGEM têm prioridade sobre o material; fora isso, o material decide o
+	timbre, com "concreto" como padrão para superfícies desconhecidas.
 ]]
 function SurfaceAudioConfig.timbreFor(instance: Instance?): string
 	if instance == nil or not instance:IsA("BasePart") then

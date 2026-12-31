@@ -1,10 +1,18 @@
 --!strict
--- ArenaLayout — "The Three Lanes" greybox (design doc section 4).
+-- ArenaLayout — o greybox "The Three Lanes" (os Três Corredores) (doc de design, seção 4).
 --
--- Idempotent builder: calling build(workspace) replaces any existing arena
--- with the same tagged geometry. Lives in ReplicatedStorage so it can be
--- invoked by the server at runtime AND from the Studio MCP in Edit mode to
--- bake the map into the canonical place.rbxlx.
+-- 🎓 "Greybox" = a arena montada em caixas cinzas simples, antes de ter arte
+-- bonita. É a planta baixa do jogo: paredes, pisos e divisórias que já definem
+-- ONDE as balas quicam e ONDE elas morrem. Pense no esqueleto de um prédio antes
+-- da fachada.
+--
+-- Construtor "idempotente": chamar build(workspace) SUBSTITUI qualquer arena
+-- existente por uma igual (a mesma geometria etiquetada). Chamar duas vezes não
+-- duplica nada — como imprimir uma página: sai sempre uma.
+--
+-- Mora em ReplicatedStorage para poder ser chamado pelo servidor EM RUNTIME e
+-- também pelo Studio MCP em modo Edit, para "assar" (bake) o mapa no place
+-- canônico place.rbxlx.
 
 local CollectionService = game:GetService("CollectionService")
 local Lighting = game:GetService("Lighting")
@@ -78,12 +86,12 @@ local function styleLighting(): ()
 	atmosphere.Glare = 0.1
 	atmosphere.Color = Color3.fromRGB(70, 82, 105)
 
-	-- Sprint 5 polish: subtle bloom on neon/emissive.
-	-- Current Roblox renamed the post-effect classes: "Bloom" is now
-	-- "BloomEffect" (Instance.new("Bloom") fails), and ColorCorrection was
-	-- replaced by the migration's ColorGradingEffect (different property
-	-- set — left at defaults). Defensive: a post-effect hiccup must never
-	-- break the arena build.
+	-- Polimento do Sprint 5: um bloom (brilho) sutil no neon/emissivo.
+	-- O Roblox atual renomeou as classes de pós-efeito: "Bloom" agora é
+	-- "BloomEffect" (Instance.new("Bloom") falha), e o ColorCorrection foi
+	-- substituído pelo ColorGradingEffect da migração (conjunto de propriedades
+	-- diferente — deixado no padrão). Defensivo: um contratempo de pós-efeito
+	-- NUNCA pode quebrar a construção da arena (por isso o pcall).
 	local bloom = Lighting:FindFirstChildOfClass("BloomEffect")
 	if bloom == nil then
 		local okCreate, created = pcall(function()
@@ -102,9 +110,9 @@ local function styleLighting(): ()
 end
 
 --[[
-	Decoration part: anchored, untagged and invisible to raycasts/bullets/
-	movement (CanQuery/CanCollide/CanTouch = false). Sprint 5 visual polish
-	never touches ballistics.
+	Peça de DECORAÇÃO: ancorada, sem etiqueta e invisível para raycasts/balas/
+	movimento (CanQuery/CanCollide/CanTouch = false). O polimento visual do
+	Sprint 5 nunca toca a balística — é só enfeite.
 ]]
 local function makeDecor(
 	parent: Model,
@@ -132,7 +140,7 @@ local function makeDecor(
 end
 
 local function decorate(arena: Model): ()
-	-- Floor lane strips: dim neon guide lines down each lane.
+	-- Faixas de pista no chão: linhas-guia neon fracas descendo cada corredor.
 	local laneXs = { -33, 0, 33 }
 	local laneColors = {
 		Color3.fromRGB(40, 58, 88),
@@ -143,7 +151,7 @@ local function decorate(arena: Model): ()
 		makeDecor(arena, "LaneStrip" .. i, Vector3.new(1.6, 0.06, 92), Vector3.new(laneX, 0.03, 0), Enum.Material.Neon, laneColors[i])
 	end
 
-	-- Wall trim: two horizontal bands per outer wall.
+	-- Acabamento das paredes: duas faixas horizontais em cada parede externa.
 	local trimColor = Color3.fromRGB(28, 32, 40)
 	for _, y in { 1.4, 8.6 } do
 		makeDecor(arena, "TrimWest" .. y, Vector3.new(1.2, 0.5, 100), Vector3.new(-50.5, y, 0), Enum.Material.Metal, trimColor)
@@ -152,7 +160,7 @@ local function decorate(arena: Model): ()
 		makeDecor(arena, "TrimSouth" .. y, Vector3.new(100, 0.5, 1.2), Vector3.new(0, y, 50.5), Enum.Material.Metal, trimColor)
 	end
 
-	-- Divider top accents: warm on the interior divider, cool on the exterior.
+	-- Destques no topo das divisórias: quente na divisória interna, frio na externa.
 	local dividerSegments = {
 		{ z = -33, length = 34 },
 		{ z = 0, length = 16 },
@@ -163,8 +171,8 @@ local function decorate(arena: Model): ()
 		makeDecor(arena, "DividerAccentExt" .. seg.z, Vector3.new(1.1, 0.16, seg.length), Vector3.new(16, 9.6, seg.z), Enum.Material.Neon, Color3.fromRGB(42, 74, 104))
 	end
 
-	-- Ceiling light fixtures (middle + exterior lanes; the interior lane has
-	-- the low CeilingBounce slab at y≈8.3).
+	-- Luminárias de teto (corredores do meio + externo; o corredor interno tem
+	-- a laje baixa CeilingBounce em y≈8.3).
 	local warmFixture = Color3.fromRGB(255, 238, 205)
 	for _, fx in { 0, 34 } do
 		for _, fz in { -30, 0, 30 } do
@@ -177,7 +185,7 @@ local function decorate(arena: Model): ()
 		end
 	end
 
-	-- Hazard stripes on the absorb zones (yellow/black bands, front edge).
+	-- Faixas de perigo nas zonas de absorb (bandas amarelo/preto, borda da frente).
 	local hazardYellow = Color3.fromRGB(222, 184, 40)
 	local hazardBlack = Color3.fromRGB(24, 24, 27)
 	local absorbZones = {
@@ -196,7 +204,7 @@ local function decorate(arena: Model): ()
 		end
 	end
 
-	-- Glowing band across each ricochet panel.
+	-- Faixa brilhante atravessando cada painel de ricochete.
 	local panelPositions = {
 		Vector3.new(-7, 4, -26),
 		Vector3.new(7, 4, -26),
@@ -207,7 +215,7 @@ local function decorate(arena: Model): ()
 		makeDecor(arena, "PanelBand" .. i, Vector3.new(0.56, 0.3, 9.4), position, Enum.Material.Neon, Color3.fromRGB(56, 128, 168))
 	end
 
-	-- Spawn pad glow plates (blue south side, orange north side).
+	-- Placas brilhantes nos pads de spawn (azul no lado sul, laranja no norte).
 	local southGlow = Color3.fromRGB(56, 100, 140)
 	local northGlow = Color3.fromRGB(140, 76, 58)
 	local spawnSpecs = {
@@ -222,8 +230,8 @@ local function decorate(arena: Model): ()
 		makeDecor(arena, "SpawnGlow" .. i, Vector3.new(5.4, 0.06, 5.4), Vector3.new(spec.x, 0.93, spec.z), Enum.Material.Neon, spec.color)
 	end
 
-	-- Firefly atmosphere (Sprint 6): drifting warm sparkles filling the arena.
-	-- Inert anchored hosts; built-in sparkle texture (no external asset).
+	-- Atmosfera de vaga-lumes (Sprint 6): faíscas quentes à deriva preenchendo a arena.
+	-- Hóspedes inertes e ancorados; textura sparkles embutida (sem asset externo).
 	local fireflyPositions = {
 		Vector3.new(-33, 3, -30), Vector3.new(-33, 5, 2), Vector3.new(-33, 3, 30),
 		Vector3.new(0, 4, -24), Vector3.new(0, 6, 6), Vector3.new(0, 3, 30),
@@ -268,8 +276,8 @@ local function decorate(arena: Model): ()
 end
 
 --[[
-	Builds (or replaces) the three-lane arena under `parent` (workspace).
-	Returns the created Model.
+	Constrói (ou substitui) a arena de três corredores sob `parent` (workspace).
+	Devolve o Model criado.
 ]]
 function ArenaLayout.build(parent: Instance): Model
 	local previous = parent:FindFirstChild(ArenaLayout.NAME)
@@ -292,7 +300,7 @@ function ArenaLayout.build(parent: Instance): Model
 	local ceilingHeight = ArenaLayout.CEILING_HEIGHT
 	local dividerX = ArenaLayout.LANE_DIVIDER_X
 
-	-- Shell: floor + 10-stud ceiling + four outer walls.
+	-- A "casca" da arena: piso + teto a 10 studs + quatro paredes externas.
 	makePart(arena, "Floor", Vector3.new(100, 1, 100), Vector3.new(0, -0.5, 0), Enum.Material.Concrete, concrete, ricochet)
 	makePart(arena, "Ceiling", Vector3.new(100, 1, 100), Vector3.new(0, ceilingHeight + 0.5, 0), Enum.Material.Concrete, concrete, ricochet)
 	makePart(arena, "WestWall", Vector3.new(1, 12, 102), Vector3.new(-50.5, 5, 0), Enum.Material.Concrete, concrete, ricochet)
@@ -300,7 +308,8 @@ function ArenaLayout.build(parent: Instance): Model
 	makePart(arena, "NorthWall", Vector3.new(102, 12, 1), Vector3.new(0, 5, -50.5), Enum.Material.Concrete, concrete, ricochet)
 	makePart(arena, "SouthWall", Vector3.new(102, 12, 1), Vector3.new(0, 5, 50.5), Enum.Material.Concrete, concrete, ricochet)
 
-	-- Lane dividers: three legs each, leaving 16-stud crossings at z = ±12.
+	-- Divisórias dos corredores: três "pernas" cada uma, deixando passagens de
+	-- 16 studs em z = ±12 (os cruzamentos entre corredores).
 	local dividerSegments = {
 		{ name = "SouthLeg", z = -33, length = 34 },
 		{ name = "CenterLeg", z = 0, length = 16 },
@@ -327,7 +336,7 @@ function ArenaLayout.build(parent: Instance): Model
 		)
 	end
 
-	-- Interior lane low ceiling (8 studs) for floor/ceiling ping-pong.
+	-- Teto baixo (8 studs) no corredor interno, para o "ping-pong" chão/teto.
 	makePart(
 		arena,
 		"CeilingBounce",
@@ -338,12 +347,12 @@ function ArenaLayout.build(parent: Instance): Model
 		ricochet
 	)
 
-	-- 45° corner panels for intentional double-bounce geometry.
+	-- Painéis de canto a 45° para geometria de "dobre quique" proposital.
 	makePart(arena, "CornerShot_Interior", Vector3.new(0.6, 8, 10), Vector3.new(-44, 4, -34), Enum.Material.CorrodedMetal, steel, ricochet, 45)
 	makePart(arena, "CornerShot_Exterior", Vector3.new(0.6, 8, 10), Vector3.new(44, 4, 34), Enum.Material.CorrodedMetal, steel, ricochet, -45)
 	makePart(arena, "CornerShot_Middle", Vector3.new(0.6, 8, 8), Vector3.new(0, 4, 0), Enum.Material.DiamondPlate, steel, ricochet, 45)
 
-	-- Designated metal ricochet panels in the middle lane (with tactical rim light).
+	-- Painéis de metal de ricochete designados no corredor do meio (com luz de borda tática).
 	local panelPositions = {
 		Vector3.new(-7, 4, -26),
 		Vector3.new(7, 4, -26),
@@ -368,13 +377,13 @@ function ArenaLayout.build(parent: Instance): Model
 		light.Parent = panel
 	end
 
-	-- Absorb traps: wood crates and dirt mound kill the ricochet.
+	-- Armadilhas de absorb: caixotes de madeira e montes de terra matam o ricochete.
 	makePart(arena, "AbsorbZone_Interior", Vector3.new(8, 3, 8), Vector3.new(-34, 1.5, 0), Enum.Material.WoodPlanks, wood, absorb)
 	makePart(arena, "AbsorbZone_Middle", Vector3.new(6, 3, 6), Vector3.new(0, 1.5, -32), Enum.Material.WoodPlanks, wood, absorb)
 	makePart(arena, "AbsorbZone_Exterior", Vector3.new(8, 3, 8), Vector3.new(34, 1.5, 24), Enum.Material.WoodPlanks, wood, absorb)
 	makePart(arena, "AbsorbZone_Crossing", Vector3.new(4, 2, 4), Vector3.new(0, 1, 12), Enum.Material.Mud, dirt, absorb)
 
-	-- Psychological warfare: visually reflective, non-ballistic (no query/collision).
+	-- "Guerra psicológica": parece reflexiva, mas NÃO é balística (sem query/colisão).
 	local mirror = makePart(arena, "MirrorWall", Vector3.new(10, 8, 0.2), Vector3.new(0, 4, 42), Enum.Material.Foil, Color3.fromRGB(220, 230, 240))
 	mirror.CanCollide = false
 	mirror.CanQuery = false
@@ -382,7 +391,7 @@ function ArenaLayout.build(parent: Instance): Model
 	mirror.Reflectance = 0.85
 	CollectionService:AddTag(mirror, "MirrorSurface")
 
-	-- Spawns: 84 studs apart across lanes, 0s respawn delay for quick iterations.
+	-- Spawns: a 84 studs de distância entre corredores, respawn de 0s para iteração rápida.
 	makeSpawn(arena, "Spawn_Interior_South", Vector3.new(-34, 0.6, -42), Color3.fromRGB(90, 160, 220))
 	makeSpawn(arena, "Spawn_Middle_South", Vector3.new(0, 0.6, -42), Color3.fromRGB(90, 160, 220))
 	makeSpawn(arena, "Spawn_Exterior_South", Vector3.new(34, 0.6, -42), Color3.fromRGB(90, 160, 220))
@@ -390,7 +399,7 @@ function ArenaLayout.build(parent: Instance): Model
 	makeSpawn(arena, "Spawn_Middle_North", Vector3.new(0, 0.6, 42), Color3.fromRGB(220, 120, 90))
 	makeSpawn(arena, "Spawn_Exterior_North", Vector3.new(34, 0.6, 42), Color3.fromRGB(220, 120, 90))
 
-	-- Sprint 5 visual polish (decoration only — ballistics untouched).
+	-- Polimento visual do Sprint 5 (só decoração — a balística fica intacta).
 	decorate(arena)
 
 	styleLighting()
