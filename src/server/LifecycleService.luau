@@ -1,35 +1,40 @@
 --!strict
--- LifecycleService — spawn, respawn and pure-TTK life rules (Sprint 4).
+-- LifecycleService — spawn, respawn e as regras de vida do TTK puro (Sprint 4).
+-- É o "cartório de vidas": quem nasce, quem morre, quem respawna e onde.
 --
--- Rules (.docs/documentacao-inicial.md):
---   - No health regeneration, no spawn shield/ForceField ("sem escudo").
---     StarterCharacterScripts/Health overrides Roblox's regen script; here we
---     also clamp upward HealthChanged changes on the server. Authorized heals
---     (health cubes) call LifecycleService.authorizeHeal, which stamps the
---     exact allowed value so the clamp lets that one increase through.
---   - Full magazines on every spawn (all weapons unlocked).
---   - Manual lifecycle: Players.CharacterAutoLoads = false, we call
---     LoadCharacterAsync with Player.RespawnLocation pointing to the safest
---     arena spawn away from living enemies.
---   - Respawn after RESPAWN_DELAY on death. Every character life has at most
---     one endLife() transition (gated by st.currentCharacter == character).
+-- 🎓 Regras (.docs/documentacao-inicial.md):
+--   - SEM regeneração de vida, SEM escudo de spawn/ForceField ("sem escudo").
+--     O StarterCharacterScripts/Health substitui o script de regen do Roblox;
+--     aqui também TRAVAMOS (clampamos) toda mudança de Health para CIMA no
+--     servidor. Curas autorizadas (cubos de vida) chamam authorizeHeal, que
+--     carimba o valor exato permitido — assim o clamp deixa ESSA subida passar.
+--   - Pentes cheios a cada spawn (todas as armas liberadas).
+--   - Ciclo de vida manual: Players.CharacterAutoLoads = false, e nós chamamos
+--     LoadCharacterAsync com Player.RespawnLocation apontando para o spawn da
+--     arena MAIS SEGURO, longe dos inimigos vivos.
+--   - Respawn após RESPAWN_DELAY na morte. Cada vida tem no máximo UMA
+--     transição de endLife() (garantido por st.currentCharacter == character).
 --
--- Roblox lifecycle edge cases handled explicitly:
---   1. CharacterAdded fires BEFORE character.Parent is set to Workspace and
---      sometimes before Humanoid exists. hookCharacter therefore never yields
---      inside the signal and never requires character.Parent synchronously:
---      it claims currentCharacter synchronously, then finishes wiring in its
---      own coroutine and re-validates identity after every yield.
---   2. Killing a Humanoid before its character finishes spawning can leave
---      Health < 0 (e.g. -9900) without entering Dead state or firing Died.
---      Death detection therefore listens to HealthChanged (newHealth <= 0),
---      Died, StateChanged (Dead) AND checks health immediately after wiring;
---      endLife() also forces ChangeState(Dead) on non-dead 0-HP humanoids.
---   3. Generation only advances on explicit respawnNow/leave, while
---      respawnToken invalidates scheduled respawn timers on any superseding
---      life, timer or manual spawn. Killing a character mid-spawn never
---      causes a zero-delay respawn loop, and a manual respawnNow never gets
---      clobbered later by an older 3-second death timer.
+-- 🎓 Casos-limite (edge cases) do ciclo de vida do Roblox tratados de forma
+-- explícita — são as "pegadinhas" que travam iniciantes:
+--   1. CharacterAdded dispara ANTES de character.Parent ser definido no
+--      Workspace, e às vezes antes de o Humanoid existir. Por isso
+--      hookCharacter nunca "pausa" (yield) dentro do sinal nem exige
+--      character.Parent na hora: ele reclama currentCharacter de uma vez e
+--      termina a ligação na sua própria coroutine, revalidando a identidade
+--      após cada pausa.
+--   2. Matar um Humanoid antes de o personagem terminar de nascer pode deixar
+--      Health < 0 (ex.: -9900) sem entrar no estado Dead nem disparar Died.
+--      Por isso a detecção de morte escuta HealthChanged (newHealth <= 0),
+--      Died, StateChanged (Dead) E confere a vida logo após ligar; endLife()
+--      também força ChangeState(Dead) em humanoids com 0 de HP que não estão
+--      marcados como mortos.
+--   3. A "geração" só avança em respawnNow/saída explícitos, enquanto o
+--      "respawnToken" invalida temporizadores de respawn agendados sempre que
+--      uma vida, um timer ou um spawn manual mais novo assume. Matar um
+--      personagem no meio do spawn nunca causa um loop de respawn sem atraso,
+--      e um respawnNow manual nunca é atropelado por um timer de morte antigo
+--      de 3 segundos.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -126,9 +131,9 @@ local function chooseSpawnForPlayer(player: Player): SpawnLocation?
 	)
 end
 
--- Ends a life at most once. Clears currentCharacter BEFORE running callbacks
--- (some of which yield or fire signals) so re-entrant Died / StateChanged /
--- HealthChanged / CharacterRemoving events become no-ops.
+-- Encerra uma vida no máximo uma vez. Limpa currentCharacter ANTES de rodar os
+-- callbacks (alguns pausam ou disparam sinais), para que eventos reentrantes de
+-- Died / StateChanged / HealthChanged / CharacterRemoving virem "no-op" (nada).
 local function endLife(player: Player, character: Model): ()
 	local st = states[player]
 	if st == nil or st.currentCharacter ~= character then
@@ -138,9 +143,10 @@ local function endLife(player: Player, character: Model): ()
 	st.respawnToken += 1
 	st.pendingTimerToken = nil
 
-	-- If death happened before Humanoid completed its spawn state machine, it
-	-- can be stuck at negative HP in Running state (never enters Dead / Died).
-	-- Force proper death so the corpse cannot be controlled while waiting.
+	-- Se a morte aconteceu antes o Humanoid terminar a máquina de estados de
+	-- spawn, ele pode ficar travado com HP negativo no estado Running (nunca
+	-- entra em Dead / Died). Forçamos a morte certa para o cadáver não poder
+	-- ser controlado enquanto se espera o respawn.
 	pcall(function()
 		local hum = character:FindFirstChildOfClass("Humanoid")
 		if hum ~= nil and hum.Health <= 0 then
@@ -168,18 +174,18 @@ local function hookCharacter(player: Player, character: Model): ()
 	end
 	hookedCharacters[character] = true
 	st.currentCharacter = character
-	st.respawnToken += 1 -- a live character supersedes any pending death timer
+	st.respawnToken += 1 -- um personagem vivo substitui qualquer timer de morte pendente
 	st.pendingTimerToken = nil
 
-	-- Full magazines immediately (all weapons unlocked).
+	-- Pentes cheios imediatamente (todas as armas liberadas).
 	AntiCheat.resetMagazines(player)
 
-	-- Never yield inside CharacterAdded: finish wiring asynchronously and
-	-- re-check character identity after every yield point.
+	-- Nunca pause (yield) dentro do CharacterAdded: termine a ligação de forma
+	-- assíncrona e reconfira a identidade do personagem após cada ponto de pausa.
 	task.spawn(function()
 		local deadline = os.clock() + WIRE_TIMEOUT
 
-		-- CharacterAdded can fire before character.Parent is assigned.
+		-- CharacterAdded pode disparar antes de character.Parent ser atribuído.
 		while character.Parent == nil and os.clock() < deadline do
 			if st.currentCharacter ~= character or player.Parent ~= Players then
 				return
@@ -223,11 +229,11 @@ local function hookCharacter(player: Player, character: Model): ()
 			if clamping then
 				return
 			end
-			-- Defense in depth against any health regeneration.
+			-- Defesa em camadas contra qualquer regeneração de vida.
 			if newHealth > lastHealth + 0.01 then
-				-- Authorized heal (health cubes): accept up to the exact value
-				-- authorizeHeal stamped. The ceiling stays until the next damage
-				-- so multiple heals in the same frame all settle.
+				-- Cura autorizada (cubos de vida): aceita até o valor exato que
+				-- o authorizeHeal carimbou. O teto fica até o próximo dano, para
+				-- que várias curas no mesmo frame todas se ajustem.
 				local ceiling = hum:GetAttribute("HealCeiling")
 				if typeof(ceiling) == "number" and newHealth <= ceiling + 0.01 then
 					lastHealth = newHealth
@@ -260,7 +266,7 @@ local function hookCharacter(player: Player, character: Model): ()
 			endLife(player, character)
 		end)
 
-		-- Catch any death that already happened before our signals connected.
+		-- Capture qualquer morte que já tenha acontecido antes de nossos sinais conectarem.
 		if st.currentCharacter ~= character then
 			cleanupConns()
 			return
@@ -287,8 +293,8 @@ spawnInternal = function(player: Player, st: PlayerLifeState): ()
 		repeat
 			local passGen = st.generation
 			st.spawnAgain = false
-			st.currentCharacter = nil -- detach previous life before replacing
-			st.respawnToken += 1 -- spawning now cancels older scheduled timers
+			st.currentCharacter = nil -- desgrava a vida anterior antes de substituir
+			st.respawnToken += 1 -- spawnar agora cancela timers agendados mais antigos
 			st.pendingTimerToken = nil
 
 			local spawnLocation = chooseSpawnForPlayer(player)
@@ -323,7 +329,7 @@ spawnInternal = function(player: Player, st: PlayerLifeState): ()
 				local isAliveNow = hum ~= nil and hum.Health > 0 and st.currentCharacter == character
 
 				if isAliveNow then
-					-- Make sure the character actually landed on the chosen safe pad.
+					-- Confirme que o personagem realmente caiu no pad seguro escolhido.
 					if spawnLocation ~= nil then
 						local rootPart = character:FindFirstChild("HumanoidRootPart")
 						if rootPart ~= nil and rootPart:IsA("BasePart") then
@@ -334,9 +340,9 @@ spawnInternal = function(player: Player, st: PlayerLifeState): ()
 					end
 				end
 
-				-- Only repeat immediately for explicit respawnNow requests made
-				-- during this pass. Natural death mid-spawn falls through to the
-				-- delayed respawn scheduled by endLife (never a tight loop).
+				-- Só repita imediatamente para pedidos explícitos de respawnNow
+				-- feitos durante esta passada. Morte natural no meio do spawn
+				-- cai no respawn atrasado agendado por endLife (nunca um loop fechado).
 				st.spawnAgain = hasNewerExplicit
 				failures = 0
 			else
@@ -358,8 +364,8 @@ spawnInternal = function(player: Player, st: PlayerLifeState): ()
 		warn(`[BulletBounce] spawnInternal error for {player.Name}: {tostring(errRun)}`)
 	end
 
-	-- Safety net: never strand a player with neither a current character nor a
-	-- pending respawn timer (e.g. hook wiring superseded by external removal).
+	-- Rede de segurança: nunca deixe um jogador sem personagem atual E sem um
+	-- timer de respawn pendente (ex.: ligação de hook substituída por remoção externa).
 	if player.Parent == Players and st.currentCharacter == nil and st.pendingTimerToken == nil then
 		scheduleRespawn(player, st, MatchConfig.RESPAWN_DELAY)
 	end
@@ -387,7 +393,7 @@ function LifecycleService._handleDied(player: Player, character: Model): ()
 	endLife(player, character)
 end
 
--- Immediate respawn (join / round start). Never blocks the caller.
+-- Respawn imediato (entrada / início de rodada). Nunca bloqueia quem chama.
 function LifecycleService.respawnNow(player: Player): ()
 	local st = states[player]
 	if st == nil or player.Parent ~= Players then
@@ -411,11 +417,11 @@ function LifecycleService.forceRespawnAll(): ()
 	end
 end
 
--- Authorize a one-step health increase (health cubes, Sprint 8). The
--- anti-regen clamp in the HealthChanged handler rejects upward changes; this
--- stamps the exact authorized ceiling so the heal lands. Call right before
--- writing the increased Humanoid.Health. The ceiling is spent on the next
--- damage (or overwritten by the next heal).
+-- Autoriza um aumento de vida de um passo (cubos de vida, Sprint 8). O clamp
+-- anti-regen no manipulador de HealthChanged rejeita subidas; este carimba o
+-- teto autorizado exato para que a cura aconteça. Chame logo antes de escrever
+-- o Humanoid.Health aumentado. O teto é "gasto" no próximo dano (ou sobrescrito
+-- pela próxima cura).
 function LifecycleService.authorizeHeal(humanoid: Humanoid, newHealth: number): ()
 	humanoid:SetAttribute("HealCeiling", newHealth)
 end
@@ -468,8 +474,8 @@ local function setupPlayer(player: Player): ()
 		endLife(player, character)
 	end)
 
-	-- If a character somehow existed before CharacterAutoLoads was disabled,
-	-- adopt it instead of spawning twice.
+	-- Se por algum motivo já existia um personagem antes de o CharacterAutoLoads
+	-- ser desligado, adote-o em vez de spawnar duas vezes.
 	local existingChar = player.Character
 	if existingChar ~= nil and existingChar.Parent ~= nil then
 		hookCharacter(player, existingChar)

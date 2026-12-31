@@ -1,23 +1,27 @@
 --!strict
--- MatchService — Quick Play (FFA) round loop, scoreboard and win conditions.
+-- MatchService — o loop de rodadas, o placar e as condições de vitória do
+-- Quick Play (FFA). É o "juiz da partida".
 --
--- Phases:
---   Intermission (10s warmup) -> Playing (up to 6 min) -> Results (12s) -> ...
+-- 🎓 Fases (como os tempos de uma partida de futebol):
+--   Intermission (10s de aquecimento) -> Playing (até 6 min valendo) ->
+--   Results (12s de resultado) -> ... e recomeça.
 --
--- Win conditions (Playing only):
---   - A player reaches SCORE_LIMIT eliminations -> immediate win.
---   - Timer expires -> highest Kills wins (ties -> "Empate", 0 kills -> "Sem vencedor").
+-- Condições de vitória (só durante Playing):
+--   - Um jogador chega a SCORE_LIMIT abates -> vitória na hora.
+--   - O tempo acaba -> vence quem tem mais Kills (empate -> "Empate",
+--     0 abates -> "Sem vencedor").
 --
--- K/D on leaderstats and our scoreboard only advances during Playing; warmup
--- and post-round shots still simulate normally but never score.
+-- 🎓 O K/D (abates/mortes) no leaderstats e no nosso placar só avança durante
+-- Playing; tiros no aquecimento e depois da rodada até são simulados, mas nunca
+-- pontuam (ninguém marca gol no fim de jogo já decidido).
 --
--- Replication (no per-frame remotes):
---   - Attributes on ReplicatedStorage.BulletBounce:
---     Phase, RoundNumber, PhaseEndsAt (workspace:GetServerTimeNow()),
---     ScoreLimit, WinnerUserId, WinnerName.
---   - leaderstats IntValues Kills and Deaths on each Player.
---   - EliminationEvent remote (plain EliminationPayload) for kill feed +
---     local kill confirmation.
+-- Replicação (sem remotes por frame — isso seria caro):
+--   - Atributos em ReplicatedStorage.BulletBounce: Phase, RoundNumber,
+--     PhaseEndsAt (workspace:GetServerTimeNow()), ScoreLimit, WinnerUserId,
+--     WinnerName. (Atributos replicados = etiquetas que chegam sozinhas ao cliente.)
+--   - IntValues leaderstats Kills e Deaths em cada Player.
+--   - Remote EliminationEvent (um EliminationPayload simples) para o kill feed
+--     + a confirmação local de abate.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -122,8 +126,8 @@ local function resetAllScores(): ()
 end
 
 local function replicateState(): ()
-	-- Write Phase LAST so any listener reacting to a phase change always
-	-- observes matching RoundNumber / PhaseEndsAt / winner attributes.
+	-- Escreva a Phase POR ÚLTIMO, para que qualquer ouvinte que reagir à mudança
+	-- de fase sempre veja RoundNumber / PhaseEndsAt / vencedor coerentes.
 	bulletBounce:SetAttribute(attrNames.RoundNumber, roundNumber)
 	bulletBounce:SetAttribute(attrNames.PhaseEndsAt, phaseEndsAt)
 	bulletBounce:SetAttribute(attrNames.ScoreLimit, scoreLimit)
@@ -197,8 +201,8 @@ local function enterPlaying(): ()
 		return
 	end
 
-	-- Fresh slate and fresh life for the scored round: full HP, full mags,
-	-- no health regen, scoreboard reset.
+	-- Placar em branco e vida nova para a rodada que vale: HP cheio, pentes
+	-- cheios, sem regeneração de vida, placar zerado.
 	table.clear(lastDamage)
 	resetAllScores()
 	winnerUserId = 0
@@ -219,9 +223,9 @@ function MatchService.recordDamage(
 	if typeof(attacker) ~= "Instance" or not attacker:IsA("Player") or attacker.Parent ~= Players then
 		return
 	end
-	-- "Grenade" and "Stomp" are pseudo-weapons: not in WeaponConfig (no
-	-- magazine/ricochet), but allowed here so grenade and shrink-stomp kills
-	-- are attributed in the kill feed.
+	-- "Grenade" e "Stomp" são pseudo-armas: não estão no WeaponConfig (sem
+	-- pente/ricochete), mas são permitidas aqui para que abates por granada e
+	-- por pisão-encolhido sejam creditados no kill feed.
 	if
 		typeof(weaponId) ~= "string"
 		or (WeaponConfig[weaponId] == nil and weaponId ~= "Grenade" and weaponId ~= "Stomp")
@@ -328,8 +332,8 @@ function MatchService.getSnapshot(): {
 	}
 end
 
--- Test helper: shortens the current phase deadline so the next loop tick
--- transitions it naturally (never transitions Playing twice).
+-- Ajudante de teste: encurta o prazo da fase atual para que o próximo tick do
+-- loop a transicione naturalmente (nunca transiciona Playing duas vezes).
 function MatchService.forceExpirePhase(): ()
 	phaseEndsAt = workspace:GetServerTimeNow() - 0.05
 	replicateState()
@@ -376,7 +380,7 @@ function MatchService.init(): ()
 
 	LifecycleService.addDiedListener(onPlayerDied)
 	LifecycleService.addCharacterSpawnedListener(function(player: Player, _character: Model)
-		-- New life: a previous life's attacker must not claim this life's death.
+		-- Vida nova: o atacante da vida anterior não pode reclamar a morte desta vida.
 		lastDamage[player] = nil
 	end)
 
