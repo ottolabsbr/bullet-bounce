@@ -10,6 +10,41 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 
 ---
 
+## 🎓 Este código é uma aula
+
+> **Este repositório é didático de propósito.** O objetivo não é só ter um jogo
+> funcionando, mas **ensinar um programador iniciante** a construir um jogo Roblox
+> de verdade, do zero, entendendo cada tijolo.
+
+- **O jogo não usa IA em tempo de execução.** Não há nenhum LLM, robô ou "mágica"
+  rodando dentro do jogo — cada sistema (tiro, dano, cura, fases) é lógica pura em
+  Luau, escrita para ser lida e entendida. O que você vê na tela é física, math
+  e boas práticas, não uma caixa-preta.
+- **Caráter didático, estilo Felipe Deschamps.** Os comentários seguem o espírito
+  do **Felipe Deschamps**: explicar como se você estivesse ensinando um amigo, sem
+  jargão desnecessário, partindo do óbvio e sempre respondendo "por que isso existe?".
+- **Exemplos do dia a dia.** Cada conceito abstrato vem com uma analogia do mundo
+  real. Ricochete de bala = **bolinha de gude quicando na parede**. Servidor que
+  decide a vida = **árbitro do jogo**. `RemoteEvent` = **interfone** entre o jogador
+  e a central. Se a analogia não fizer sentido, o comentário está ruim — e aí a
+  gente conserta.
+- **Leia na ordem certa.** Comece pelo [`.docs/MESTRE.md`](.docs/MESTRE.md) (o
+  comentário mestre: o passo a passo de tudo que foi criado, sempre atualizado) e
+  pelos conceitos da tabela abaixo antes de mergulhar nos arquivos.
+
+| Se quer entender... | Comece por aqui |
+| --- | --- |
+| A história e a ordem de construção | [`.docs/MESTRE.md`](.docs/MESTRE.md) |
+| Como o servidor "manda" e o cliente "pede" | `src/server/ServerMain.server.luau` |
+| A matemática do quique da bala | `src/shared/Modules/RicochetCalculator.luau` |
+| Como um tiro vira dano de verdade | `src/server/ProjectileService.luau` |
+| Como o HUD nasce do zero | `src/client/Modules/HudService.luau` |
+
+> **Filosofia:** código bom é código que um iniciante consegue ler em voz alta e
+> entender. Se você travar, o comentário deveria te puxar pela mão.
+
+---
+
 ## Visão geral
 
 | Sistema | Papel |

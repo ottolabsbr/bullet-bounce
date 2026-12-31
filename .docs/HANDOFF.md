@@ -3,6 +3,10 @@
 **Data:** 31/12/2026 · **Branch:** `main` · **Último commit:** `bac3b49` (tudo pushado)
 
 > Onde paramos. Leia isto antes de continuar.
+>
+> **Fonte da verdade do "já fizemos o quê":** [`.docs/MESTRE.md`](MESTRE.md) (o
+> comentário mestre com o passo a passo de tudo que foi criado). **Todo commit que
+> muda o jogo deve atualizar a seção "Histórico" do MESTRE.md.**
 
 ## Feito nesta sessão (commitado + pushado)
 
