@@ -1,51 +1,56 @@
-# bullet-bounce
+# Bullet Bounce
+
+[![Roblox](https://img.shields.io/badge/Roblox-place-00A2FF?logo=roblox&logoColor=white)](https://www.roblox.com/games/108190588034738) [![Luau](https://img.shields.io/badge/Luau-strict-2C2C54)](https://luau-lang.org/) [![Rojo](https://img.shields.io/badge/Rojo-build-orange)](https://rojo.space/) [![Studio MCP](https://img.shields.io/badge/Studio-MCP-success)](https://create.roblox.com/docs) [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 > Um FPS tático onde cada bala ricocheteia — você não mira no inimigo, mira na parede que leva até ele.
 
-Jogo Roblox inspirado na filosofia de alta letalidade do TTK Testing, com uma camada
-de quebra-cabeça balístico: toda bala reflete em superfícies duras com perda progressiva
-de dano e velocidade.
+Jogo Roblox inspirado na filosofia de alta letalidade do TTK Testing, com uma camada de quebra-cabeça balístico: toda bala reflete em superfícies duras com perda progressiva de dano e velocidade. Modo **Quick Play FFA** (até 12 jogadores) com ciclo de rodadas, abates por crédito do último atacante e arena "The Three Lanes" feita de concreto, metal, pedra e madeira absorvente.
 
-Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.md).
+Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.md). Jogo publicado: https://www.roblox.com/games/108190588034738 (`PlaceId = 108190588034738`, `UniverseId = 10796416562`).
 
-## Status
+---
 
-**Sprint 8 — Cubos vermelhos de vida + HUD limpo e Freeze (verificado no Studio: 45/45 + 23/23 + 28/28)**
+## Visão geral
 
-- [x] **HUD e Freeze**: barra de armas com **só os 7 botões** (sem textos de dica atrás/acima), incluindo **Granada** clicável (`G`); `Canhão Balão` renomeado para **Freeze** (congela o alvo no lugar por 5s com bloco de gelo, `WalkSpeed`/`JumpPower` zerados e `LinearVelocity` travada, restaurando tudo ao expirar). Suite `dev/sprint7-weapons-test.luau` **45/45**, regressões **23/23** e **28/28**, console limpo.
-- [x] Sprint 8 (`HealthCubeService` + `LifecycleService.authorizeHeal`):
-  - **4 cubos vermelhos neon** menores que os azuis, inertes (`CanCollide/CanQuery/CanTouch = false` — balística intacta), espalhados pelo chão das três pistas sem sobrepor os cubos azuis.
-  - Encostar num cubo **cura 25% do `MaxHealth`** (teto no máximo); quem já está com vida cheia **não consome** o cubo. Efeito visual de cura (flash + faíscas).
-  - Após consumido, o cubo **reaparece em outro lugar** após 10s. Tudo autoritativo no servidor.
-  - **Correção do anti-regen**: `LifecycleService` revertia qualquer aumento de `Health`, incluindo a cura; agora `authorizeHeal` autoriza exatamente a cura dos cubos e o clamp continua bloqueando aumentos não autorizados.
-  - Testes em Solo Play: **23/23** (`dev/health-cube-test.luau`) e **28/28** (`dev/speed-cube-test.luau`, regressão dos cubos azuis), console limpo.
-- [x] Sprint 7 — ShrinkRay (Raio Encolhedor) + FreezeGun (Freeze) + `StatusEffectService`, 6 armas (teclas `1`–`6`), suite focada 45/45.
+| Sistema | Papel |
+| --- | --- |
+| `ProjectileService` + `RicochetCalculator` | Simulação autoritativa de tiros, reflexão física e perda de dano/velocidade por quique |
+| `WeaponConfig` / `WeaponVisuals` | 6 armas com dano, cadência, pente e visual próprio (Tools inertes construídas em código) |
+| `StatusEffectService` | **Encolhedor** (alvo encolhe e fica lento) e **Freeze** (alvo congelado 5s no lugar) |
+| `GrenadeService` | Granada arco-íris de chiclete: física, dano em área e chão pegajoso que atrasa vítimas |
+| `SpeedCubeService` | 6 cubos azuis: +velocidade (WalkSpeed 72) por 10s com rastro e respawn |
+| `HealthCubeService` | 4 cubos vermelhos: cura 25% do máx (só se ferido) com respawn |
+| `MatchService` + `LifecycleService` | Fases FFA, K/D, kill feed, vitória (25 abates ou tempo), spawn seguro, respawn 3s, sem regen |
+| `HudService` / `InputService` | HUD minimalista (crosshair que muda de cor, barra de 7 botões, placar), teclado/mouse/touch/gamepad |
+| `AntiCheat` | Validação server-side: cadência por arma, munição por pente, alvo vivo, sem dano inválido |
 
-**Sprint 6 — Atmosfera, granada de chiclete e cubos de velocidade (implementado e testado: 32/32 + 28/28)**
+---
 
-- [x] Sprint 6 (código e testes automatizados):
-  - **Vaga-lumes na arena**: 12 emissores de partículas (textura built-in `sparkles`, sem asset externo) derivando pelas três pistas — hosts inertes/invisíveis, balística intacta.
-  - **Granadas de chiclete arco-íris** (`GrenadeService` + remoto `RequestGrenade`): tecla `G` (ou `ButtonX`) arremessa uma granada elástica que quica e pinga gotas/manchas arco-íris pelo chão até estourar após 2,2s — flash + burst arco-íris + dano em área com falloff linear (20–85) + knockback; vítimas atingidas ficam **lentas e cobertas de chiclete arco-íris** por tempo limitado (efeito expira e devolve a velocidade original); abate creditado via `MatchService` ("Granada" no kill feed); cooldown de 4s validado no servidor; o atirador é imune à própria explosão.
-  - **Cubos azuis de velocidade** (`SpeedCubeService`): **6 cubos neon azuis** espalhados pelo chão das três pistas (`CanCollide/CanQuery/CanTouch = false` — balística e física intactas). Encostar num cubo deixa o jogador **muito rápido (WalkSpeed 72, 4,5× os 16 base)** por **10 segundos**, deixando um **rastro azul** (trail + faíscas + brilho) para onde vai. Quem já está com boost não consome outro cubo; quando o efeito acaba (ou na morte/saída do jogador), o cubo **reaparece em um lugar diferente**, livre de paredes/obstáculos. Tudo autoritativo no servidor.
-  - **Balas com personalidade por arma** (`WeaponConfig` + `TracerService`): Corner = esfera pequena/rápida, BankShot = padrão, Skipper = 5 pellets miúdos, Mirror = "bolt" cilíndrico longo e brilhante; largura e brilho do rastro por arma.
-  - Testes em Solo Play: **32/32** (`dev/sprint6-test.luau`) e **28/28** (`dev/speed-cube-test.luau`, incluindo medição real de duração de ~10s).
-- [ ] **Pendências**: publicação da atualização Sprint 6; playtest visual das armas (ajuste de `Grip`); modelos de armas reais do Creator Store (aguardando IDs — a busca anônima da API retorna lixo); `MaxPlayers = 12` no dashboard (aguardando aceite dos termos); capas do jogo (prompts prontos; geração por IA sem crédito).
+## Funcionalidades
 
-**Sprint 5 — Armas visuais e polimento (implementado, testado 72/72 e publicado)**
+### Armas (6, desbloqueadas)
 
-- [x] Sprint 1 — Fundação: Rojo, `RicochetCalculator`, `WeaponConfig`, `ProjectileService` + `AntiCheat`, traçantes
-- [x] Sprint 2 — Combate: HUD dinâmico, munição autoritativa, recarga automática, feedback de dano, controles teclado/mouse/touch/gamepad
-- [x] Sprint 3 — Mapa e Polimento: arena "The Three Lanes" com superfícies taggeadas, sons distintos por material e validação de balanceamento (1–2 tiros por kill)
-- [x] Sprint 4 — Modos e Lançamento: FFA até **12 jogadores**, ciclo de vida manual (spawn seguro, respawn 3s, sem regen/escudo), placar K/D + kill feed + vitória (25 abates ou tempo), anti-cheat reforçado. Testes: **45/45** + **26/26**. **Publicado em 28/12/2026** (`PlaceId = 108190588034738`, `UniverseId = 10796416562`, jogo: https://www.roblox.com/games/108190588034738).
-- [x] Sprint 5 (código e testes automatizados):
-  - **Armas visuais**: 4 Tools estilizadas construídas em código (`WeaponVisuals`), 100% inertes (`CanQuery/CanCollide/CanTouch = false` — a balística é intacta), com `Muzzle` como origem dos tiros. O servidor as entrega no Backpack a cada spawn (`WeaponService`); o cliente equipa a arma atual (`WeaponVisualService`), inclusive após respawn — e os outros players a veem na mão do atirador.
-  - **A bala sai da arma**: a origem do tiro agora é o cano (não a câmera) e os tracers viraram **projétil móvel com rastro curto** que apaga gradualmente a partir da arma (`TracerService` reescrito), com muzzle flash, faísca de impacto e faíscas de quique.
-  - **Troca de arma**: teclas `1`–`4`, **botão direito do mouse** (cicla), gamepad `LB`/`RB` e **barra de seleção visível** no HUD (4 slots clicáveis, arma atual em destaque).
-  - **Polimento visual da arena**: 53 peças decorativas inertes (faixas de pista, acabamentos, 6 luminárias de teto com luz, listras de perigo nas zonas de absorb, bandas nos painéis de ricochete, brilho nos spawns) + `BloomEffect`. Tags, colisões e raycasts idênticos aos Sprints 3–4.
-  - Testes em Solo Play: **72/72** (`dev/sprint5-test.luau`), console limpo.
-- [ ] **Pendências finas**: publicar a atualização do Sprint 5 no Roblox; ajustar `MaxPlayers = 12` / `PreferredPlayers = 12` no Creator Dashboard; renomear a experiência para "Bullet Bounce" (hoje "Experiência sem título"); ajuste fino do `Grip` das armas com playtest visual; playtest multiplayer real (múltiplos clientes).
+- **Corner** (`1`) — bala de quique fechado, letal em ângulos rasos
+- **Bank Shot** (`2`) — padrão, confiável em tabelas de ricochete
+- **Skipper** (`3`) — 5 pellets miúdos para abafar cantos
+- **Mirror** (`4`) — mantém a velocidade no primeiro quique (bolt longo e brilhante)
+- **Raio Encolhedor** (`5`) — encolhe a vítima (0,25×) e reduz a velocidade dela por 6s; vítimas encolhidas podem ser finalizadas por pisão de quem está encolhido
+- **Freeze** (`6`) — **congela a vítima no lugar por 5s**: imobilizada dentro de um bloco de gelo, sem andar/pular; tudo volta ao normal ao expirar, trocar de efeito ou morrer
 
-## Regras do Modo FFA (Quick Play)
+### Granada de chiclete arco-íris
+
+- Tecla `G`, `ButtonX` ou **botão Granada** na barra do HUD; quica fisicamente e pinga manchas arco-íris pelo chão
+- Estoura em 2,2s: flash + burst + dano em área com falloff linear (20–85) + knockback
+- Vítimas atingidas ficam **lentas e cobertas de chiclete** até o efeito expirar; abate creditado como "Granada" no kill feed
+- Cooldown de 4s validado no servidor; atirador imune à própria explosão
+
+### Cubos de chão (autoritativos)
+
+- **Azuis de velocidade** — tocar concede boost de WalkSpeed 72 por 10s com rastro azul; reaparecem em outro lugar após o efeito
+- **Vermelhos de vida** — tocar cura 25% do `MaxHealth` (teto no máximo; vida cheia não consome); reaparecem em outro lugar após 10s
+- Todos inertes (`CanCollide/CanQuery/CanTouch = false`) — a balística nunca é alterada
+
+### Modos e regras (Quick Play FFA)
 
 | Item | Valor |
 |------|-------|
@@ -53,24 +58,43 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 | Fases | Intermission 10s → Playing 6 min → Results 12s |
 | Vida / escudo | 100 HP, **sem regen**, sem `ForceField` / escudo de spawn |
 | Respawn | 3s após a morte, em `SpawnLocation` seguro distante de inimigos vivos |
-| Armas | `Corner`, `BankShot`, `Skipper`, `Mirror`, `Encolhedor`, `Freeze` — todas desbloqueadas (teclas `1`–`6`) |
-| Vitória | 25 abates (`SCORE_LIMIT`) na hora, ou maior `Kills` ao fim dos 6 min (`Empate` / `Sem vencedor` se ≤ 0) |
+| Vitória | 25 abates na hora, ou maior `Kills` ao fim dos 6 min (`Empate` / `Sem vencedor` se ≤ 0) |
 | Crédito de abate | último atacante nos últimos 8s (exceto auto-dano); K/D só pontua em `Playing` |
 
-### Controles
+### HUD e controles
 
 | Ação | Teclado / Mouse | Gamepad / Touch |
 |------|-----------------|-----------------|
-| Atirar | Botão esquerdo (a bala sai do cano da arma) | `RT` / botão na tela |
+| Atirar (segurar = auto-fire) | Botão esquerdo (a bala sai do cano da arma) | `RT` / botão na tela |
 | Granada de chiclete arco-íris | `G` ou botão **Granada** na barra | `ButtonX` |
 | Cubo de velocidade azul | passar por cima (automático, 10s de boost) | passar por cima |
 | Cubo de vida vermelho | passar por cima (cura 25% do máx, só se ferido) | passar por cima |
 | Inspecionar munição (mostra por 2s) | `R` | `DPadUp` / botão de recarga |
 | Selecionar arma | `1`–`6` ou clicar na barra do HUD | `LB` / `RB` ciclam |
-| Trocar arma (cliclo) | **Botão direito** | `LB` / `RB` |
+| Trocar arma (ciclo) | **Botão direito** | `LB` / `RB` |
 | Placar K/D (segurar) | `Tab` | `ButtonSelect` |
 
-A recarga é **automática** no servidor quando o pente esvazia (1,5s). A munição fica oculta por padrão (herança do TTK Testing).
+- **Barra de armas limpa**: só os botões, com atalho e nome curto dentro de cada slot (sem textos flutuantes), auto-escalando em telas estreitas
+- Crosshair fica verde quando a superfície mirada ricochetea; aviso **"RECARREGANDO…"** quando o pente esvazia (recarga automática de 1,5s)
+- A munição fica oculta por padrão (herança do TTK Testing); `R` inspeciona
+
+---
+
+## Stack
+
+| Camada | Tecnologia |
+| --- | --- |
+| Plataforma | Roblox (placeId `108190588034738`) |
+| Linguagem | Luau (`--!strict`) |
+| Fonte de verdade | Arquivos `.luau` em `src/` + mapeamento Rojo (`default.project.json`) |
+| Build | `rojo build` (validação de sintaxe; injeção no place via Studio MCP) |
+| Servidor autoritativo | Tiros, efeitos, cubos, granadas, munição e fases 100% server-side |
+| Efeitos visuais | Tracers como projéteis móveis, muzzle flash, faíscas, trail do boost, `BloomEffect`, vaga-lumes |
+| Áudio | SFX por material (concreto/metal/pedra/madeira) via SurfaceAudioConfig |
+| Testes | Suítes em Solo Play via runner real (`dev/*.luau`) + regressões automatizadas |
+| Workflow | Studio MCP (injeção de `Source`, playtest, console, save no Team Create) |
+
+---
 
 ## Estrutura
 
@@ -105,11 +129,27 @@ build/                saída do rojo build (ignorado no git)
 graphify-out/         grafo de conhecimento do Graphify (ignorado no git)
 dev/                  scripts de teste (greybox, balance-test, sprint4-test,
                       sprint4-concurrency-test, sprint5-test, sprint6-test,
-                      sprint7-weapons-test, speed-cube-test,
-                      health-cube-test)
+                      sprint7-weapons-test, speed-cube-test, health-cube-test)
 .skills/              skills do projeto (descobertas e fluxos)
-.docs/                documentação de design
+.docs/                documentação de design + handoff de sessão
 ```
+
+---
+
+## Testes
+
+Suítes de regressão rodam em **Solo Play** no Studio, como `Script` real em `ServerScriptService` (VM compartilhada com o `ServerMain`), publicando o resultado em um `StringValue` e limpando tudo antes de salvar:
+
+| Suite | Escopo | Resultado |
+| --- | --- | --- |
+| `dev/sprint7-weapons-test.luau` | 6 armas, Encolhedor, Freeze, trocas, morte/respawn | **45/45** |
+| `dev/health-cube-test.luau` | Cubos vermelhos + anti-regen (`authorizeHeal`) | **23/23** |
+| `dev/speed-cube-test.luau` | Cubos azuis, boost de 10s, respawn | **28/28** |
+| `dev/sprint6-test.luau` | Granada, cubos, tracers, vaga-lumes | 32/32 |
+| `dev/sprint5-test.luau` | Armas visuais, mira convergente, arena | 72/72 |
+| `dev/sprint4-test.luau` + `dev/sprint4-concurrency-test.luau` | FFA, fases, K/D, concorrência | 45/45 + 26/26 |
+
+---
 
 ## Desenvolvimento
 
@@ -121,26 +161,22 @@ Pré-requisitos: [Rojo](https://rojo.space) 7.x, Roblox Studio.
 rojo build --output build/check.rbxlx
 ```
 
-O código entra no `place.rbxlx` **por injeção via Studio MCP** (não por
-`rojo build` sobre o arquivo): `execute_luau` (`Edit`) seta o `Source` de cada
-script/instância (source em UTF-8 hex; se a instância já existia, `Destroy` +
-recriar para limpar o cache de compilação), assar a arena novamente com
-`ArenaLayout.build(workspace)` e `save_place`. Em runtime `ArenaBuilder` só
-reconstrói se a arena não existir. Veja
-`.skills/studio-mcp-workflow/SKILL.md`, `.skills/sprint3-map-audio/SKILL.md` e
-`.skills/sprint5-weapon-visuals/SKILL.md` para os fluxos validados. Para o
-ciclo de vida e FFA, `.skills/sprint4-ffa/SKILL.md`; para armadilhas do Studio
-MCP / Luau (incl. `CanThrow` inexistente, `BloomEffect`, cache de `.Source`),
-`.skills/luau-gotchas/SKILL.md`.
+O código entra no place **por injeção via Studio MCP** (não por `rojo build` sobre o arquivo): `execute_luau` (`Edit`) seta o `Source` de cada script (`Destroy` + recriar para limpar o cache de compilação), assa a arena com `ArenaLayout.build(workspace)` e `save_place`. Em runtime o `ArenaBuilder` só reconstrói se a arena não existir. Veja `.skills/studio-mcp-workflow/SKILL.md`, `.skills/sprint3-map-audio/SKILL.md` e `.skills/sprint5-weapon-visuals/SKILL.md` para os fluxos validados. Para o ciclo de vida e FFA, `.skills/sprint4-ffa/SKILL.md`; para armadilhas do Studio MCP / Luau (incl. `CanThrow` inexistente, `BloomEffect`, cache de `.Source`), `.skills/luau-gotchas/SKILL.md`.
 
-## Convenções
+Ciclo seguro com o place nuvem: parar Play → `save_place` → `close_place` → `rojo build` → reabrir. A publicação ao vivo é manual (Arquivo → Salvar na Roblox/Team Create).
 
-- Commits: [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`...).
-  Push em todo commit. A história do git documenta a evolução do jogo.
-- Código Luau com `--!strict`.
-- Superfícies: tags CollectionService `RicochetSurface` / `AbsorbSurface` /
-  `MirrorSurface` (visual, não balístico).
+---
 
 ## Licença
 
-MIT — ver [LICENSE](LICENSE).
+MIT — © 2026 Tiago de Abreu
+
+---
+
+## Créditos
+
+Desenvolvido por **Tiago de Abreu**.
+
+Inspirado na filosofia de alta letalidade do TTK Testing e construído com Roblox Studio + Rojo + Studio MCP.
+
+[![GitHub](https://img.shields.io/badge/GitHub-%40devtiagoabreu-181717?logo=github)](https://github.com/devtiagoabreu) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Tiago%20Abreu-0077B5?logo=linkedin)](https://linkedin.com/in/devtiagoabreu)
