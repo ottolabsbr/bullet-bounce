@@ -4,7 +4,9 @@
 -- Rules (.docs/documentacao-inicial.md):
 --   - No health regeneration, no spawn shield/ForceField ("sem escudo").
 --     StarterCharacterScripts/Health overrides Roblox's regen script; here we
---     also clamp upward HealthChanged changes on the server.
+--     also clamp upward HealthChanged changes on the server. Authorized heals
+--     (health cubes) call LifecycleService.authorizeHeal, which stamps the
+--     exact allowed value so the clamp lets that one increase through.
 --   - Full magazines on every spawn (all weapons unlocked).
 --   - Manual lifecycle: Players.CharacterAutoLoads = false, we call
 --     LoadCharacterAsync with Player.RespawnLocation pointing to the safest
@@ -223,10 +225,21 @@ local function hookCharacter(player: Player, character: Model): ()
 			end
 			-- Defense in depth against any health regeneration.
 			if newHealth > lastHealth + 0.01 then
+				-- Authorized heal (health cubes): accept up to the exact value
+				-- authorizeHeal stamped. The ceiling stays until the next damage
+				-- so multiple heals in the same frame all settle.
+				local ceiling = hum:GetAttribute("HealCeiling")
+				if typeof(ceiling) == "number" and newHealth <= ceiling + 0.01 then
+					lastHealth = newHealth
+					return
+				end
 				clamping = true
 				hum.Health = lastHealth
 				clamping = false
 			else
+				if hum:GetAttribute("HealCeiling") ~= nil then
+					hum:SetAttribute("HealCeiling", nil)
+				end
 				lastHealth = newHealth
 			end
 		end)
@@ -396,6 +409,15 @@ function LifecycleService.forceRespawnAll(): ()
 	for _, player in Players:GetPlayers() do
 		LifecycleService.respawnNow(player)
 	end
+end
+
+-- Authorize a one-step health increase (health cubes, Sprint 8). The
+-- anti-regen clamp in the HealthChanged handler rejects upward changes; this
+-- stamps the exact authorized ceiling so the heal lands. Call right before
+-- writing the increased Humanoid.Health. The ceiling is spent on the next
+-- damage (or overwritten by the next heal).
+function LifecycleService.authorizeHeal(humanoid: Humanoid, newHealth: number): ()
+	humanoid:SetAttribute("HealCeiling", newHealth)
 end
 
 function LifecycleService.getDebugState(player: Player): { [string]: any }

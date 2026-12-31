@@ -10,6 +10,16 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 
 ## Status
 
+**Sprint 8 — Cubos vermelhos de vida (implementado e verificado no Studio: 23/23 + regressão 28/28)**
+
+- [x] Sprint 8 (`HealthCubeService` + `LifecycleService.authorizeHeal`):
+  - **4 cubos vermelhos neon** menores que os azuis, inertes (`CanCollide/CanQuery/CanTouch = false` — balística intacta), espalhados pelo chão das três pistas sem sobrepor os cubos azuis.
+  - Encostar num cubo **cura 25% do `MaxHealth`** (teto no máximo); quem já está com vida cheia **não consome** o cubo. Efeito visual de cura (flash + faíscas).
+  - Após consumido, o cubo **reaparece em outro lugar** após 10s. Tudo autoritativo no servidor.
+  - **Correção do anti-regen**: `LifecycleService` revertia qualquer aumento de `Health`, incluindo a cura; agora `authorizeHeal` autoriza exatamente a cura dos cubos e o clamp continua bloqueando aumentos não autorizados.
+  - Testes em Solo Play: **23/23** (`dev/health-cube-test.luau`) e **28/28** (`dev/speed-cube-test.luau`, regressão dos cubos azuis), console limpo.
+- [x] Sprint 7 — ShrinkRay (Raio Encolhedor) + BalloonGun (Canhão Balão) + `StatusEffectService`, 6 armas (teclas `1`–`6`), suite focada 17/17.
+
 **Sprint 6 — Atmosfera, granada de chiclete e cubos de velocidade (implementado e testado: 32/32 + 28/28)**
 
 - [x] Sprint 6 (código e testes automatizados):
@@ -53,6 +63,7 @@ Design completo em [`.docs/documentacao-inicial.md`](.docs/documentacao-inicial.
 | Atirar | Botão esquerdo (a bala sai do cano da arma) | `RT` / botão na tela |
 | Granada de chiclete arco-íris | `G` | `ButtonX` |
 | Cubo de velocidade azul | passar por cima (automático, 10s de boost) | passar por cima |
+| Cubo de vida vermelho | passar por cima (cura 25% do máx, só se ferido) | passar por cima |
 | Inspecionar munição (mostra por 2s) | `R` | `DPadUp` / botão de recarga |
 | Selecionar arma | `1` `2` `3` `4` ou clicar na barra do HUD | `LB` / `RB` ciclam |
 | Trocar arma (cliclo) | **Botão direito** | `LB` / `RB` |
@@ -77,6 +88,7 @@ src/
 │   ├── WeaponService.luau        arma visual no Backpack a cada spawn
 │   ├── GrenadeService.luau       granadas de chiclete arco-íris (física, slow/coating, dano)
 │   ├── SpeedCubeService.luau     cubos azuis de velocidade no chão (10s, rastro, respawn)
+│   ├── HealthCubeService.luau    cubos vermelhos de vida (cura 25%, teto, respawn)
 │   └── AntiCheat.luau            validação server-side (cadência por arma, vivo)
 ├── character/ → StarterPlayer/StarterCharacterScripts
 │   └── Health.server.luau        sobrescreve o regen padrão do Roblox
@@ -91,7 +103,8 @@ build/                saída do rojo build (ignorado no git)
 graphify-out/         grafo de conhecimento do Graphify (ignorado no git)
 dev/                  scripts de teste (greybox, balance-test, sprint4-test,
                       sprint4-concurrency-test, sprint5-test, sprint6-test,
-                      speed-cube-test)
+                      sprint7-weapons-test, speed-cube-test,
+                      health-cube-test)
 .skills/              skills do projeto (descobertas e fluxos)
 .docs/                documentação de design
 ```

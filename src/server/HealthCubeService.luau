@@ -7,7 +7,9 @@
 -- Rules:
 --   - Several small red cubes sit on the arena floor (CUBE_COUNT).
 --   - A player who touches/picks up an active cube recovers
---     HEAL_FRACTION (25%) of their MaxHealth, capped at MaxHealth.
+--     HEAL_FRACTION (25%) of their MaxHealth, capped at MaxHealth. The heal
+--     goes through LifecycleService.authorizeHeal: the server's anti-regen
+--     clamp would otherwise revert any upward Health change.
 --   - A player already at full health does NOT consume the cube, so cubes are
 --     always left on the ground for whoever still needs healing.
 --   - After being collected, the cube is hidden and REAPPEARS at a DIFFERENT
@@ -20,6 +22,8 @@
 
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
+
+local LifecycleService = require(script.Parent:WaitForChild("LifecycleService"))
 
 local HealthCubeService = {}
 
@@ -238,7 +242,11 @@ local function healFromCube(player: Player, entry: CubeEntry): boolean
 	setCubeActive(entry, false, nil)
 
 	local healAmount = humanoid.MaxHealth * HealthCubeService.HEAL_FRACTION
-	humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + healAmount)
+	local newHealth = math.min(humanoid.MaxHealth, humanoid.Health + healAmount)
+	-- LifecycleService clamps upward Health changes (no-regen rule): authorize
+	-- this exact heal so the cube actually restores health (Sprint 8 bug).
+	LifecycleService.authorizeHeal(humanoid, newHealth)
+	humanoid.Health = newHealth
 
 	spawnHealFeedback(character)
 
